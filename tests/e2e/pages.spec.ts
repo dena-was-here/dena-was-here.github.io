@@ -171,7 +171,9 @@ test('case study images open larger, at actual size too, and close back to the i
   page.on('request', (request) => {
     if (request.url().includes('LightboxDialog')) viewerLoads.push(request.url());
   });
-  await page.goto('/work/rnm');
+  // networkidle: the study's own code (a separate chunk) has loaded, so the image responds.
+  // On a slow machine an earlier click lands before it has, and does nothing.
+  await page.goto('/work/rnm', { waitUntil: 'networkidle' });
   // The viewer's code waits until someone heads for an image.
   expect(viewerLoads).toEqual([]);
 
