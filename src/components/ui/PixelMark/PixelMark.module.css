@@ -3,7 +3,7 @@
     display: inline-grid;
     flex: none;
     grid-template-rows: repeat(2, var(--pixel-bullet));
-    grid-template-columns: repeat(3, var(--pixel-bullet));
+    grid-template-columns: repeat(2, var(--pixel-bullet));
     margin-inline-end: var(--space-2xs);
     vertical-align: middle;
     forced-color-adjust: none;

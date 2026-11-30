@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-  <!-- Dena's pixel mark (src/components/ui/PixelMark): teal 400, pink 500, teal 700, teal 500. -->
-  <rect x="12" y="6" width="10" height="10" fill="#3fb8c6"/>
-  <rect x="22" y="6" width="10" height="10" fill="#e64780"/>
-  <rect x="2" y="16" width="10" height="10" fill="#097480"/>
-  <rect x="12" y="16" width="10" height="10" fill="#2aa3b2"/>
+  <!-- Dena's pixel mark (src/components/ui/PixelMark), a 2 x 2 square: teal 400, pink 500 /
+       teal 700, teal 500. -->
+  <rect x="4" y="4" width="12" height="12" fill="#3fb8c6"/>
+  <rect x="16" y="4" width="12" height="12" fill="#e64780"/>
+  <rect x="4" y="16" width="12" height="12" fill="#097480"/>
+  <rect x="16" y="16" width="12" height="12" fill="#2aa3b2"/>
 </svg>
