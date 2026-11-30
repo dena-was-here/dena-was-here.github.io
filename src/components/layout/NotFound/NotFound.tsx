@@ -15,6 +15,7 @@ import { Cluster } from '../Cluster';
 import { Container } from '../Container';
 import { Section } from '../Section';
 import { Stack } from '../Stack';
+import styles from './NotFound.module.css';
 
 export interface NotFoundStudy {
   href: string;
@@ -43,7 +44,9 @@ export function NotFound({
   return (
     <Container>
       <Stack space="m">
-        <PixelCluster text="404" seed={404} />
+        <div className={styles.digits}>
+          <PixelCluster text="404" seed={404} />
+        </div>
         <Section title={heading} headingLevel={1} headingSize="wordmark" spacing="compact">
           <Text size="lead">{body}</Text>
           <Cluster>

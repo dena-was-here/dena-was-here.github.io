@@ -1,0 +1,7 @@
+@layer layout {
+  /* The pixel 404 sizes its pixels against this box (100cqi in PixelCluster), so with big
+     text on a narrow phone it shrinks to fit inside the page margins instead of the window. */
+  .digits {
+    container-type: inline-size;
+  }
+}
