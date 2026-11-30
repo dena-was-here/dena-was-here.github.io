@@ -6,7 +6,11 @@
     flex-direction: column;
     gap: var(--space-l);
     padding: 0;
-    margin: 0;
+
+    /* As much room around the list as between its steps (the text flow only leaves
+       --space-s), so a figure between two lists doesn't look squeezed (Dena, 2026-12-01). */
+    margin-block: calc(var(--space-l) - var(--space-s));
+    margin-inline: 0;
     list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
     counter-reset: step var(--start);
   }
@@ -15,7 +19,15 @@
     display: grid;
     grid-template-columns: auto 1fr;
     gap: var(--space-2xs) var(--space-s);
+
+    /* The number sits on the title's baseline, not above it. */
+    align-items: first baseline;
     counter-increment: step;
+
+    /* The title starts the step: no extra space above it from the text styles. */
+    & > :first-child {
+      margin-block-start: 0;
+    }
 
     &::before {
       grid-row: span 2;
