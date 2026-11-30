@@ -12,6 +12,10 @@ export const pages = {
   },
   caseStudy: {
     breadcrumbWork: 'Work',
+    // Previous and next at the bottom of each study (Dena, 2026-12-01).
+    moreLabel: 'More case studies',
+    previous: 'Previous case study',
+    next: 'Next case study',
     galleryLabel: 'gallery',
   },
   cv: {

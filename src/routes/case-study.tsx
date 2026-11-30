@@ -6,9 +6,14 @@ import { Bento } from '../components/ui/Bento';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { CaseStudyArticle } from '../components/ui/CaseStudyArticle';
 import { CaseStudyHero } from '../components/ui/CaseStudyHero';
-import { NextCaseStudy } from '../components/ui/NextCaseStudy';
+import { CaseStudyNav } from '../components/ui/CaseStudyNav';
 import { PixelCluster } from '../components/ui/PixelCluster';
-import { caseStudies, getCaseStudy, nextCaseStudy } from '../content/case-studies';
+import {
+  caseStudies,
+  getCaseStudy,
+  nextCaseStudy,
+  previousCaseStudy,
+} from '../content/case-studies';
 import { caseStudyParts, loadCaseStudy, loadedCaseStudy } from '../content/case-studies/bodies';
 import { pages } from '../content/pages';
 import { site } from '../content/site';
@@ -61,6 +66,7 @@ export default function CaseStudyPage({ params }: Route.ComponentProps) {
     );
   }
   const next = nextCaseStudy(study.slug);
+  const previous = previousCaseStudy(study.slug);
   const { Body, Gallery } = parts;
   const ready = loadedCaseStudy(study.slug);
   const galleryLabel = `${study.title} ${pages.caseStudy.galleryLabel}`;
@@ -99,7 +105,17 @@ export default function CaseStudyPage({ params }: Route.ComponentProps) {
           <Body components={mdxComponents} />
         </Suspense>
       )}
-      {next ? <NextCaseStudy title={next.title} href={next.href} accent={next.accent} /> : null}
+      <CaseStudyNav
+        label={pages.caseStudy.moreLabel}
+        previousLabel={pages.caseStudy.previous}
+        nextLabel={pages.caseStudy.next}
+        previous={
+          previous
+            ? { title: previous.title, href: previous.href, accent: previous.accent }
+            : undefined
+        }
+        next={next ? { title: next.title, href: next.href, accent: next.accent } : undefined}
+      />
       {/* Last, so its keyboard button comes after the content; it still draws in the corner. */}
       <PageCorner playLabel={site.ui.playWithPixels}>
         <PixelCluster cols={14} rows={7} seed={seedFromKey(study.slug)} tone="accent" />

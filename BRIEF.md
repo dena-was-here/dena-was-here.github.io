@@ -103,7 +103,7 @@ A table: `Name | Purpose | Key props / variants | A11y notes | Used in`. Keep it
 - **Interactive:** `Dialog` / `Lightbox`, `Tabs`, `Disclosure` / `Accordion`, `Tooltip` (use sparingly, never for essential info), `Switch` / `Toggle`, `ThemeToggle`, `BeforeAfter` (keyboard-operable slider)
 - **Site chrome:** `SiteHeader`, `Nav` (current-page indication via `aria-current`), `MobileNav`, `SiteFooter`, `Breadcrumbs`
 - **CV:** `Timeline`, `SkillGroup`, `EducationItem`, `DownloadLink` (with file type and size in the text)
-- **Case study:** `CaseStudyHero`, `CaseStudySection`, `ProcessStep`, `Annotation`, `ProjectMeta` (role, timeline, tools, outcome), `NextCaseStudy`
+- **Case study:** `CaseStudyHero`, `CaseStudySection`, `ProcessStep`, `Annotation`, `ProjectMeta` (role, timeline, tools, outcome), `CaseStudyNav` (previous and next)
 - **Motion wrappers** (`components/motion`): `Reveal`, `Stagger`, `PageTransition`, `SharedElement`, `ScrollProgress`, `Parallax` (all reduced-motion aware by default)
 
 ## 5. Liquid layout

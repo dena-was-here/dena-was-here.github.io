@@ -31,6 +31,8 @@ export interface LinkProps {
   appearance?: LinkAppearance;
   /** Show a trailing arrow (e.g. "View case study ->"). */
   withArrow?: boolean;
+  /** Show a leading back arrow (e.g. "<- Previous case study"). */
+  withBackArrow?: boolean;
   /** Duplicate link: mouse/touch only, skipped by keyboard and assistive tech. */
   hiddenFromAT?: boolean;
   /** id of an element that describes the link (read after its name). */
@@ -52,6 +54,7 @@ export function Link({
   href,
   appearance = 'standalone',
   withArrow = false,
+  withBackArrow = false,
   hiddenFromAT = false,
   describedBy,
   children,
@@ -60,6 +63,7 @@ export function Link({
   const hidden = hiddenFromAT ? ({ tabIndex: -1, 'aria-hidden': true } as const) : {};
   const targetExempt = appearance === 'inline' ? 'inline' : undefined;
   const arrow = withArrow ? <Icon name="arrowRight" /> : null;
+  const backArrow = withBackArrow ? <Icon name="arrowLeft" /> : null;
 
   if (isExternal(href)) {
     return (
@@ -93,6 +97,7 @@ export function Link({
       aria-describedby={describedBy}
       {...hidden}
     >
+      {backArrow}
       {children}
       {arrow}
     </RouterLink>

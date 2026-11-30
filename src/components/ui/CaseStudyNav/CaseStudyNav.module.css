@@ -1,0 +1,52 @@
+@layer components {
+  /* No tinted panel: a hairline, then previous and next side by side, each a label and a
+     big title. Stacks when the space is too narrow for two titles. */
+  .nav {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+    padding-block: var(--space-l-3xl);
+    border-block-start: var(--border-hairline) solid var(--color-text);
+  }
+
+  .item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .title {
+    font-size: var(--step-3);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+
+    & a {
+      color: var(--color-text);
+
+      /* No underline (Dena, 2026-11-20): the big title and its arrow are clearly a link. */
+      text-decoration-line: none;
+    }
+
+    /* The whole half is the link's hit area. */
+    & a::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+  }
+
+  @container (inline-size >= 40em) {
+    .nav {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .next {
+      grid-column: 2;
+      align-items: flex-end;
+      text-align: end;
+    }
+  }
+}

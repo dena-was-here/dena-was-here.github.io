@@ -1,11 +1,11 @@
 /**
  * PixelMark: Dena's logo. Four pixels from the palette in a 3x2 grid, like a tiny corner
- * cluster. Sits before the site name; twinkles when its link is hovered or focused.
+ * cluster. Sits before the site name; twinkles while the name is hovered (a small Easter egg).
  *
  * A11y notes:
- * - Decorative: aria-hidden, so the link is still named by its words ("Dena Emanuel, home").
- * - The twinkle only runs while the parent link is hovered or keyboard-focused, never on its
- *   own, and only when the visitor hasn't asked for reduced motion.
+ * - Decorative: aria-hidden; the site name beside it is the words.
+ * - The twinkle only runs while its parent is hovered (or keyboard-focused, if it's ever in a
+ *   link), never on its own, and only when the visitor hasn't asked for reduced motion.
  * - Square pixels keep their palette colours in forced-colours mode (they're decoration).
  */
 import type { CSSProperties } from 'react';

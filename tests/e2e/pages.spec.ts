@@ -31,10 +31,10 @@ test('the case study is an article with hero, chapters in order, and a next link
     "What I'd do differently",
   ]);
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
-  // Next is the following study in the folder order (01 Numerik, then 02 RNM).
-  await expect(page.getByRole('navigation', { name: 'Next case study' })).toContainText(
-    'Revenue Near Me',
-  );
+  // Previous and next follow the folder order, wrapping round: before 01 Numerik comes the
+  // last study (04 Teeny Rockers), after it 02 RNM.
+  const more = page.getByRole('navigation', { name: 'More case studies' });
+  await expect(more.getByRole('link')).toHaveText(['Teeny Rockers', /Revenue Near Me/]);
 });
 
 test('the case study accent is applied and contrast-checked', async ({ page }) => {

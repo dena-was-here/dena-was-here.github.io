@@ -5,8 +5,9 @@
  *
  * A11y notes:
  * - A top-level <header> (banner landmark) containing <nav aria-label="Main">.
- * - The site name links home, after the PixelMark logo (decorative, aria-hidden); its accessible name adds ", home" in visually hidden text,
- *   so it starts with the visible words (WCAG 2.5.3 label in name).
+ * - The site name is a plain signature, not a link (Dena, 2026-12-01): "Work" in the Main nav
+ *   is the way home, so there's no second home link and no link to the page you're on.
+ *   The PixelMark logo before it is decorative (aria-hidden).
  * - Liquid, no breakpoints: the nav wraps. Once the menu has loaded, a container query swaps
  *   the inline nav for MobileNav when the header itself is too narrow. Before that, and
  *   without JS, the wrapping nav stays, so there's never a moment with no navigation.
@@ -16,7 +17,6 @@
  */
 import { lazy, Suspense } from 'react';
 import { useHydrated } from '../../../hooks/useHydrated';
-import { Link } from '../../ui/Link';
 import { Nav, type NavItem } from '../../ui/Nav';
 import { PixelMark } from '../../ui/PixelMark';
 import { Container } from '../Container';
@@ -27,31 +27,20 @@ const MobileNav = lazy(() => import('../MobileNav').then((m) => ({ default: m.Mo
 
 export interface SiteHeaderProps {
   siteName: string;
-  /** Visually hidden suffix on the home link, e.g. ", home". */
-  homeSuffix: string;
   navLabel: string;
   navItems: NavItem[];
   menuLabel: string;
 }
 
-export function SiteHeader({
-  siteName,
-  homeSuffix,
-  navLabel,
-  navItems,
-  menuLabel,
-}: SiteHeaderProps) {
+export function SiteHeader({ siteName, navLabel, navItems, menuLabel }: SiteHeaderProps) {
   const enhanced = useHydrated();
   return (
     <header className={styles.header} data-enhanced={enhanced ? '' : undefined}>
       <Container width="wide">
         <div className={styles.bar}>
           <span className={styles.brand}>
-            <Link href="/" appearance="quiet">
-              <PixelMark />
-              {siteName}
-              <span className="visually-hidden">{homeSuffix}</span>
-            </Link>
+            <PixelMark />
+            {siteName}
           </span>
           <div className={styles.inlineNav}>
             <Nav label={navLabel} items={navItems} />

@@ -10,6 +10,7 @@ import styles from './Icon.module.css';
 
 const paths = {
   arrowRight: 'M5 12h14M13 6l6 6-6 6',
+  arrowLeft: 'M19 12H5M11 6l-6 6 6 6',
   external: 'M7 17L17 7M8 7h9v9',
   close: 'M6 6l12 12M18 6L6 18',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',

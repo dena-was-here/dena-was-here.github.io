@@ -50,7 +50,6 @@ export function Layout({ children }: { children: ReactNode }) {
         <SkipLink targetId="main">{site.ui.skipLink}</SkipLink>
         <SiteHeader
           siteName={site.name}
-          homeSuffix={site.ui.homeSuffix}
           navLabel={site.ui.mainNav}
           navItems={navItems}
           menuLabel={site.ui.menu}

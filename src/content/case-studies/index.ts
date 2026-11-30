@@ -89,6 +89,13 @@ export function getCaseStudy(slug: string | undefined): CaseStudy | undefined {
   return caseStudies.find((study) => study.slug === slug);
 }
 
+/** The one before this, wrapping round to the last. */
+export function previousCaseStudy(slug: string): CaseStudy | undefined {
+  if (caseStudies.length < 2) return undefined;
+  const index = caseStudies.findIndex((study) => study.slug === slug);
+  return caseStudies[(index - 1 + caseStudies.length) % caseStudies.length];
+}
+
 /** The one after this, wrapping round to the first. */
 export function nextCaseStudy(slug: string): CaseStudy | undefined {
   if (caseStudies.length < 2) return undefined;

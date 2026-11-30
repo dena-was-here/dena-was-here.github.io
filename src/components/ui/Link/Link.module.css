@@ -66,5 +66,9 @@
     .standalone:is(:hover, :focus-visible) > :where(svg[data-icon='arrowRight']) {
       transform: translateX(var(--space-3xs));
     }
+
+    .standalone:is(:hover, :focus-visible) > :where(svg[data-icon='arrowLeft']) {
+      transform: translateX(calc(-1 * var(--space-3xs)));
+    }
   }
 }

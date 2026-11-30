@@ -86,8 +86,6 @@ export const site = {
     skipLink: 'Skip to main content',
     mainNav: 'Main',
     menu: 'Menu',
-    /** Visually hidden suffix on the site name link, so it reads "Dena Emanuel, home". */
-    homeSuffix: ', home',
     copyEmail: 'Copy email address',
     copyPhone: 'Copy phone number',
     copied: 'Copied',
