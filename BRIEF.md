@@ -244,7 +244,7 @@ The source code for the Motion+ examples is paywalled, so these are recipes for 
 - Side projects and outside work aren't shown (Dena, 2026-11-06); their text from the CV stays in `profile.ts`. Herding Meeple's live site is "the vibe-coded prototype" wherever it's linked
 - No `/about` or `/contact` page: "Get in touch" is in the footer of every page, and Contact in the nav jumps to it
 - `/kit` Living style guide, `noindex`. Not in the nav: an easter egg, reached by clicking the footer's corner pixels ("Peek behind the pixels")
-- No bots (Dena, 2026-11-23): `robots.txt` disallows everything and every page is `noindex, nofollow`. People find the site through links Dena sends
+- No bots (Dena, 2026-11-23): `robots.txt` disallows everything and every page is `noindex, nofollow`. People find the site through links Dena sends. Exception (2026-12-01): link-preview fetchers (Facebook/Messenger/WhatsApp, LinkedIn, X, Slack, Discord, Telegram, Teams) are allowed, so shared links show their title, description and picture; search engines and AI crawlers stay blocked
 - 404 page that is on-brand and helpful
 
 ### Case study template (each is an `<article>`)

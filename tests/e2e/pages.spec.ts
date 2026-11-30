@@ -346,12 +346,24 @@ test('wide figures line up with the text and stay on the page', async ({ page })
   expect(result).toEqual({ startsWithText: true, onPage: true, noSideScroll: true });
 });
 
-test('bots are turned away: robots.txt disallows everything and every page is noindex', async ({
+test('bots are turned away, except link previews; every page is noindex', async ({
   page,
   request,
 }) => {
   const robots = await (await request.get('/robots.txt')).text();
-  expect(robots).toMatch(/User-agent: \*\s+Disallow: \/\s*$/m);
+  // Everyone else is disallowed, and that's the last rule in the file.
+  expect(robots).toMatch(/User-agent: \*\s+Disallow: \/\s*$/);
+  // Only link-preview fetchers are let in, never a search engine or AI crawler.
+  const allowed = robots
+    .split(/\n\s*\n/)
+    .filter((group) => /^Allow: \/$/m.test(group))
+    .flatMap((group) => [...group.matchAll(/^User-agent: (\S+)/gm)].map((match) => match[1]));
+  expect(allowed.length).toBeGreaterThan(0);
+  for (const agent of allowed) {
+    expect(agent).not.toMatch(
+      /googlebot|bingbot|gptbot|claude|ccbot|perplexity|meta-external|applebot|\*/i,
+    );
+  }
   for (const path of ['/', '/cv', '/work/numerik', '/kit']) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
