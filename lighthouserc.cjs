@@ -16,15 +16,36 @@ module.exports = {
       settings: { chromeFlags: '--headless=new --no-sandbox' },
     },
     assert: {
-      assertions: {
-        'categories:accessibility': ['error', { minScore: 1 }],
-        'categories:performance': ['error', { minScore: 0.95 }],
-        'categories:best-practices': ['error', { minScore: 0.95 }],
-        'categories:seo': ['warn', { minScore: 0.9 }],
-        'is-crawlable': 'off',
-        'cumulative-layout-shift': ['error', { maxNumericValue: 0.1 }],
-        'largest-contentful-paint': ['error', { maxNumericValue: 2500 }],
-      },
+      // Temporary exception (Dena, 2026-11-30; VALIDATION-NOTES.md): on the Numerik case
+      // study, LCP and the performance score warn instead of failing. Lantern's simulated LCP
+      // there swings between about 1.7 and 2.8 s run to run (observed LCP is ~0.2 s). Same
+      // limits; every other page and check still fails the build. Remove once it passes.
+      assertMatrix: [
+        {
+          matchingUrlPattern: '^(?!.*/work/numerik/).*$',
+          assertions: {
+            'categories:accessibility': ['error', { minScore: 1 }],
+            'categories:performance': ['error', { minScore: 0.95 }],
+            'categories:best-practices': ['error', { minScore: 0.95 }],
+            'categories:seo': ['warn', { minScore: 0.9 }],
+            'is-crawlable': 'off',
+            'cumulative-layout-shift': ['error', { maxNumericValue: 0.1 }],
+            'largest-contentful-paint': ['error', { maxNumericValue: 2500 }],
+          },
+        },
+        {
+          matchingUrlPattern: '/work/numerik/',
+          assertions: {
+            'categories:accessibility': ['error', { minScore: 1 }],
+            'categories:performance': ['warn', { minScore: 0.95 }],
+            'categories:best-practices': ['error', { minScore: 0.95 }],
+            'categories:seo': ['warn', { minScore: 0.9 }],
+            'is-crawlable': 'off',
+            'cumulative-layout-shift': ['error', { maxNumericValue: 0.1 }],
+            'largest-contentful-paint': ['warn', { maxNumericValue: 2500 }],
+          },
+        },
+      ],
     },
     upload: { target: 'filesystem', outputDir: '.lighthouseci' },
   },

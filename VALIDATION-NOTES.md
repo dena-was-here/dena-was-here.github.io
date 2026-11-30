@@ -58,3 +58,11 @@ zoom (WCAG 1.4.4). The new giant wordmark (`--step-wordmark`, used for the name 
 titles) goes from 48px to 208px, about 4.3x, because it's meant to read as architecture.
 Both ends are in rem, so it still scales with the user's text size, and it's already very
 large text. Flagging it because it's outside the rule the rest of the scale follows.
+
+## Lighthouse (`lighthouserc.cjs`)
+
+| Page             | Check                                    | Change        | Why                                                                                                                                                                                                                             | Status                                   |
+| ---------------- | ---------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `/work/numerik/` | LCP (2.5 s) and performance score (0.95) | error -> warn | Lantern's simulated LCP for the cover image swings 1.7-2.8 s between runs (observed LCP ~0.2 s): it depends on which requests happen to start before the first paint. Limits unchanged; every other page and check still fails. | **OK'd by Dena, temporary** (2026-11-30) |
+
+Remove the Numerik exception once its LCP passes reliably (it blocked the first publish).
