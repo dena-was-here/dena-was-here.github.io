@@ -310,10 +310,19 @@ test('corner pixels stay on top of the header after moving between pages', async
 
   await page.goto('/');
   await expect.poll(cornerOnTop).toBe(true);
-  // Start on the CV, then go to Work by the name link, which is on screen at every size
-  // (the nav moves into a menu on phones).
+  // Start on the CV, then go to Work from the header: the Main nav, or the menu on phones.
   await page.goto('/cv', { waitUntil: 'networkidle' });
-  await page.getByRole('banner').getByRole('link', { name: 'Dena Emanuel' }).click();
+  const header = page.getByRole('banner');
+  const menu = header.getByRole('button', { name: 'Menu', exact: true });
+  if (await menu.isVisible()) {
+    await menu.click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Work', exact: true }).click();
+  } else {
+    await header
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('link', { name: 'Work', exact: true })
+      .click();
+  }
   await expect(page).toHaveURL(/\/$/);
   await expect.poll(cornerOnTop, { timeout: 3000 }).toBe(true);
 });
