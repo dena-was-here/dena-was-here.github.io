@@ -4,7 +4,7 @@ import mdx from '@mdx-js/rollup';
 import { reactRouter } from '@react-router/dev/vite';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { imagetools } from 'vite-imagetools';
 import { parse as parseYaml } from 'yaml';
 
@@ -37,7 +37,7 @@ const FRONTMATTER_QUERY = '?frontmatter';
 // The resolved id ends in .js, so the MDX plugin (which ignores queries) leaves it alone.
 const FRONTMATTER_SUFFIX = '.frontmatter.js';
 
-function caseStudyFrontmatter() {
+function caseStudyFrontmatter(): Plugin {
   return {
     name: 'case-study-frontmatter',
     enforce: 'pre' as const,
@@ -51,6 +51,9 @@ function caseStudyFrontmatter() {
     load(id: string) {
       if (!id.endsWith(`.mdx${FRONTMATTER_SUFFIX}`)) return null;
       const file = id.slice(0, -FRONTMATTER_SUFFIX.length);
+      // Read straight from disk, so tell Vite to watch the file: otherwise the dev server
+      // keeps the old details after the study changes (a removed gallery left no hero).
+      this.addWatchFile(file);
       const source = readFileSync(file, 'utf8');
       const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source);
       if (!match) throw new Error(`${file}: no frontmatter`);
