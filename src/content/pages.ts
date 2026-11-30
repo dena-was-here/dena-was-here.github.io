@@ -35,8 +35,10 @@ export const pages = {
     },
   },
   notFound: {
-    heading: 'Page not found',
-    body: "There's nothing at this address. It may have moved, or it never existed.",
+    // Dena's pick (2026-12-01): a nod to the pixel grid. The browser tab still says
+    // "Page not found" (site.pages.notFound), and the line under it says what happened.
+    heading: "You've gone off the grid",
+    body: "This page doesn't exist, or it's wandered off. Here's the way back.",
     home: 'Go to the home page',
     cv: 'Read my CV',
     // Draft wording (Claude, 2026-12-01): Dena to confirm.

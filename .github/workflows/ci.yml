@@ -1,6 +1,12 @@
-# CI (BRIEF.md section 12.5). Runs the same `npm run verify` as local, inside the official
-# Playwright container so screenshots are stable. main is protected: it needs this green.
-# A push to main that passes is then published to GitHub Pages (dena-was-here.github.io).
+# CI (BRIEF.md section 12.5). A push to main that passes is published to GitHub Pages
+# (dena-was-here.github.io).
+#
+# Two levels (Dena, 2026-12-01: small changes shouldn't wait for every browser test):
+# - Quick checks, every time (about 4 minutes): `npm run verify:quick`, everything that
+#   doesn't need a browser: types, lint, unit tests, build, HTML, links, sizes.
+# - The full suite (browsers, Lighthouse, screenshots; about 15 minutes), only when code
+#   changes, weekly, and on a manual run. Content-only changes (case study text and images,
+#   page copy, notes) skip it. Together they're the same as `npm run verify`.
 name: CI
 
 on:
@@ -31,9 +37,60 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  verify:
-    name: Verify
+  # Decides whether this push needs the full suite.
+  changes:
+    name: What changed
+    runs-on: ubuntu-latest
+    outputs:
+      full: ${{ steps.decide.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Content only: case study text, images and data, page copy, Markdown notes.
+          CONTENT='^(src/content/.*\.(mdx|md|png|jpe?g|webp|avif|json)|src/content/(pages|site|profile)\.ts|[^/]+\.md)$'
+          if [ "$EVENT" != push ] && [ "$EVENT" != pull_request ]; then
+            echo "full=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          FROM="${BASE:-$BEFORE}"
+          if [ -z "$FROM" ] || ! git cat-file -e "$FROM^{commit}" 2>/dev/null; then
+            echo "full=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          CHANGED=$(git diff --name-only "$FROM" "$GITHUB_SHA")
+          echo "Changed:"; echo "$CHANGED"
+          if echo "$CHANGED" | grep -qvE "$CONTENT"; then
+            echo "full=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Content only: quick checks are enough."
+            echo "full=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  quick:
+    name: Quick checks
     if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    env:
+      CI: 'true'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify:quick
+
+  full:
+    name: Full suite
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     container:
       # Keep in step with @playwright/test in package.json.
@@ -49,7 +106,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run verify
+      - run: npm run build
+      - run: npm run test:e2e
+      - run: npm run lighthouse
 
       # Visual regression. Baselines live in tests/e2e/__screenshots__ and are made here, in
       # this Linux image. Missing baselines are written (not compared) and uploaded below for
@@ -95,12 +154,16 @@ jobs:
       - run: npm run build
       - run: npx tsx scripts/check-links.ts --external
 
-  # Publish: only from main, and only once the secret scan and the full verify have passed,
-  # so a broken site never goes live. Settings > Pages > Source must be "GitHub Actions".
+  # Publish: only from main, and only once the secret scan, the quick checks and (when it
+  # ran) the full suite have passed, so a broken site never goes live.
+  # Settings > Pages > Source must be "GitHub Actions".
   publish:
     name: Publish to GitHub Pages
-    needs: [secrets, verify]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [secrets, quick, full]
+    if: >-
+      always() && github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      needs.secrets.result == 'success' && needs.quick.result == 'success' &&
+      (needs.full.result == 'success' || needs.full.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: read

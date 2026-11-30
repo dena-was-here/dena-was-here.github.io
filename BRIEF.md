@@ -429,6 +429,7 @@ Resolved: Motion+ is not used (free only). CSS is plain modern CSS. Case study c
 Answered 2026-11-05:
 
 - Repo visibility: **private** (2026-11-05). Changed 2026-11-25: **public**, so the site can be hosted free on GitHub Pages at dena-was-here.github.io. Dena may move to GitHub Pro later to make it private.
+- CI levels (2026-12-01): small changes shouldn't wait for every browser test. Every push runs the quick checks (`npm run verify:quick`); the full suite (browsers, Lighthouse, screenshots) runs only when code changes, weekly, and on a manual run. Content-only pushes publish after the quick checks. `npm run verify` is still both together.
 - Themes: **light only to start**. Tokens are structured for a dark theme later (`light-dark()`), but only light ships now.
 - Contact details: email, phone and LinkedIn are **all fine to publish**.
 - Primitives: "whichever is most flexible design-wise". Decision: **React Aria Components** (reasoning in `COMPONENTS.md`).

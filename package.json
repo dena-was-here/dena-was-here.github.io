@@ -26,7 +26,8 @@
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun",
     "size": "size-limit",
-    "verify": "npm run typecheck && npm run lint && npm run lint:css && npm run check:layers && npm run test && npm run check:kit && npm run check:dupes && npm run check:todos && npm run build && npm run validate:html && npm run check:links && npm run size && npm run check:budgets && npm run test:e2e && npm run lighthouse",
+    "verify": "npm run verify:quick && npm run test:e2e && npm run lighthouse",
+    "verify:quick": "npm run typecheck && npm run lint && npm run lint:css && npm run check:layers && npm run test && npm run check:kit && npm run check:dupes && npm run check:todos && npm run build && npm run validate:html && npm run check:links && npm run size && npm run check:budgets",
     "prepare": "husky",
     "content:accents": "tsx scripts/compute-accents.ts",
     "check:budgets": "tsx scripts/check-route-budgets.ts"

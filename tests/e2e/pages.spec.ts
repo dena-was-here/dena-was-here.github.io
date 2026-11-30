@@ -2,12 +2,13 @@
  * Page-level behaviour: 404s, the case study template, the work list, the CV and footer.
  */
 import { expect, test } from '@playwright/test';
+import { pages } from '../../src/content/pages';
 import { routes } from './routes';
 
 test('an unknown address returns a real 404 with the not-found page', async ({ page }) => {
   const response = await page.goto('/no-such-page');
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: pages.notFound.heading })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute(
     'href',
     '/',
