@@ -2,7 +2,6 @@ import { createElement, Suspense } from 'react';
 import { NotFound } from '../components/layout/NotFound';
 import { PageCorner } from '../components/layout/PageCorner';
 import { mdxComponents } from '../components/mdx/mdxComponents';
-import { Bento } from '../components/ui/Bento';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { CaseStudyArticle } from '../components/ui/CaseStudyArticle';
 import { CaseStudyHero } from '../components/ui/CaseStudyHero';
@@ -51,7 +50,7 @@ export function meta({ params }: Route.MetaArgs) {
 
 export default function CaseStudyPage({ params }: Route.ComponentProps) {
   const study = getCaseStudy(params.slug);
-  // This study's text and gallery load with this page only (see bodies.ts).
+  // This study's text loads with this page only (see bodies.ts).
   const parts = study ? caseStudyParts.get(study.slug) : undefined;
   if (!study || !parts) {
     return (
@@ -67,9 +66,8 @@ export default function CaseStudyPage({ params }: Route.ComponentProps) {
   }
   const next = nextCaseStudy(study.slug);
   const previous = previousCaseStudy(study.slug);
-  const { Body, Gallery } = parts;
+  const { Body } = parts;
   const ready = loadedCaseStudy(study.slug);
-  const galleryLabel = `${study.title} ${pages.caseStudy.galleryLabel}`;
 
   return (
     <CaseStudyArticle accent={study.accent}>
@@ -82,15 +80,6 @@ export default function CaseStudyPage({ params }: Route.ComponentProps) {
         }
         outcome={study.outcome}
         image={study.hero}
-        media={
-          !study.hasHeroGallery ? undefined : ready ? (
-            <Bento images={ready.heroGallery ?? []} label={galleryLabel} priority />
-          ) : (
-            <Suspense fallback={null}>
-              <Gallery label={galleryLabel} />
-            </Suspense>
-          )
-        }
         meta={{
           position: study.role,
           timeframe: study.timeframe,

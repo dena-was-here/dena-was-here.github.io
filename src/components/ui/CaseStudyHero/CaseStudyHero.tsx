@@ -28,8 +28,6 @@ export interface CaseStudyHeroProps {
   headingLevel?: HeadingLevel;
   /** Shown above the title: the Breadcrumbs. */
   breadcrumbs?: ReactNode;
-  /** Shown instead of the single image, e.g. a full-width Bento gallery. */
-  media?: ReactNode;
 }
 
 export function CaseStudyHero({
@@ -40,7 +38,6 @@ export function CaseStudyHero({
   image,
   headingLevel = 1,
   breadcrumbs,
-  media,
 }: CaseStudyHeroProps) {
   return (
     <header className={styles.hero}>
@@ -52,11 +49,9 @@ export function CaseStudyHero({
         <Eyebrow>{eyebrow}</Eyebrow>
         <Text size="lead">{outcome}</Text>
       </div>
-      {media ?? (
-        <div className={styles.media}>
-          <Image src={image.src} alt={image.alt} priority sizes="100vw" ratio="16/9" />
-        </div>
-      )}
+      <div className={styles.media}>
+        <Image src={image.src} alt={image.alt} priority sizes="100vw" ratio="16/9" />
+      </div>
       <ProjectMeta {...meta} />
     </header>
   );

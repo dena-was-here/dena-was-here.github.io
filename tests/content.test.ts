@@ -92,12 +92,6 @@ describe('case study content', () => {
       for (const tag of comparisons) expect((tag.match(/\balt:/g) ?? []).length).toBe(2);
     });
 
-    it('every hero gallery image has alt text', () => {
-      const gallery = /export const heroGallery = \[([\s\S]*?)\n\];/.exec(body)?.[1] ?? '';
-      const count = (pattern: RegExp) => (gallery.match(pattern) ?? []).length;
-      expect(count(/\balt:\s*['"`][^'"`]/g)).toBe(count(/\bsrc:/g));
-    });
-
     it('uses no markdown images or # headings (the mapping refuses them)', () => {
       expect(body).not.toMatch(/!\[[^\]]*\]\(/);
       expect(body).not.toMatch(/^# /m);

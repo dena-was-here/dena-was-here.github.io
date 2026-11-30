@@ -16,7 +16,6 @@ export const pages = {
     moreLabel: 'More case studies',
     previous: 'Previous case study',
     next: 'Next case study',
-    galleryLabel: 'gallery',
   },
   cv: {
     intro: "Hi, I'm Dena.",

@@ -118,11 +118,10 @@ Folders: layout primitives in `src/components/layout`, motion wrappers in
 
 ### Site chrome
 
-| Name          | Purpose                                                  | Key props / variants                                   | A11y notes                                                                                        | Used in                    |
-| ------------- | -------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | -------------------------- |
-| `Nav`         | Labelled list of links                                   | `label`, `items` ({href, label, also?}), `orientation` | aria-current="page" drives the indicator; current on its page, pages under it, and `also` paths   | Kit (SiteHeader in step 3) |
-| `Bento`       | Full-width gallery in mixed tile sizes (case study hero) | `images` ({src, alt}), `label`, `priority`             | Named list in reading order; alt text required; repeating 7-tile pattern, two columns when narrow | Case study                 |
-| `Breadcrumbs` | Where this page sits                                     | `items` ({label, href?})                               | `nav aria-label="Breadcrumb"`, ol; last item aria-current and not a link                          | Kit                        |
+| Name          | Purpose                | Key props / variants                                   | A11y notes                                                                                      | Used in                    |
+| ------------- | ---------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | -------------------------- |
+| `Nav`         | Labelled list of links | `label`, `items` ({href, label, also?}), `orientation` | aria-current="page" drives the indicator; current on its page, pages under it, and `also` paths | Kit (SiteHeader in step 3) |
+| `Breadcrumbs` | Where this page sits   | `items` ({label, href?})                               | `nav aria-label="Breadcrumb"`, ol; last item aria-current and not a link                        | Kit                        |
 
 ### CV
 

@@ -23,9 +23,8 @@ One folder per case study:
 - **Only the cover shows on the Work page.** Other images in the folder are for the story:
   place one in the text with `import shot from './shot.jpg?responsive';` at the top and
   `<Figure src={shot} alt="..." />` where it goes (alt text is required, a test checks).
-- **Gallery instead of a single top image:** import the images in `index.mdx` and
-  `export const heroGallery = [{ src: shot, alt: '...' }, ...]` (see `04 Teeny rockers`).
-  Reorder the list to rearrange it: tile 1 is wide, 2 is tall, 5 is big.
+- **Every study opens with its cover** as the single landing image (the hero gallery and
+  its Bento component were removed on 2026-12-01).
 - After adding or changing a cover or accent, run `npm run content:accents`.
 
 The template's placeholder studies were removed on 2026-11-23, and placeholder support

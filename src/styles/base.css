@@ -19,7 +19,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* The page's width, without the scrollbar, for anything that runs edge to edge (Bento).
+  /* The page's width, without the scrollbar, for anything that runs edge to edge (full-bleed figures).
      Without this, 100cqi falls back to the window, scrollbar included, and full-width
      things ran off both edges by half a scrollbar on Windows. */
   :where(main) {

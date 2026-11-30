@@ -20,10 +20,7 @@ import { folderFromPath, isCover, orderFromFolder, slugFromFolder } from './fold
 import type { FolderCaseStudyFrontmatter } from './schema';
 
 type RawFolderFrontmatter = Omit<FolderCaseStudyFrontmatter, 'tags'> &
-  Partial<Pick<FolderCaseStudyFrontmatter, 'tags'>> & {
-    /** Added by the ?frontmatter loader: index.mdx exports a heroGallery. */
-    hasHeroGallery: boolean;
-  };
+  Partial<Pick<FolderCaseStudyFrontmatter, 'tags'>> & {};
 
 const folderFrontmatters = import.meta.glob<RawFolderFrontmatter>('./*/index.mdx', {
   eager: true,
@@ -50,8 +47,6 @@ export interface CaseStudy extends Omit<FolderCaseStudyFrontmatter, 'coverAlt' |
   /** Contrast-checked accent (from accents.json). */
   accent: string;
   hero: CaseStudyImage;
-  /** Shows a gallery (heroGallery in its index.mdx) instead of the single cover at the top. */
-  hasHeroGallery: boolean;
   href: string;
 }
 

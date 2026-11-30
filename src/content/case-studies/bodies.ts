@@ -11,28 +11,19 @@
  */
 import type { MDXComponents, MDXContent } from 'mdx/types';
 import { createElement, lazy, type ComponentType, type LazyExoticComponent } from 'react';
-import { Bento, type BentoImage } from '../../components/ui/Bento';
 import { folderFromPath, slugFromFolder } from './folders';
 
 export interface CaseStudyModule {
   default: MDXContent;
-  /** Optional: shows these as a full-width bento gallery instead of the single hero image. */
-  heroGallery?: BentoImage[];
 }
 
 interface BodyProps {
   components: MDXComponents;
 }
 
-interface GalleryProps {
-  label: string;
-}
-
 interface CaseStudyParts {
   /** The study's text. Render inside <Suspense>. */
   Body: LazyExoticComponent<ComponentType<BodyProps>>;
-  /** Its hero gallery, for studies with hasHeroGallery. Render inside <Suspense>. */
-  Gallery: LazyExoticComponent<ComponentType<GalleryProps>>;
 }
 
 const loaders = new Map(
@@ -48,7 +39,7 @@ export async function loadCaseStudy(slug: string): Promise<void> {
   if (load && !loaded.has(slug)) loaded.set(slug, await load());
 }
 
-/** A study's text and gallery, if they've already loaded: render them straight away. */
+/** A study's text, if it has already loaded: render it straight away. */
 export function loadedCaseStudy(slug: string): CaseStudyModule | undefined {
   return loaded.get(slug);
 }
@@ -65,13 +56,6 @@ export const caseStudyParts: ReadonlyMap<string, CaseStudyParts> = new Map(
         const module = await load();
         return {
           default: ({ components }: BodyProps) => createElement(module.default, { components }),
-        };
-      }),
-      Gallery: lazy(async () => {
-        const module = await load();
-        return {
-          default: ({ label }: GalleryProps) =>
-            createElement(Bento, { images: module.heroGallery ?? [], label, priority: true }),
         };
       }),
     },

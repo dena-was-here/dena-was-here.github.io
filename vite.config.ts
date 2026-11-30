@@ -29,7 +29,7 @@ export function readableClassName(name: string, filename: string): string {
 
 /**
  * `import fm from './x.mdx?frontmatter'`: just a case study's frontmatter, as a tiny module,
- * plus whether it has a hero gallery. Lists (the Work page) use this, so they never load the
+ * for lists. Lists (the Work page) use this, so they never load the
  * study's text; the text loads only on its own page (case-studies/bodies.ts). Validation
  * stays in tests/content.test.ts.
  */
@@ -58,8 +58,7 @@ function caseStudyFrontmatter(): Plugin {
       const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source);
       if (!match) throw new Error(`${file}: no frontmatter`);
       const frontmatter = parseYaml(match[1] ?? '') as Record<string, unknown>;
-      const hasHeroGallery = /^export const heroGallery\b/m.test(source);
-      return `export default ${JSON.stringify({ ...frontmatter, hasHeroGallery })};`;
+      return `export default ${JSON.stringify(frontmatter)};`;
     },
   };
 }
