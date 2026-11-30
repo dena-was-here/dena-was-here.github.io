@@ -99,9 +99,10 @@
 
   /* High contrast: the browser paints a plain backplate behind text, which covered the
      pill and left the chosen option as an empty box. So the options set their own system
-     colours instead of being adjusted. The chosen option paints its own Highlight rather
-     than relying on the pill behind it: its text then always sits on its own background
-     (Firefox and Safari measured it against the tray, 2026-11-30), and in this mode the
+     colours instead of being adjusted. The chosen option is shown inverted (CanvasText
+     behind Canvas text) and paints that itself rather than relying on the pill: the one
+     system-colour pair that always contrasts. Highlight/HighlightText doesn't outside a
+     real high-contrast theme (Firefox and Safari failed it, 2026-11-30). In this mode the
      pill doesn't slide, it just moves. */
   @media (forced-colors: active) {
     .option {
@@ -120,8 +121,8 @@
     }
 
     .option[data-selected] {
-      color: HighlightText;
-      background-color: Highlight;
+      color: Canvas;
+      background-color: CanvasText;
     }
 
     .pill {
