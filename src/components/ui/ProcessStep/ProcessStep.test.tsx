@@ -33,6 +33,19 @@ describe('ProcessStep', () => {
     });
   });
 
+  it('can carry on the numbering from an earlier list', () => {
+    render(
+      <ProcessSteps start={2}>
+        <ProcessStep title="Ship">
+          <p>Two</p>
+        </ProcessStep>
+      </ProcessSteps>,
+    );
+    const list = screen.getByRole('list');
+    expect(list).toHaveAttribute('start', '2');
+    expect(list.style.getPropertyValue('--start')).toBe('1');
+  });
+
   // keyboard: not interactive.
 
   describe('accessibility', () => {
