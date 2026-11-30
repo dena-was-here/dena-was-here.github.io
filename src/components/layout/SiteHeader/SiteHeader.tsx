@@ -2,6 +2,7 @@
  * SiteHeader: the site name and the main navigation. No bar, no chrome: bare bold text.
  *
  * Name and navigation sit together on the left; the top-right corner belongs to the pixels.
+ * On phones the menu button comes first, left of the name.
  *
  * A11y notes:
  * - A top-level <header> (banner landmark) containing <nav aria-label="Main">.
@@ -38,13 +39,8 @@ export function SiteHeader({ siteName, navLabel, navItems, menuLabel }: SiteHead
     <header className={styles.header} data-enhanced={enhanced ? '' : undefined}>
       <Container width="wide">
         <div className={styles.bar}>
-          <span className={styles.brand}>
-            <PixelMark />
-            {siteName}
-          </span>
-          <div className={styles.inlineNav}>
-            <Nav label={navLabel} items={navItems} />
-          </div>
+          {/* On phones the menu sits left of the name (Dena, 2026-12-01). First in the source
+              too, so reading and focus order match what's on screen. */}
           {enhanced ? (
             <Suspense fallback={null}>
               <div className={styles.menu}>
@@ -52,6 +48,13 @@ export function SiteHeader({ siteName, navLabel, navItems, menuLabel }: SiteHead
               </div>
             </Suspense>
           ) : null}
+          <span className={styles.brand}>
+            <PixelMark />
+            {siteName}
+          </span>
+          <div className={styles.inlineNav}>
+            <Nav label={navLabel} items={navItems} />
+          </div>
         </div>
       </Container>
     </header>

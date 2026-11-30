@@ -42,6 +42,11 @@
 
     .header:has(.menu) .menu {
       display: block;
+
+      /* Left of the name (Dena, 2026-12-01). The button's tap area is bigger than its icon,
+         so pull it out by the difference: the icon lines up with the page's text edge, and
+         sits as close to the name as the logo does. */
+      margin-inline: calc((var(--icon-size) - var(--target-min)) / 2);
     }
   }
 }
