@@ -18,9 +18,12 @@ on:
     - cron: '0 18 * * 0'
   workflow_dispatch:
 
+# Pull requests: a new push replaces the old run. Pushes to main never cancel each other, so
+# a code change's full suite always finishes, even if content is pushed straight after it
+# (otherwise the content push, judged only on its own changes, could publish untested code).
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -41,6 +44,9 @@ jobs:
   changes:
     name: What changed
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       full: ${{ steps.decide.outputs.full }}
     steps:
@@ -50,15 +56,20 @@ jobs:
       - id: decide
         env:
           EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
           BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Content only: case study text, images and data, page copy, Markdown notes.
           CONTENT='^(src/content/.*\.(mdx|md|png|jpe?g|webp|avif|json)|src/content/(pages|site|profile)\.ts|[^/]+\.md)$'
           if [ "$EVENT" != push ] && [ "$EVENT" != pull_request ]; then
             echo "full=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          FROM="${BASE:-$BEFORE}"
+          # Compare with the last commit on main whose checks all passed, not just the previous
+          # push: a content push made while a code change is still being tested must not let
+          # that code through on the quick checks alone.
+          LAST_GREEN=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main \
+            --event push --status success --limit 1 --json headSha --jq '.[0].headSha // ""')
+          FROM="${BASE:-$LAST_GREEN}"
           if [ -z "$FROM" ] || ! git cat-file -e "$FROM^{commit}" 2>/dev/null; then
             echo "full=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -177,17 +188,36 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        with:
+          fetch-depth: 0
+      # Only the newest commit is published, so a slower run for an older commit can never
+      # replace a newer site.
+      - id: newest
+        run: |
+          git fetch -q origin main
+          if [ "$(git rev-parse origin/main)" = "$GITHUB_SHA" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A newer commit is on main; its own run will publish it."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.newest.outputs.publish == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - if: steps.newest.outputs.publish == 'true'
+        run: npm ci
         env:
           HUSKY: '0'
-      - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - if: steps.newest.outputs.publish == 'true'
+        run: npm run build
+      - if: steps.newest.outputs.publish == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.newest.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: build/client
       - id: deployment
+        if: steps.newest.outputs.publish == 'true'
         uses: actions/deploy-pages@v4
