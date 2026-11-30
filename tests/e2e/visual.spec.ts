@@ -18,9 +18,20 @@ for (const route of routes) {
     test(`visual ${route.name} @ ${viewport.name}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.setViewportSize(viewport);
-      await page.goto(route.path);
-      await page.evaluate(() => document.fonts.ready);
-      await expect(page).toHaveScreenshot(`${route.name}-${viewport.name}.png`, { fullPage: true });
+      await page.goto(route.path, { waitUntil: 'networkidle' });
+      // A full-page shot includes images below the fold, which load lazily as it's taken, so
+      // two shots in a row never matched (first CI run, 2026-11-30). Load them all first.
+      await page.evaluate(async () => {
+        const images = [...document.images];
+        for (const image of images) image.loading = 'eager';
+        await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+        await document.fonts.ready;
+      });
+      // Long pages (the kit) take a while to capture twice at 2560 wide.
+      await expect(page).toHaveScreenshot(`${route.name}-${viewport.name}.png`, {
+        fullPage: true,
+        timeout: 20_000,
+      });
     });
   }
 }
