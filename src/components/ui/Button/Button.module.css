@@ -1,0 +1,102 @@
+@layer components {
+  /* Outlined pill buttons in bold caps; the accent fills them on hover and focus. */
+  .button {
+    display: inline-flex;
+    gap: var(--space-2xs);
+    align-items: center;
+    justify-content: center;
+    inline-size: fit-content; /* never stretch to a flex column's width */
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    padding-block: var(--space-3xs);
+    padding-inline: var(--space-s);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+    text-align: center;
+    text-decoration-line: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    background-color: transparent;
+    border: var(--border-hairline) solid transparent;
+    border-radius: var(--radius-pill);
+  }
+
+  .primary {
+    border-color: var(--color-text);
+  }
+
+  .secondary {
+    border-color: var(--color-border-strong);
+  }
+
+  .ghost {
+    padding-inline: var(--space-3xs);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: var(--border-thick);
+    text-underline-offset: 0.3em;
+  }
+
+  /* Hover and keyboard focus: outlined buttons fill with the accent, smoothly
+     (Dena, 2026-11-20). White on the accent is contrast-checked (on-accent / accent).
+     Ghost buttons are text-like and keep their underline. */
+  .primary:not([data-disabled]):focus-visible,
+  .secondary:not([data-disabled]):focus-visible {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .primary:not([data-disabled]):is([data-hovered], :hover, :focus-visible),
+    .secondary:not([data-disabled]):is([data-hovered], :hover, :focus-visible) {
+      color: var(--color-on-accent);
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+
+  /* Disabled: greyed out on a flat sunken fill with a faint outline, and it doesn't react
+     to hover or press. Shown by the fill and outline as well as the faded text, not by
+     colour alone; React Aria sets `disabled`, so it can't be activated. */
+  .button[data-disabled] {
+    color: var(--color-text-disabled);
+    cursor: default;
+    background-color: var(--color-surface-sunken);
+    border-color: var(--color-border);
+  }
+
+  .ghost[data-disabled] {
+    background-color: transparent;
+    border-color: transparent;
+    text-decoration-color: var(--color-border);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .button {
+      transition:
+        color var(--duration-base) var(--ease-standard),
+        background-color var(--duration-base) var(--ease-standard),
+        border-color var(--duration-base) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+
+      &:is([data-pressed], :active) {
+        transform: scale(var(--press-scale));
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .button {
+      border-color: ButtonText;
+    }
+
+    .button[data-disabled] {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

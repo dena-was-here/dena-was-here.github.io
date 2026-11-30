@@ -1,0 +1,13 @@
+@layer components {
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--space-3xs);
+    padding-inline: var(--space-2xs);
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+    border: var(--border-hairline) solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+  }
+}

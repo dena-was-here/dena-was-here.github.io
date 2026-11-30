@@ -1,0 +1,58 @@
+@layer layout {
+  .spacer {
+    flex-shrink: 0;
+    inline-size: 100%;
+  }
+
+  .size-3xs {
+    block-size: var(--space-3xs);
+  }
+
+  .size-2xs {
+    block-size: var(--space-2xs);
+  }
+
+  .size-xs {
+    block-size: var(--space-xs);
+  }
+
+  .size-s {
+    block-size: var(--space-s);
+  }
+
+  .size-m {
+    block-size: var(--space-m);
+  }
+
+  .size-l {
+    block-size: var(--space-l);
+  }
+
+  .size-xl {
+    block-size: var(--space-xl);
+  }
+
+  .size-2xl {
+    block-size: var(--space-2xl);
+  }
+
+  .size-3xl {
+    block-size: var(--space-3xl);
+  }
+
+  .size-xs-s {
+    block-size: var(--space-xs-s);
+  }
+
+  .size-s-l {
+    block-size: var(--space-s-l);
+  }
+
+  .size-m-xl {
+    block-size: var(--space-m-xl);
+  }
+
+  .size-l-3xl {
+    block-size: var(--space-l-3xl);
+  }
+}

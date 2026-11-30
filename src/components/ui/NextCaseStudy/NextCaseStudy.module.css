@@ -1,0 +1,31 @@
+@layer components {
+  /* No tinted panel: a hairline, a label and the next title, big. */
+  .next {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding-block: var(--space-l-3xl);
+    border-block-start: var(--border-hairline) solid var(--color-text);
+  }
+
+  .title {
+    font-size: var(--step-5);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+
+    & a {
+      color: var(--color-text);
+
+      /* No underline (Dena, 2026-11-20): the big title and its arrow are clearly a link. */
+      text-decoration-line: none;
+    }
+
+    & a::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+  }
+}

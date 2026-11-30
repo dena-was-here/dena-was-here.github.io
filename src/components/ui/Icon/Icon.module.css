@@ -1,0 +1,20 @@
+@layer components {
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+  }
+
+  @media (forced-colors: active) {
+    .icon {
+      stroke: CanvasText;
+    }
+  }
+}

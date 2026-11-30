@@ -1,0 +1,113 @@
+/* Element defaults. Zero specificity via :where() so the kit always wins. */
+@layer base {
+  :where(html) {
+    /* The header is sticky: keep anchors and keyboard focus clear of it (WCAG 2.4.11). */
+    scroll-padding-block-start: calc(var(--header-clearance) + env(safe-area-inset-top));
+    font-family: var(--font-body);
+    line-height: var(--leading-normal);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    scrollbar-gutter: stable;
+  }
+
+  :where(body) {
+    min-block-size: 100dvh;
+    font-size: var(--step-0);
+
+    /* "anywhere" (not "break-word") also lowers min-content, so long words wrap inside
+       grid and flex items at 320px with 200% text instead of forcing a horizontal scroll. */
+    overflow-wrap: anywhere;
+  }
+
+  /* The page's width, without the scrollbar, for anything that runs edge to edge (Bento).
+     Without this, 100cqi falls back to the window, scrollbar included, and full-width
+     things ran off both edges by half a scrollbar on Windows. */
+  :where(main) {
+    container-type: inline-size;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+    hyphens: auto;
+  }
+
+  :where(p, li, figcaption, blockquote) {
+    text-wrap: pretty;
+  }
+
+  :where([id]) {
+    scroll-margin-block-start: var(--space-xl);
+  }
+
+  :where(a) {
+    color: var(--color-link);
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.25em;
+  }
+
+  :where(code, kbd, samp, pre) {
+    font-family: var(--font-mono);
+  }
+
+  /* Visible focus everywhere, never removed (BRIEF.md section 6). */
+  :where(:focus-visible) {
+    /* :where() has no specificity, so a component's own radius wins. */
+    border-radius: var(--radius-s);
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Smooth jumps to #links for visitors without JavaScript. With JavaScript (data-js),
+     scrollToHash glides there itself, and leaving this on would also make Back and Forward
+     restore the scroll position as a slow glide that anything can cut short. */
+  @media (prefers-reduced-motion: no-preference) {
+    :where(html:not([data-js]):focus-within) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* View Transitions (lib/viewTransition.ts: the CV's role switch and expertise list).
+     Only named elements animate: they slide to their new place with the standard spring,
+     and anything appearing, disappearing or rewording cross-fades. The rest of the page
+     updates at once, as it always has. */
+  :where(:root) {
+    view-transition-name: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--duration-base);
+    animation-timing-function: var(--ease-standard);
+  }
+
+  /* The pill is a plain shape, so its snapshot stretches to fill the slide rather than
+     keeping its old proportions when the options are different widths. */
+  ::view-transition-old(*.pill),
+  ::view-transition-new(*.pill) {
+    block-size: 100%;
+  }
+
+  /* Moving pieces are drawn above the page, so the switch's labels are in the transition
+     as well, layered over the pill as they are on the page. */
+  ::view-transition-group(*.pill-label) {
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(*) {
+      animation-duration: var(--duration-spring);
+      animation-timing-function: var(--ease-spring);
+    }
+  }
+
+  /* Reduced motion: things change place at once, and only the gentle cross-fade remains. */
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*) {
+      animation: none;
+    }
+  }
+}

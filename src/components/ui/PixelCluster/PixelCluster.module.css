@@ -1,0 +1,180 @@
+@layer components {
+  .cluster {
+    --cols: 8;
+    --pixel: var(--pixel-l);
+
+    /* Never wider than its share of the space it's in (--pixel-share, the whole width unless
+       a parent such as PageCorner narrows it), so big text on a small screen shrinks them. */
+    --cell: min(var(--pixel), var(--pixel-share) / (var(--cols) + 1));
+
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--cell));
+    grid-auto-rows: var(--cell);
+    inline-size: max-content;
+  }
+
+  .size-m {
+    --pixel: var(--pixel-m);
+  }
+
+  .size-l {
+    --pixel: var(--pixel-l);
+  }
+
+  /* A case study's own colour: the palette's eight tones become tints of its accent (only
+     ever mixed with white, so a pink never darkens towards purple). */
+  .accent {
+    --color-pixel-1: var(--color-accent);
+    --color-pixel-2: color-mix(in oklch, var(--color-accent) 85%, var(--color-surface));
+    --color-pixel-3: color-mix(in oklch, var(--color-accent) 70%, var(--color-surface));
+    --color-pixel-4: color-mix(in oklch, var(--color-accent) 55%, var(--color-surface));
+    --color-pixel-5: color-mix(in oklch, var(--color-accent) 40%, var(--color-surface));
+    --color-pixel-6: color-mix(in oklch, var(--color-accent) 28%, var(--color-surface));
+    --color-pixel-7: var(--color-accent);
+    --color-pixel-8: color-mix(in oklch, var(--color-accent) 50%, var(--color-surface));
+    --color-pixel-paint: var(--color-accent);
+  }
+
+  .cell {
+    --order: 0;
+    --tone: transparent;
+    --flicker: var(--tone);
+    --delays:
+      calc(var(--order) * var(--pixel-stagger)),
+      calc(var(--duration-slow) + var(--order) * var(--pixel-stagger));
+
+    position: relative;
+    background-color: var(--tone);
+
+    /* The paint layer: a pink overlay, so painting never fights the twinkle. */
+    &::after {
+      position: absolute;
+      inset: 0;
+      background-color: var(--color-pixel-paint);
+      content: '';
+      opacity: 0;
+    }
+  }
+
+  /* Tones map to tokens here, so no colour ever comes from script. */
+  .cell[data-tone='1'] {
+    --tone: var(--color-pixel-1);
+  }
+
+  .cell[data-tone='2'] {
+    --tone: var(--color-pixel-2);
+  }
+
+  .cell[data-tone='3'] {
+    --tone: var(--color-pixel-3);
+  }
+
+  .cell[data-tone='4'] {
+    --tone: var(--color-pixel-4);
+  }
+
+  .cell[data-tone='5'] {
+    --tone: var(--color-pixel-5);
+  }
+
+  .cell[data-tone='6'] {
+    --tone: var(--color-pixel-6);
+  }
+
+  .cell[data-tone='7'] {
+    --tone: var(--color-pixel-7);
+  }
+
+  .cell[data-tone='8'] {
+    --tone: var(--color-pixel-8);
+  }
+
+  .cell[data-twinkle='1'] {
+    --flicker: var(--color-pixel-1);
+  }
+
+  .cell[data-twinkle='2'] {
+    --flicker: var(--color-pixel-2);
+  }
+
+  .cell[data-twinkle='3'] {
+    --flicker: var(--color-pixel-3);
+  }
+
+  .cell[data-twinkle='4'] {
+    --flicker: var(--color-pixel-4);
+  }
+
+  .cell[data-twinkle='5'] {
+    --flicker: var(--color-pixel-5);
+  }
+
+  .cell[data-twinkle='6'] {
+    --flicker: var(--color-pixel-6);
+  }
+
+  .cell[data-twinkle='7'] {
+    --flicker: var(--color-pixel-7);
+  }
+
+  .cell[data-twinkle='8'] {
+    --flicker: var(--color-pixel-8);
+  }
+
+  /* A pointer paints pixels pink (empty ones too). Colour only, so it's fine under
+     reduced motion; the slow fade back is added below for everyone else. */
+  @media (hover: hover) {
+    .cell:is(:hover, :focus)::after {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pixel-in {
+    from {
+      opacity: 0;
+      transform: scale(var(--pixel-start-scale));
+    }
+  }
+
+  @keyframes pixel-twinkle {
+    to {
+      background-color: var(--flicker);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cell {
+      animation: pixel-in var(--duration-slow) var(--ease-out-expo) both;
+      animation-delay: calc(var(--order) * var(--pixel-stagger));
+    }
+
+    .cell::after {
+      transition: opacity var(--pixel-fade) var(--ease-standard) var(--pixel-hold);
+    }
+
+    /* Two flickers after arriving (about five seconds in all), then still. */
+    .cell[data-twinkle] {
+      animation:
+        pixel-in var(--duration-slow) var(--ease-out-expo) both,
+        pixel-twinkle var(--pixel-twinkle) var(--ease-in-out) 2 alternate;
+      animation-delay: var(--delays);
+    }
+
+    /* While a pointer rests on the cluster, the twinkling carries on. */
+    .cluster:where(:hover, :focus-within) .cell[data-twinkle] {
+      animation-iteration-count: 1, infinite;
+    }
+
+    /* Painting is instant; the fade back (above) waits a moment first. */
+    .cell:is(:hover, :focus)::after {
+      transition-duration: var(--duration-instant);
+      transition-delay: var(--duration-instant);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cluster {
+      display: none;
+    }
+  }
+}

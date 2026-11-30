@@ -1,0 +1,6 @@
+@layer components {
+  .icon-only {
+    aspect-ratio: 1;
+    padding: 0;
+  }
+}

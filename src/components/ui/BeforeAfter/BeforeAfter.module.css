@@ -1,0 +1,84 @@
+@layer components {
+  .figure {
+    --ratio: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+  }
+
+  /* Tall images: as wide as fits the whole image in the window, centred, but never narrower
+     than about a real phone (24em), so a short window doesn't shrink it to a sliver. */
+  .fit-height {
+    inline-size: min(100%, max(24em, calc((100svh - 2 * var(--space-xl)) * var(--ratio))));
+    margin-inline: auto;
+  }
+
+  .slider {
+    --position: 50;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--media-radius);
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  /* "After" shows from the start edge up to the divider; "before" fills the rest. */
+  .after {
+    clip-path: inset(0 calc(100% - var(--position) * 1%) 0 0);
+  }
+
+  .track {
+    position: relative;
+    z-index: var(--z-raised);
+    inline-size: 100%;
+    block-size: 100%;
+    cursor: ew-resize;
+  }
+
+  .thumb {
+    inset-block-start: 50%;
+    display: grid;
+    place-items: center;
+    inline-size: var(--target-min);
+    block-size: var(--target-min);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: var(--border-thick) solid var(--color-text);
+    border-radius: var(--radius-round);
+    box-shadow: var(--shadow-m);
+
+    /* The divider line. */
+    &::before {
+      position: absolute;
+      inset-block: -100dvh;
+      z-index: var(--z-below);
+      inline-size: var(--border-thick);
+      content: '';
+      background-color: var(--color-surface);
+    }
+
+    &[data-focus-visible] {
+      outline: var(--focus-width) solid var(--color-focus);
+      outline-offset: var(--focus-offset);
+    }
+  }
+
+  .caption {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .thumb {
+      border-color: CanvasText;
+    }
+  }
+}

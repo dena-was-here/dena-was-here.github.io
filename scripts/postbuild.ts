@@ -1,0 +1,79 @@
+/**
+ * Runs after `react-router build`.
+ * - Copies the prerendered /404 page to 404.html, which Netlify, Vercel, GitHub Pages and
+ *   `serve` all return (with a 404 status) for addresses that don't exist.
+ * - Deletes stylesheets nothing links to. The prerender step leaves a second copy of the
+ *   site's CSS (same rules, another order) that no page or script uses (2026-11-24).
+ * - Makes the link preview pictures (see the end).
+ */
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import sharp from 'sharp';
+import { PREVIEW_HEIGHT, PREVIEW_WIDTH } from '../src/lib/meta';
+import { caseStudySources } from './case-study-sources';
+
+const client = join(process.cwd(), 'build/client');
+const source = join(client, '404/index.html');
+
+if (!existsSync(source)) {
+  console.error('postbuild: build/client/404/index.html is missing (is /404 prerendered?)');
+  process.exit(1);
+}
+copyFileSync(source, join(client, '404.html'));
+console.log('postbuild: wrote build/client/404.html');
+
+function files(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? files(join(dir, entry.name)) : [join(dir, entry.name)],
+  );
+}
+
+const all = files(client);
+const text = all
+  .filter((file) => /\.(html|js)$/.test(file))
+  .map((file) => readFileSync(file, 'utf8'))
+  .join('\n');
+for (const css of all.filter((file) => file.endsWith('.css'))) {
+  const name = css.split(/[\\/]/).at(-1) ?? '';
+  if (!text.includes(name)) {
+    rmSync(css);
+    console.log(`postbuild: removed unused ${name}`);
+  }
+}
+
+/*
+ * Link preview pictures (og:image, see src/lib/meta.ts): 1200 x 630 JPEGs in build/client/og/.
+ * Each case study uses its cover; the home page and CV use the four covers as a 2 x 2 grid.
+ */
+const og = join(client, 'og');
+mkdirSync(og, { recursive: true });
+const covers = caseStudySources().flatMap((study) =>
+  study.cover ? [{ slug: study.slug, cover: study.cover }] : [],
+);
+const W = PREVIEW_WIDTH;
+const H = PREVIEW_HEIGHT;
+
+for (const study of covers) {
+  await sharp(study.cover)
+    .resize(W, H, { fit: 'cover' })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(join(og, `${study.slug}.jpg`));
+}
+
+const GAP = 8;
+const tileW = (W - GAP * 3) / 2;
+const tileH = (H - GAP * 3) / 2;
+const tiles = await Promise.all(
+  covers.slice(0, 4).map(async (study, index) => ({
+    input: await sharp(study.cover)
+      .resize(Math.round(tileW), Math.round(tileH), { fit: 'cover' })
+      .toBuffer(),
+    left: Math.round(GAP + (index % 2) * (tileW + GAP)),
+    top: Math.round(GAP + Math.floor(index / 2) * (tileH + GAP)),
+  })),
+);
+await sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } })
+  .composite(tiles)
+  .jpeg({ quality: 82, mozjpeg: true })
+  .toFile(join(og, 'home.jpg'));
+console.log(`postbuild: wrote ${String(covers.length + 1)} link preview pictures`);

@@ -1,0 +1,20 @@
+@layer components {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding-block: var(--space-m-xl) var(--space-l); /* Same top as a compact Section. */
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    max-inline-size: var(--measure);
+  }
+
+  .media {
+    overflow: hidden;
+    border-radius: var(--media-radius);
+  }
+}

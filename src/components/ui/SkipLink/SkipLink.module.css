@@ -1,0 +1,24 @@
+@layer components {
+  .skip-link {
+    position: absolute;
+    z-index: var(--z-skip-link);
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-min);
+    min-inline-size: var(--target-min);
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-inverse);
+    background-color: var(--color-surface-inverse);
+    border-radius: var(--radius-m);
+    translate: 0 -300%;
+
+    &:focus,
+    &:focus-visible {
+      translate: none;
+    }
+  }
+}

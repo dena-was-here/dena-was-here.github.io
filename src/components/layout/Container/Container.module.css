@@ -1,0 +1,20 @@
+@layer layout {
+  /* Fills its parent (never wider, even in grid/flex with auto margins, where Safari would
+     otherwise size it to its content) and caps at the chosen width plus gutters. */
+  .container {
+    --container-gutter: max(var(--gutter), env(safe-area-inset-left));
+
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-inline: auto;
+    padding-inline: var(--container-gutter);
+  }
+
+  .content {
+    max-inline-size: calc(var(--content-max) + 2 * var(--container-gutter));
+  }
+
+  .wide {
+    max-inline-size: calc(var(--content-wide) + 2 * var(--container-gutter));
+  }
+}

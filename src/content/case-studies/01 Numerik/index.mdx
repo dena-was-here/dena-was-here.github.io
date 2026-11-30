@@ -1,0 +1,165 @@
+---
+title: Numerik design system
+summary: From one chaotic Figma page to a design library used in 80+ design files.
+role: 'Sole designer: structure, components, tokens, documentation, and keeping it aligned with code'
+timeframe: 2022 to now
+team: Designer embedded in Numerik's development team, working with the engineers
+tools:
+  - Figma (components, variants, variables)
+  - Vuetify
+  - Vue.js
+  - CSS/SASS
+outcome: From one crashing Figma file to a published library of 48 components and 108 component sets, used in 80+ design files and kept in step with our Vuetify front end.
+tags:
+  - Sole designer
+  - Design systems
+  - Figma
+  - Vuetify
+coverAlt: 'Pieces of the Numerik design system laid out at an angle: button states, the Figtree and Roboto type pairing, the blue colour scale and performance colours, alert messages, and dashboard cards for insights, revenue, team activity and a sales leaderboard.'
+accent: '#0A7480'
+---
+
+import legacyFile from './legacy-file.png?responsive';
+import libraryPages from './library-pages.png?responsive';
+import switchDocs from './switch-docs.png?responsive';
+import postsFigma from './posts-figma.jpg?responsive';
+import postsApp from './posts-app.jpg?responsive';
+import colourStudy from './colour-study.png?responsive';
+
+<CaseStudySection title="The starting point" eyebrow="01">
+
+When I joined Numerik, the design system was a single Figma page with a handful of scattered, inconsistent components. None of them used props or variants, and very few were actually useful.
+
+Every mockup lived in that same file, so it was very slow to load and crashed a lot. Designing anything new meant fighting the file first.
+
+It was also mobile only. Every design was drawn at 360px wide, even though the app is fully responsive, so nobody was designing the desktop view at all.
+
+<Figure
+  src={legacyFile}
+  alt="Part of the old Figma file: rows of small mobile screens on a grey canvas, one row per feature, each row labelled Mobile 360px."
+  caption="Part of the old file, where the designs and the library lived together. One row per feature, and every screen mobile only, at 360px."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="What I built" eyebrow="02">
+
+It didn't take much convincing. The file was crashing for everyone, and on Figma's free plan there wasn't much we could do about it, so I needed the company to upgrade our plan. Honestly, the problem sold the solution.
+
+I rebuilt it as a proper system on my own, and it has grown steadily since. Most of the groundwork was done by hand, before AI tools could help with the heavy lifting.
+
+<Stats>
+  <Stat value="48" label="standalone components" />
+  <Stat value="108" label="component sets" />
+</Stats>
+
+It now has four parts:
+
+<ProcessSteps>
+  <ProcessStep title="A separate component library">
+    Documented, with props, variants and variables, and published so it's imported into every new
+    design.
+  </ProcessStep>
+  <ProcessStep title="Design tokens">
+    Brand and colour, typography and sizing tokens keep the whole system consistent.
+  </ProcessStep>
+  <ProcessStep title="Templates">
+    New designs start from a template, so every file is set up the same way.
+  </ProcessStep>
+  <ProcessStep title="One file per design">
+    Each new design lives in its own file, instead of everything piled into one. One-off components
+    for a particular design stay in that file's local assets, so the library stays clean.
+  </ProcessStep>
+</ProcessSteps>
+
+<Figure
+  src={libraryPages}
+  bleed="wide"
+  alt="The component library in Figma. Down the side, its pages: Cover page, Icons & Typography, Colours, Form elements, Navigation, Tables, Calendar, Pickers, Chips & badges and more. Open on the canvas, the Form elements page, with a documented board for each component: v-btn, v-fab, v-select, v-text-field, Select Group, v-treeview, v-checkbox, v-radio, v-flyout-search and v-switch."
+  caption="The library is split into pages by type of component. This is the Form elements page: one documented board per component, named after its Vuetify equivalent."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="Keeping design and code in step" eyebrow="03">
+
+Vuetify was already Numerik's component library when I joined. We build our own components on top of it where we need to, but it gives us a consistent base and speeds up development. One way or another, I'd have championed building with components.
+
+Because our developers build with Vuetify, I designed the Figma library to follow Vuetify's components and conventions. What we design maps onto what the developers actually have to build with, rather than inventing things the code can't do.
+
+I also keep an eye on the code side, making sure the right variables are applied so the tokens in Figma and our front-end theme stay in sync.
+
+<Figure
+  src={switchDocs}
+  framed
+  alt="The documentation board for v-switch in the Figma library: the main component with all its variants, a table of component properties, a section each for the off, on and disabled states and the two track types, and developer notes."
+  caption="Every component gets a board like this one for the switch, named after its Vuetify equivalent and linked to Vuetify's own docs, with notes written for the developers."
+/>
+
+<Figure
+  images={[
+    {
+      src: postsFigma,
+      alt: 'The Posts feed designed in Figma: tabs for My Posts, Team Posts and My To Do, a filter bar, and a post card with a business name, photos, a note, reactions and comments.',
+    },
+    {
+      src: postsApp,
+      alt: 'The same Posts screen in the live app, with the same tabs, filter bar and post card.',
+    },
+  ]}
+  caption="First, a screen designed in Figma from the library's components. Then the same screen as built in the app, with the same tabs, filter bar and post card."
+/>
+
+<Callout title="The UI fixit list">
+
+About six months after I joined Numerik, I introduced a "UI fixit" ticket that runs every sprint. Everyone adds to it: me, the developers, the CEO and support. Customers don't add to it directly, but their feedback can end up on it through support.
+
+Once a sprint, I fix the issues myself in the code. It's become the bucket for the tiny issues the devs never get around to, it keeps the product looking polished, and it keeps me up to date with what's happening in the code.
+
+</Callout>
+
+</CaseStudySection>
+
+<CaseStudySection title="What changed" eyebrow="04">
+
+The library is used by me (the only designer in the village), our five developers, and our CEO, who likes to create his own designs now and then. Two contract designers have also worked in it, and that's gone well.
+
+<Stats>
+  <Stat value="80+" label="design files built on the library" />
+  <Stat value="5" label="developers working from it" />
+</Stats>
+
+Designing new screens and updating existing ones is now a lot smoother. Four examples:
+
+**Both views, every time.** Since taking over, I design both the mobile and the desktop views, mobile first or desktop first depending on the use case. Mobile buttons often need a bigger tap target, and because size is a variant prop on the button, switching between them takes one click. It's a small thing you take for granted, until you don't have it.
+
+**Trying a new look cheaply.** About a year ago we explored making the brand blues more vibrant, to give the product more energy. Because colour lives in variable tokens, I could apply the alternative theme across existing mockups very easily. We decided not to go ahead, but we made that call looking at real screens rather than guessing.
+
+**Straight to high fidelity.** Stakeholders at Numerik respond best to seeing exactly how something will look. With components for every repeatable element, simple layouts can go straight to high-fidelity mockups. I still use wireframes when I'm working through structure and flow.
+
+**Ready for AI-assisted builds.** We've since started using Figma's MCP server with Claude Code, and having proper components and variables has been infinitely useful there: the designs that go through to Claude Code come out at pretty good fidelity. Work I did to keep design and code in step for people now pays off for the AI tools too.
+
+<Callout title="Colour isn't enough on its own">
+
+The system's one big accessibility weakness is the green and red we use for performance. One of our colour-blind users told us they found them hard to tell apart, which was great feedback. In a 10% day, I put together alternative colour schemes and tested them with colour-blind workmates and users, then started building a theme swapper. It hasn't made it into the app yet. We already pair colour with icons and labels where it's practical.
+
+</Callout>
+
+<Figure
+  src={colourStudy}
+  bleed="wide"
+  alt="Colour study. On the left, the current performance colours: a green scale and a red scale, each shade labelled with its hex value. On the right, three alternative pairings: green with deep purple, green with purple, marked with a tick, and blue with red. Arrows on each scale show which colour means up and which means down."
+  caption="The current green and red, then the alternative pairings I tested with colour-blind workmates and users. The tick marks green with purple."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="What I'd do differently" eyebrow="05">
+
+**Icons.** We use Font Awesome, and I pull the subset of icons we use down into our component library. That was a legacy decision. Now I'd probably use the Font Awesome plugin for Figma to display icons instead: less to maintain, and easier to add new icons.
+
+**The colour-blind theme.** Finishing the theme swapper is the first thing I'd pick back up.
+
+**Documentation.** Each component is documented on its own board in Figma, like the switch above. In future I'd keep all of this component documentation in Storybook instead. I've started setting it up at Numerik, but it isn't live yet.
+
+</CaseStudySection>

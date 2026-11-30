@@ -1,0 +1,27 @@
+@layer components {
+  .text {
+    max-inline-size: var(--measure);
+    text-wrap: pretty;
+  }
+
+  .size-small {
+    font-size: var(--step--1);
+  }
+
+  .size-base {
+    font-size: var(--step-0);
+  }
+
+  .size-lead {
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+  }
+
+  .tone-default {
+    color: var(--color-text);
+  }
+
+  .tone-muted {
+    color: var(--color-text-muted);
+  }
+}

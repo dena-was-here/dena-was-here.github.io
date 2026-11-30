@@ -1,0 +1,11 @@
+@layer utilities {
+  /* Hidden visually, still read by assistive tech. */
+  .visually-hidden:not(:focus-within, :active) {
+    position: absolute;
+    overflow: hidden;
+    inline-size: var(--visually-hidden-size);
+    block-size: var(--visually-hidden-size);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}

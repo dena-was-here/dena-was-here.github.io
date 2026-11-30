@@ -1,0 +1,43 @@
+@layer components {
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+  }
+
+  .bullet {
+    padding-inline-start: var(--space-m);
+
+    & > li::marker {
+      color: var(--color-text-muted);
+    }
+  }
+
+  /* Square teal pixels for bullets, matching the CV's pixel bullets (8px, 12px from the text).
+     The pixel sits in the middle of the first line, however many lines the item wraps to. */
+  .pixel {
+    padding: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+
+    & > li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: var(--space-xs);
+    }
+
+    & > li::before {
+      inline-size: var(--pixel-bullet);
+      block-size: var(--pixel-bullet);
+      margin-block-start: calc((var(--leading-normal) * 1em - var(--pixel-bullet)) / 2);
+      content: '';
+      background-color: var(--color-pixel-1);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pixel > li::before {
+      background-color: CanvasText;
+    }
+  }
+}

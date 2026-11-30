@@ -1,0 +1,40 @@
+@layer components {
+  .example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* see .canvas */
+    gap: var(--space-s);
+    padding-block: var(--space-l);
+    border-block-start: var(--border-hairline) solid var(--color-border);
+  }
+
+  .description {
+    max-inline-size: var(--measure);
+    color: var(--color-text-muted);
+  }
+
+  .canvas {
+    position: relative;
+    display: grid;
+
+    /* A container, so demos that size themselves to their space (cqi) see the canvas. */
+    container-type: inline-size;
+
+    /* minmax(0, 1fr), not the default auto track: lets demos shrink below their
+       min-content in WebKit at 320px + 200% text, instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+    padding: var(--space-m);
+    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+  }
+
+  /* Visible boxes for layout demos. */
+  .canvas :where([data-kit-box]) {
+    padding: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    background-color: var(--color-surface);
+    border: var(--border-hairline) dashed var(--color-border-strong);
+    border-radius: var(--radius-s);
+  }
+}

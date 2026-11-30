@@ -1,0 +1,9 @@
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+  }
+}

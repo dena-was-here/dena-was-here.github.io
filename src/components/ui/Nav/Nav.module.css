@@ -1,0 +1,74 @@
+@layer components {
+  .list {
+    display: flex;
+    gap: var(--space-3xs) var(--space-s);
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+  }
+
+  .horizontal {
+    flex-flow: row wrap;
+  }
+
+  .vertical {
+    flex-direction: column;
+  }
+
+  /* Small, bold, uppercase: chrome that gets out of the way of the work. */
+  .link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    padding-inline: var(--space-3xs);
+    font-size: var(--step--1);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+    text-decoration: none;
+    text-transform: uppercase;
+
+    /* The indicator bar: scaled in from the start edge, transform only. */
+    &::after {
+      position: absolute;
+      inset-inline: var(--space-3xs);
+      inset-block-end: var(--space-2xs);
+      block-size: var(--border-thick);
+      content: '';
+      background-color: currentcolor;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    /* Hover and focus: the bar grows across the whole word (Dena, 2026-11-20). */
+    &:hover::after,
+    &:focus-visible::after {
+      transform: none;
+    }
+
+    &[aria-current='page']::after {
+      background-color: var(--color-accent);
+      transform: none;
+    }
+  }
+
+  /* Stacked links line up on the left edge rather than centring in their 44px box. */
+  .vertical .link {
+    justify-content: flex-start;
+    font-size: var(--step-2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .link::after {
+      transition: transform var(--duration-base) var(--ease-out-expo);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .link[aria-current='page']::after {
+      background-color: Highlight;
+    }
+  }
+}

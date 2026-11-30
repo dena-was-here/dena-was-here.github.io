@@ -1,0 +1,43 @@
+@layer components {
+  .stagger {
+    gap: var(--space-m);
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min)), 1fr));
+  }
+
+  @keyframes stagger-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--travel-m));
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .stagger > * {
+        animation: stagger-in auto var(--ease-linear) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+
+      .stagger > :nth-child(3n + 2) {
+        animation-range: entry 10% entry 70%;
+      }
+
+      .stagger > :nth-child(3n + 3) {
+        animation-range: entry 20% entry 80%;
+      }
+    }
+  }
+}

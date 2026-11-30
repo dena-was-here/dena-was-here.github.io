@@ -1,0 +1,52 @@
+@layer components {
+  /* Flat like the rest of the site: a hairline, not a shadow, separates it from the page. */
+  .popover {
+    min-inline-size: 12em;
+    max-inline-size: calc(100dvi - 2 * var(--space-s));
+    max-block-size: calc(100dvh - 2 * var(--space-s));
+    overflow: auto;
+    overscroll-behavior: contain;
+    background-color: var(--color-surface);
+    border: var(--border-hairline) solid var(--color-border);
+    border-radius: var(--radius-l);
+  }
+
+  .dialog {
+    padding: var(--space-s) var(--space-m);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes drop-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--travel-s) * -1));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .popover[data-entering] {
+      animation: drop-in var(--duration-fast) var(--ease-out-expo);
+    }
+
+    .popover[data-exiting] {
+      animation: fade-in var(--duration-fast) var(--ease-standard) reverse;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .popover[data-entering] {
+      animation: fade-in var(--duration-fast) var(--ease-linear);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .popover {
+      border-color: CanvasText;
+    }
+  }
+}

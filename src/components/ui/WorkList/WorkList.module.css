@@ -1,0 +1,220 @@
+@layer components {
+  .list {
+    container-type: inline-size;
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+    border-block-end: var(--border-hairline) solid var(--color-border);
+  }
+
+  .item {
+    --index: 0;
+
+    border-block-start: var(--border-hairline) solid var(--color-border);
+  }
+
+  /* Narrow: tile, then the words, then the facts, stacked. */
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-s) var(--space-m);
+    align-items: start;
+    padding: var(--space-m) var(--space-s);
+    margin-inline: calc(-1 * var(--space-s));
+    border-radius: var(--radius-l);
+
+    /* The title link is the only link; stretch its hit area over the row. */
+    & a::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      content: '';
+    }
+  }
+
+  .body {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+
+    /* The row's tint and arrow show hover; no underline on the title (Dena, 2026-11-19).
+       Keyboard focus still gets the focus ring. */
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-min);
+      text-decoration-line: none;
+    }
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-s);
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B';
+  }
+
+  .arrow {
+    display: flex;
+    align-self: center;
+    font-size: var(--step-2);
+    color: var(--color-text);
+  }
+
+  /* Roomy: tile | words | facts | arrow, all in one line. */
+  @container (inline-size >= 52em) {
+    .row {
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 14em) auto;
+      gap: var(--space-l);
+      align-items: center;
+      padding: var(--space-l) var(--space-m);
+      margin-inline: calc(-1 * var(--space-m));
+    }
+
+    .body {
+      grid-column: auto;
+    }
+
+    .meta {
+      flex-direction: column;
+    }
+  }
+
+  /* ---- The pixel tile ---------------------------------------------------- */
+  .tile {
+    /* 12 columns that always fit, even with big text on a small screen. */
+    --cell: min(var(--pixel-s), 7cqi);
+
+    display: grid;
+    grid-template-rows: repeat(4, var(--cell));
+    grid-auto-columns: var(--cell);
+    grid-auto-flow: column;
+    grid-column: 1 / -1;
+  }
+
+  @container (inline-size >= 52em) {
+    .tile {
+      grid-column: auto;
+    }
+  }
+
+  .cell {
+    --col: 0;
+    --grow: 0;
+    --shade: transparent;
+    --flicker-delays: calc(var(--grow) * var(--pixel-grow-stagger)), var(--duration-base);
+
+    background-color: var(--shade);
+  }
+
+  /* Shades of the study's accent, from full strength to light. */
+  .cell[data-shade='1'] {
+    --shade: var(--color-accent);
+  }
+
+  .cell[data-shade='2'] {
+    --shade: color-mix(in oklch, var(--color-accent) 78%, var(--color-surface));
+  }
+
+  .cell[data-shade='3'] {
+    --shade: color-mix(in oklch, var(--color-accent) 58%, var(--color-surface));
+  }
+
+  .cell[data-shade='4'] {
+    --shade: color-mix(in oklch, var(--color-accent) 38%, var(--color-surface));
+  }
+
+  /* The tile's extra columns wait for a hover or focus on the row. */
+  .cell[data-extra] {
+    opacity: 0;
+  }
+
+  .row:where(:hover, :focus-within) .cell[data-extra] {
+    opacity: 1;
+  }
+
+  /* Hover and focus: a wash of the accent, and the arrow takes it too. */
+  .row:is(:hover, :focus-within) {
+    background-color: var(--color-accent-subtle);
+
+    & .arrow {
+      color: var(--color-accent);
+    }
+  }
+
+  @keyframes pixel-in {
+    from {
+      opacity: 0;
+      transform: scale(var(--pixel-start-scale));
+    }
+  }
+
+  @keyframes pixel-grow {
+    from {
+      opacity: 0;
+      transform: scale(var(--pixel-start-scale));
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pixel-flicker {
+    to {
+      background-color: var(--color-accent-subtle);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each row's tile pops in, a column at a time, a beat after the row above. */
+    .cell {
+      animation: pixel-in var(--duration-slow) var(--ease-out-expo) both;
+      animation-delay: calc(
+        (var(--index) * 4 + var(--col)) * var(--pixel-grow-stagger) + var(--duration-fast)
+      );
+    }
+
+    .cell[data-extra] {
+      animation: none;
+    }
+
+    .row {
+      transition: background-color var(--duration-base) var(--ease-standard);
+    }
+
+    .arrow {
+      transition:
+        color var(--duration-base) var(--ease-standard),
+        transform var(--duration-base) var(--ease-out-expo);
+    }
+
+    .row:is(:hover, :focus-within) .arrow {
+      transform: translateX(var(--space-3xs));
+    }
+
+    .row:where(:hover, :focus-within) .cell[data-extra] {
+      animation: pixel-grow var(--duration-base) var(--ease-out-expo) both;
+      animation-delay: calc(var(--grow) * var(--pixel-grow-stagger));
+    }
+
+    /* While the row is hovered or focused, a few of its pixels flicker. */
+    .row:where(:hover, :focus-within) .cell[data-twinkle] {
+      animation:
+        pixel-grow var(--duration-base) var(--ease-out-expo) both,
+        pixel-flicker var(--pixel-twinkle) var(--ease-in-out) infinite alternate;
+      animation-delay: var(--flicker-delays);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tile {
+      display: none;
+    }
+  }
+}

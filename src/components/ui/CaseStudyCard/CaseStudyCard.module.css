@@ -1,0 +1,54 @@
+@layer components {
+  .item {
+    container-type: inline-size;
+  }
+
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
+    border-block-start: var(--border-thick) solid var(--color-accent);
+    padding-block-start: var(--space-s);
+
+    /* The title link is the only link; stretch its hit area over the card. */
+    & a::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+  }
+
+  .media {
+    overflow: hidden;
+    border-radius: var(--media-radius);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+
+    & a {
+      color: var(--color-text);
+      text-decoration-color: var(--color-accent);
+    }
+  }
+
+  @container (inline-size >= 36em) {
+    .adaptive {
+      grid-template-columns: 2fr 3fr;
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .media :where(img) {
+      transition: transform var(--duration-slow) var(--ease-out-expo);
+    }
+
+    .card:is(:hover, :focus-within) .media :where(img) {
+      transform: scale(1.03);
+    }
+  }
+}

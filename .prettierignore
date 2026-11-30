@@ -1,0 +1,9 @@
+build/
+.react-router/
+coverage/
+test-results/
+playwright-report/
+.lighthouseci/
+package-lock.json
+tests/fixtures/
+tests/e2e/**/*-snapshots/

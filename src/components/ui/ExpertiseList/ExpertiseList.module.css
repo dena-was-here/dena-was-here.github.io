@@ -1,0 +1,35 @@
+@layer components {
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min)), 1fr));
+    gap: var(--space-l);
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+  }
+
+  /* Each item and the "Show more" button carry their own view-transition-name (set by
+     ExpertiseList.tsx), so a reorder slides them and changed wording cross-fades. */
+  .item,
+  .more {
+    --transition-name: none;
+
+    view-transition-name: var(--transition-name);
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .more {
+    align-self: flex-start;
+  }
+}

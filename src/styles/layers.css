@@ -1,0 +1,6 @@
+/*
+ * Cascade order (BRIEF.md section 3). Loaded first, so this statement fixes the order
+ * no matter which file is injected first. scripts/check-layers.ts checks every CSS file
+ * in src/ only uses these layers.
+ */
+@layer reset, tokens, base, layout, components, utilities, overrides;

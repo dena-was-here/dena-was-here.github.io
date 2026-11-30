@@ -1,0 +1,54 @@
+/* Gap classes shared by the layout primitives (Stack, Cluster, Grid): .gap-<token>. */
+@layer layout {
+  .gap-3xs {
+    gap: var(--space-3xs);
+  }
+
+  .gap-2xs {
+    gap: var(--space-2xs);
+  }
+
+  .gap-xs {
+    gap: var(--space-xs);
+  }
+
+  .gap-s {
+    gap: var(--space-s);
+  }
+
+  .gap-m {
+    gap: var(--space-m);
+  }
+
+  .gap-l {
+    gap: var(--space-l);
+  }
+
+  .gap-xl {
+    gap: var(--space-xl);
+  }
+
+  .gap-2xl {
+    gap: var(--space-2xl);
+  }
+
+  .gap-3xl {
+    gap: var(--space-3xl);
+  }
+
+  .gap-xs-s {
+    gap: var(--space-xs-s);
+  }
+
+  .gap-s-l {
+    gap: var(--space-s-l);
+  }
+
+  .gap-m-xl {
+    gap: var(--space-m-xl);
+  }
+
+  .gap-l-3xl {
+    gap: var(--space-l-3xl);
+  }
+}

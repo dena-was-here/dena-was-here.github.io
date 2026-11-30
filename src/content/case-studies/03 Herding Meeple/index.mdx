@@ -1,0 +1,131 @@
+---
+title: Herding Meeple
+summary: "A board game app for my gaming group: I tested the idea with a quick vibe-coded prototype, and now I'm designing it properly."
+role: 'Everything: the idea, the vibe-coded prototype and the new design'
+timeframe: '2025 to now'
+team: 'Me, with feedback from my gaming group and the people they game with, and now a developer friend'
+tools:
+  - Firebase Studio
+  - Claude
+  - Figma
+outcome: A quick prototype proved the idea with real players. Now I'm designing the app properly, from flows and wireframes to a look with the personality of a board game.
+tags:
+  - Product design
+  - User flows
+  - Vibe coding
+coverAlt: 'Pieces of the new Herding Meeple design laid out at an angle: the logo, a sheep with a unicorn horn beside the line "Board gaming''s digital shepherd"; the colour palette in light and dark; the Gabarito and Poppins type pairing; a "My games" library of game cards including Wingspan, Catan and Dixit; a game page for Wingspan; and a crew screen with an "Invite a friend" button.'
+# Herding Meeple's brand green, from the design's colour swatches. Darkened automatically where it's used for text.
+accent: '#63c3a3'
+---
+
+import wireframesGetIn from './wireframes-get-in.png?responsive';
+import flowsCrewMeetups from './flows-crew-meetups.png?responsive';
+import logo from './logo.png?responsive';
+import sheepicornMeh from './sheepicorn-meh.png?responsive';
+import sheepicornPrance from './sheepicorn-prance.png?responsive';
+import sheepicornCelebrate from './sheepicorn-celebrate.png?responsive';
+import gameLight from './game-light.png?responsive';
+import gameDark from './game-dark.png?responsive';
+import { BeforeAfter } from '../../../components/ui/BeforeAfter';
+
+<CaseStudySection title="The problem" eyebrow="01">
+
+Our gaming nights always started the same way: everyone turned up with boxes and boxes of games from home, because none of us really knew what we wanted to play. Then we'd only get through one or two of them, because good games take time to play.
+
+Over some drinks and food, we got talking about an app that could sort this out and what it would look like. I took the idea and ran with it.
+
+</CaseStudySection>
+
+<CaseStudySection title="Testing the idea fast" eyebrow="02">
+
+I'm a designer first, but I wanted to know whether the idea worked before designing it properly. So in late 2025 I vibe coded a prototype: after a quick try of Draftbit and Supabase, I built it in Firebase Studio, with Claude helping with the vibe coding. My gaming group started using it and shared it with the people they game with, which gave me real feedback fast.
+
+It also showed me vibe coding's limits. Changing one thing would rewrite code somewhere unrelated, the app looked generic and flat, and chat and notifications need a proper developer.
+
+</CaseStudySection>
+
+<CaseStudySection title="What the prototype taught me" eyebrow="03">
+
+The part I use most turned out to be the simplest: seeing my friends' game libraries. I can see what they own, whether we own the same games (so I don't need to bring mine next time I'm at their house), and what I could borrow.
+
+Using it with friends confirmed what I'd suspected: notifications working properly is going to be a big deal, and that's where I need a developer's help. Their feedback surfaced bugs, which I've been able to fix quickly. It also got people thinking of lots of other things they'd love the app to do, which have all gone on my backlog.
+
+All of that told me the idea was worth designing properly.
+
+</CaseStudySection>
+
+<CaseStudySection title="Designing it properly" eyebrow="04">
+
+The new design is about the things a vibe-coded prototype skips over: the brand, and the user experience. Claude has helped here too, speeding up parts of the design process.
+
+**Flows before screens.** First I worked out what the MVP should be, and once I had, the navigation came fairly naturally. Then I mapped the main journeys. Starting a group goes straight to inviting your crew; friends open the link, sign in if they need to, and land inside the group. For a meetup, everyone in the group is invited, can RSVP from wherever they see it, and anyone going is asked what they're bringing.
+
+<Figure
+  src={flowsCrewMeetups}
+  bleed="wide"
+  alt="Two flow diagrams. Start a group and invite your crew: from the Groups tab, tap add, New group, then Invite your crew, which opens the phone's share sheet. A friend who opens the invite link signs in and makes a player card if they need to, then joins and lands on the group's info, where Jo joined is posted to the chat. Plan a meetup and RSVP: the host taps add on Meetups, creates a new meetup, and the group gets a push notification and a chat card. A group member RSVPs from Home or the notification bell: Going leads to the games coming and What are you bringing?; Maybe sets a reminder the day before and two hours before; Can't keeps them in the loop."
+  caption="Two of the main journeys: starting a group and inviting your crew, and planning a meetup."
+/>
+
+**Wireframes with the reasoning beside them.** Each wireframe carries its decisions with it. Getting in is a good example. The prototype's sign-in is a little clunky and there's no real onboarding, so fixing that mattered to me. Now there's one flow for new and returning players, with no separate sign-up. Invite links show the group first, then ask you to sign in. Making your player card is the only setup step.
+
+<Figure
+  src={wireframesGetIn}
+  bleed="wide"
+  alt="Four wireframes for getting in, with notes. Landing: the line Your gaming group's digital shepherd above three feature cards fanned like a hand, Everyone's shelves, Plan game night and Invite your crew, and Continue with Google and Continue with email buttons pinned to the bottom, the last used one marked Last signed in. Continue with email opens as a sheet over the landing. Enter code: a six-digit code sent by email that submits itself on the last digit. Make your player card: pick an avatar or use your Google photo, a display name and a player colour, then Let's play."
+  caption="Getting in: landing, sign-in and making your player card, with the reasoning written beside each screen."
+/>
+
+**Getting your games in, fast.** The library only works if everyone's games are in, so filling yours out quickly is key to removing a barrier to adoption. One feature I'm really proud of carries over from the prototype: take a photo of your collection, confirm the list of games AI finds, and they're in your library. Easy. It's proven a great way to skip the tedium of adding games one by one, especially if you have loads of them.
+
+**A brand with a story.** The mascot is a sheepicorn. The sheep is a little random: our group used to play a lot of Catan, and everyone would end up with far too many sheep to trade. The unicorn comes from the onesies a couple of us have. The line "your gaming group's digital shepherd" grew out of the mascot.
+
+<Figure
+  src={logo}
+  alt="The Herding Meeple logo: the sheepicorn, a fluffy white sheep with a rainbow unicorn horn, leaping out from a green hexagon beside the name in chunky rounded white letters."
+  caption="The logo, with the sheepicorn leaping out."
+/>
+
+<Figure
+  images={[
+    { src: sheepicornMeh, alt: 'The sheepicorn lying flat on its belly, looking unimpressed.' },
+    { src: sheepicornPrance, alt: 'The sheepicorn prancing happily, surrounded by sparkles.' },
+    {
+      src: sheepicornCelebrate,
+      alt: 'The sheepicorn jumping with its arms up in a shower of confetti.',
+    },
+  ]}
+  bleed="wide"
+  keepRow
+  caption="The sheepicorn in three moods: meh, prancing and celebrating."
+/>
+
+**Then the look.** The design is all about giving the app personality, so it feels like what it is: made by people, for people. You can't get that by prompting an AI with default UI components. I chose Gabarito and Poppins because they feel friendly and are easy to read.
+
+It's still a work in progress, but I want it to feel fun, like the games themselves, built from the things you find in the box: cards, tokens and other pieces. It also gives the games' own artwork room to be seen, because a lot of it is beautiful and deserves to shine.
+
+**A system underneath.** The design is mobile first, with desktop second. It's built from components and variables in Figma, with dark mode built in.
+
+<BeforeAfter
+  label="Game page in light and dark mode"
+  before={{
+    src: gameLight,
+    alt: 'The Wingspan game page in light mode: the box art fills the top, then the name, players, time, age and BoardGameGeek rating in tokens, a blue banner saying you and 2 other friends own this, and categories and mechanics as chips, above a dark navigation bar.',
+  }}
+  after={{
+    src: gameDark,
+    alt: 'The same Wingspan game page in dark mode, with a dark navy background and a lighter navigation bar.',
+  }}
+  fit="height"
+  caption="A game page in light and dark mode. Drag the handle, or use the arrow keys, to compare."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="What's next" eyebrow="05">
+
+I have a huge backlog of ideas, and a developer friend is now helping me move Herding Meeple forward.
+
+The vibe-coded prototype is still live at [herdingmeeple.com](https://herdingmeeple.com). It's a buggy little beta, and the design here is where it's heading.
+
+</CaseStudySection>

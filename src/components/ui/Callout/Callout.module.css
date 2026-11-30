@@ -1,0 +1,42 @@
+@layer components {
+  .callout {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-inline-size: var(--measure);
+    padding: var(--space-m);
+    color: var(--color-text);
+    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+  }
+
+  /* Cells at the small pixel size: the cluster is 5 cells' share wide at most. */
+  .art {
+    --pixel-share: calc(var(--pixel-s) * 5);
+
+    position: absolute;
+    inset-block-start: var(--space-s);
+    inset-inline-end: var(--space-s);
+  }
+
+  .title {
+    padding-inline-end: calc(var(--pixel-s) * 4 + var(--space-s));
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  @media (forced-colors: active) {
+    .callout {
+      border: var(--border-hairline) solid CanvasText;
+    }
+  }
+}

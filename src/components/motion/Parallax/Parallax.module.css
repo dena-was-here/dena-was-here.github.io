@@ -1,0 +1,25 @@
+@layer components {
+  .frame {
+    overflow: hidden;
+    border-radius: var(--media-radius);
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateY(calc(-1 * var(--travel-m))) scale(1.08);
+    }
+
+    to {
+      transform: translateY(var(--travel-m)) scale(1.08);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .layer {
+        animation: drift auto var(--ease-linear) both;
+        animation-timeline: view();
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# No crawlers, search engines or AI bots, anywhere on the site (Dena, 2026-11-23).
+# People find the portfolio through links Dena sends. Every page also says noindex.
+User-agent: *
+Disallow: /

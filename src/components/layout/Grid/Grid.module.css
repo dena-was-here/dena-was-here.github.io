@@ -1,0 +1,11 @@
+@layer layout {
+  .grid {
+    --grid-column-min: var(--grid-min-small);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-column-min)), 1fr));
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+  }
+}

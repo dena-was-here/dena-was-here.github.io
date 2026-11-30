@@ -1,0 +1,43 @@
+/**
+ * Page copy: headings, intros and UI labels per page. Facts about Dena live in profile.ts;
+ * site-wide strings in site.ts.
+ */
+export const pages = {
+  /** The home page: the work list. */
+  work: {
+    // Who first (Dena, 2026-11-20), then the line from the approved work-page mockup.
+    intro:
+      "I'm Dena, a product and UI designer in Christchurch with 15+ years making complex software feel simple. Design systems, SaaS screens, and the occasional skull-print onesie. Most of my work lives inside products, so here it's the problem and the outcome first.",
+    projects: 'Selected projects',
+  },
+  caseStudy: {
+    breadcrumbWork: 'Work',
+    galleryLabel: 'gallery',
+  },
+  cv: {
+    intro: "Hi, I'm Dena.",
+    sections: {
+      experience: 'Experience',
+      expertise: 'Expertise',
+      tools: 'Tools',
+      howIWork: 'How I work',
+      education: 'Education',
+      referees: 'Referees',
+    },
+    focus: {
+      label: 'Show expertise for',
+      all: 'All',
+      showMore: (count: number) => `Show ${String(count)} more`,
+      showFewer: 'Show fewer',
+      moreList: 'More expertise',
+      announce: (expertise: string) => `Showing ${expertise} expertise first.`,
+      announceAll: 'Showing all expertise.',
+    },
+  },
+  notFound: {
+    heading: 'Page not found',
+    body: "There's nothing at this address. It may have moved, or it never existed.",
+    home: 'Go to the home page',
+    cv: 'Read my CV',
+  },
+} as const;

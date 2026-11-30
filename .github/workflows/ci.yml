@@ -1,0 +1,130 @@
+# CI (BRIEF.md section 12.5). Runs the same `npm run verify` as local, inside the official
+# Playwright container so screenshots are stable. main is protected: it needs this green.
+# A push to main that passes is then published to GitHub Pages (dena-was-here.github.io).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly external link check (Mondays 06:00 NZST).
+    - cron: '0 18 * * 0'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  verify:
+    name: Verify
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    container:
+      # Keep in step with @playwright/test in package.json.
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001
+    env:
+      CI: 'true'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+
+      # Visual regression. Baselines live in tests/e2e/__screenshots__ and are made here, in
+      # this Linux image. Missing baselines are written (not compared) and uploaded below for
+      # Dena to review and commit. Existing ones are compared and fail on any diff.
+      - name: Visual regression
+        run: npx playwright test --project=visual --update-snapshots=missing
+        env:
+          PLAYWRIGHT_VISUAL: '1'
+      - name: Upload new visual baselines for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines
+          path: tests/e2e/__screenshots__/
+          if-no-files-found: ignore
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          if-no-files-found: ignore
+
+  external-links:
+    name: External links (weekly)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          HUSKY: '0'
+      - run: npm run build
+      - run: npx tsx scripts/check-links.ts --external
+
+  # Publish: only from main, and only once the secret scan and the full verify have passed,
+  # so a broken site never goes live. Settings > Pages > Source must be "GitHub Actions".
+  publish:
+    name: Publish to GitHub Pages
+    needs: [secrets, verify]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          HUSKY: '0'
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/client
+      - id: deployment
+        uses: actions/deploy-pages@v4

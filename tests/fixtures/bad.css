@@ -1,0 +1,46 @@
+/* DELIBERATELY BAD. tests/guardrails.test.ts asserts every rule below fires. Do not fix. */
+.hexColour {
+  color: #ff0000;
+}
+
+.pxFontSize {
+  font-size: 14px;
+}
+
+.important {
+  color: var(--color-text) !important;
+}
+
+@media (max-width: 40em) {
+  .maxWidthQuery {
+    display: none;
+  }
+}
+
+.hardCodedDuration {
+  transition: opacity 300ms;
+}
+
+.animatesLayout {
+  transition: width var(--duration-fast);
+}
+
+.physicalProperty {
+  margin-left: var(--space-s);
+}
+
+#anId {
+  color: var(--color-text);
+}
+
+.oldViewportUnit {
+  min-block-size: 100vh;
+}
+
+.unknownToken {
+  color: var(--color-made-up);
+}
+
+.rawSpacing {
+  padding: 1rem;
+}

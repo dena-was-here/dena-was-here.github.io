@@ -1,0 +1,21 @@
+@layer layout {
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    max-inline-size: var(--measure);
+    font-size: var(--step-0);
+    line-height: var(--leading-normal);
+
+    & :where(h2, h3, h4) {
+      margin-block-start: var(--space-s);
+    }
+
+    & :where(ul, ol) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+      padding-inline-start: var(--space-m);
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@layer components {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min-small)), 1fr));
+    gap: var(--space-s) var(--space-m);
+    margin: 0;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    padding-block-start: var(--space-2xs);
+    border-block-start: var(--border-hairline) solid var(--color-border);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  .value {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

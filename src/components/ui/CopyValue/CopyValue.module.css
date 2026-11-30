@@ -1,0 +1,8 @@
+@layer components {
+  /* The value and its copy button, kept together on one line. */
+  .row {
+    display: inline-flex;
+    gap: var(--space-3xs);
+    align-items: center;
+  }
+}

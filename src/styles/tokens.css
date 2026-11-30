@@ -1,0 +1,303 @@
+/*
+ * Design tokens. The ONLY file allowed raw colours, sizes, durations and easings.
+ * From BRIEF.md section 8 (revised 2026-11-05): navy on white, Inter Tight, square corners,
+ * no shadows, colour from the work.
+ *
+ * Theme: light only for now (decided 2026-11-05). When dark arrives, semantic colour
+ * tokens become light-dark(light, dark) pairs and color-scheme becomes "light dark".
+ * Primitive palette tokens never change between themes; components use semantic ones.
+ *
+ * Motion tokens are mirrored in src/components/motion/tokens.ts. A unit test keeps the
+ * two in sync.
+ */
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* ---- Primitive palette (oklch) ------------------------------------- */
+
+    /* Hue "none": white has no hue, so mixing an accent with it keeps the accent's hue
+       (with 0deg the mix swings towards red). */
+    --color-white: oklch(100% 0 none);
+    --color-navy-50: oklch(97.5% 0.005 262deg);
+    --color-navy-100: oklch(94% 0.01 262deg);
+    --color-navy-200: oklch(88% 0.015 262deg);
+    --color-navy-300: oklch(78% 0.03 262deg);
+    --color-navy-500: oklch(56% 0.07 262deg);
+    --color-navy-600: oklch(47% 0.08 262deg);
+    --color-navy-700: oklch(38% 0.08 262deg);
+    --color-navy-800: oklch(30% 0.07 262deg);
+    --color-navy-900: oklch(23% 0.055 262deg);
+    --color-navy-950: oklch(18% 0.04 262deg);
+    --color-blue-600: oklch(50% 0.19 262deg);
+    --color-blue-700: oklch(43% 0.17 262deg);
+    --color-amber-100: oklch(95% 0.05 85deg);
+
+    /* Teal and pink: the pixel palette from Dena's CV (2026-11). Teal 700 is the site accent. */
+    --color-teal-200: oklch(84.7% 0.077 204deg);
+    --color-teal-300: oklch(80.5% 0.105 204deg);
+    --color-teal-400: oklch(72.2% 0.106 206deg);
+    --color-teal-500: oklch(65.8% 0.103 207.5deg);
+    --color-teal-600: oklch(58.8% 0.094 207deg);
+    --color-teal-700: oklch(51.2% 0.086 208deg);
+    --color-pink-300: oklch(73.3% 0.144 359deg);
+    --color-pink-500: oklch(63.8% 0.199 3deg);
+    --color-amber-800: oklch(42% 0.09 65deg);
+
+    /* ---- Semantic colour ----------------------------------------------- */
+    --color-surface: var(--color-white);
+    --color-surface-raised: var(--color-white);
+    --color-surface-sunken: var(--color-navy-50);
+    --color-surface-inverse: var(--color-navy-900);
+    --color-text: var(--color-navy-900);
+    --color-text-muted: var(--color-navy-600);
+    --color-text-disabled: var(--color-navy-500); /* Disabled controls: faded, still legible. */
+    --color-text-inverse: var(--color-white);
+    --color-border: var(--color-navy-200);
+    --color-border-strong: var(--color-navy-500);
+
+    /* Links are navy text; the colour is in the underline (the accent). */
+    --color-link: var(--color-navy-900);
+    --color-link-hover: var(--color-navy-700);
+    --color-focus: var(--color-blue-600);
+    --color-focus-inverse: var(--color-white);
+    --color-scrim: color-mix(in oklch, var(--color-navy-950) 60%, transparent);
+
+    /* Per-case-study accent. A case study overrides these on its <article>,
+       after src/lib/color/accent.ts has contrast-checked them. */
+    --color-accent: var(--color-teal-700);
+    --color-on-accent: var(--color-white);
+    --color-accent-strong: color-mix(in oklch, var(--color-accent) 80%, var(--color-navy-950));
+    --color-accent-subtle: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+
+    /* Pixels (PixelCluster, WorkList tiles). Decoration only, always aria-hidden, so they
+       have no contrast pairs. Tones 1-6 teal, 7-8 the occasional pink. */
+    --color-pixel-1: var(--color-teal-700);
+    --color-pixel-2: var(--color-teal-600);
+    --color-pixel-3: var(--color-teal-500);
+    --color-pixel-4: var(--color-teal-400);
+    --color-pixel-5: var(--color-teal-300);
+    --color-pixel-6: var(--color-teal-200);
+    --color-pixel-7: var(--color-pink-500);
+    --color-pixel-8: var(--color-pink-300);
+    --color-pixel-paint: var(--color-pink-500);
+
+    /* ---- Typography ---------------------------------------------------- */
+
+    /* One family. 700 for display, headings, nav and links; 400 for reading. */
+    --font-display: 'Inter Tight Variable', 'Helvetica Neue', helvetica, arial, sans-serif;
+    --font-body: 'Inter Tight Variable', 'Helvetica Neue', helvetica, arial, sans-serif;
+
+    /* Meta text (dates, labels). No monospace in this direction; tabular figures instead. */
+    --font-mono: var(--font-body);
+
+    /* Two weights only. The in-between names map to bold so nothing renders a third. */
+    --weight-regular: 400;
+    --weight-medium: 700;
+    --weight-semibold: 700;
+    --weight-bold: 700;
+
+    --leading-display: 0.85;
+    --leading-tight: 1;
+    --leading-snug: 1.25;
+    --leading-normal: 1.5;
+
+    --tracking-tight: -0.02em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.06em;
+
+    /* Fluid type scale, 320px -> 1920px viewport. Every end is a whole, even pixel size
+       (Dena, 2026-11-20): 14/16, 16/20, 20/28, 24/36, 28/48, 32/64, 40/84, 48/112.
+       In between, the @supports block at the end snaps sizes to 2px steps.
+       Every max is under 2.5x its min, so 200% browser zoom still scales text (WCAG 1.4.4). */
+
+    /* 14px floor for small text (the reference's 10px nav is too small to read). */
+    --step--2: 0.875rem;
+    --step--1: clamp(0.875rem, 0.85rem + 0.125vi, 1rem);
+    --step-0: clamp(1rem, 0.95rem + 0.25vi, 1.25rem);
+    --step-1: clamp(1.25rem, 1.15rem + 0.5vi, 1.75rem);
+    --step-2: clamp(1.5rem, 1.35rem + 0.75vi, 2.25rem);
+    --step-3: clamp(1.75rem, 1.5rem + 1.25vi, 3rem);
+    --step-4: clamp(2rem, 1.6rem + 2vi, 4rem);
+    --step-5: clamp(2.5rem, 1.95rem + 2.75vi, 5.25rem);
+    --step-6: clamp(3rem, 2.2rem + 4vi, 7rem);
+
+    /* The wordmark: the name as architecture, 48px on a phone to 208px on a big screen.
+       Deliberately beyond the 2.5x min/max ratio used above (see VALIDATION-NOTES.md):
+       both ends are in rem, so it still grows with the user's text size. */
+    --step-wordmark: clamp(3rem, 0.8rem + 11vi, 13rem);
+
+    /* ---- Fluid space scale: a 4px grid (Dena, 2026-11-20) ----------------
+       Both ends of every step are multiples of 4px; the two smallest are fixed. In between,
+       the @supports block at the end snaps them to 4px steps. */
+    --space-3xs: 0.25rem;
+    --space-2xs: 0.5rem;
+    --space-xs: clamp(0.75rem, 0.7rem + 0.25vi, 1rem);
+    --space-s: clamp(1rem, 0.95rem + 0.25vi, 1.25rem);
+    --space-m: clamp(1.5rem, 1.4rem + 0.5vi, 2rem);
+    --space-l: clamp(2rem, 1.9rem + 0.5vi, 2.5rem);
+    --space-xl: clamp(3rem, 2.85rem + 0.75vi, 3.75rem);
+    --space-2xl: clamp(4rem, 3.8rem + 1vi, 5rem);
+    --space-3xl: clamp(6rem, 5.7rem + 1.5vi, 7.5rem);
+
+    /* One-up pairs: stretch further between the ends of the range. */
+    --space-xs-s: clamp(0.75rem, 0.65rem + 0.5vi, 1.25rem);
+    --space-s-l: clamp(1rem, 0.7rem + 1.5vi, 2.5rem);
+    --space-m-xl: clamp(1.5rem, 1.05rem + 2.25vi, 3.75rem);
+    --space-l-3xl: clamp(2rem, 0.9rem + 5.5vi, 7.5rem);
+
+    /* ---- Layout -------------------------------------------------------- */
+    --measure: 65ch;
+    --measure-narrow: 45ch;
+    --content-max: 80rem;
+    --content-wide: 120rem;
+    --gutter: var(--space-s-l);
+    --grid-min: 18rem;
+    --grid-min-small: 12rem;
+    --grid-min-large: 26rem;
+    --media-radius: 1.5rem; /* 24px */
+    --icon-size: 1.25em;
+    --target-min: 2.75rem; /* 44px. WCAG 2.2 asks for 24px; we go further. */
+
+    /* Room the sticky header takes at the top (one row of 44px targets plus its padding),
+       with a little spare, so scrolled-to and focused things never hide under it. */
+    --header-clearance: calc(var(--target-min) + 2 * var(--space-xs) + var(--space-s));
+
+    /* ---- Shape: no hard corners, anywhere (a lint rule and tests/e2e/shape.spec.ts) ---- */
+    --radius-s: 0.5rem; /* 8px: small things, focus rings. */
+    --radius-m: 0.75rem; /* 12px: notices, panels. */
+    --radius-l: 1.5rem; /* 24px: cards, dialogs. */
+    --radius-pill: 62.5rem; /* Fully rounded ends: chips, buttons. */
+
+    /* Only for genuinely circular controls (slider thumb, switch knob). */
+    --radius-round: 50%;
+    --border-hairline: 1px;
+    --border-thick: 2px;
+    --focus-width: 3px;
+    --focus-offset: 2px;
+    --visually-hidden-size: 1px;
+
+    /* ---- Pixels -------------------------------------------------------- */
+    --pixel-s: 0.75rem; /* 12px: work-list tiles. */
+    --pixel-m: 1.5rem; /* 24px: small clusters. */
+    --pixel-bullet: 0.5rem; /* 8px: pixel bullets in lists, as on the CV, and the logo. */
+    --pixel-mark-twinkle: 900ms; /* The logo's flicker, per pixel... */
+    --pixel-mark-stagger: 120ms; /* ...each starting a little after the last. */
+
+    /* How much of its container's width a pixel cluster may take (PageCorner narrows it). */
+    --pixel-share: 100cqi;
+    --pixel-l: clamp(1rem, 0.9rem + 0.5vi, 1.5rem); /* 16px -> 24px: the page-title cluster. */
+
+    /* ---- Elevation: none. Flat by conviction; separation is space and hairlines. */
+    --shadow-s: none;
+    --shadow-m: none;
+    --shadow-l: none;
+
+    /* ---- Layering ------------------------------------------------------ */
+    --z-below: -1;
+    --z-base: 0;
+    --z-raised: 10;
+    --z-header: 100;
+    --z-corner: 200; /* Corner pixels: over the (empty) end of the sticky header. */
+    --z-overlay: 500;
+    --z-transition: 900;
+    --z-skip-link: 1000;
+
+    /* ---- Motion (mirrored in src/components/motion/tokens.ts) ---------- */
+    --duration-instant: 0ms;
+    --duration-fast: 150ms;
+    --duration-base: 300ms;
+    --duration-slow: 600ms;
+    --duration-calm: 1000ms; /* The corner's reduced-motion stand-in for its Game of Life. */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-linear: linear;
+
+    /* spring.standard as CSS, for View Transitions and CSS transitions that should move like
+       motion's spring: barely any bounce, settled in --duration-spring. Generated by
+       springEasing.ts; tokens.test.ts checks they still match. */
+    --duration-spring: 390ms;
+    --ease-spring: linear(
+      0,
+      0.033,
+      0.112,
+      0.214,
+      0.323,
+      0.429,
+      0.527,
+      0.614,
+      0.69,
+      0.754,
+      0.807,
+      0.85,
+      0.885,
+      0.913,
+      0.935,
+      0.952,
+      0.965,
+      0.975,
+      0.982,
+      0.988,
+      0.992,
+      0.995,
+      0.997,
+      0.998,
+      1
+    );
+
+    /* Distances things travel when they move. Reduced motion drops travel entirely. */
+    --travel-s: 0.75rem;
+    --travel-m: 2rem;
+    --press-scale: 0.97;
+
+    /* Pixels: build-in stagger per step from the dense corner, the hover tile's stagger per
+       column, how long a painted pixel holds before fading, and one twinkle flicker. */
+    --pixel-stagger: 55ms;
+    --pixel-grow-stagger: 28ms;
+    --pixel-hold: 300ms;
+    --pixel-fade: 900ms;
+    --pixel-twinkle: 1600ms;
+    --pixel-dissolve: 200ms; /* Page transition: each tile's fade... */
+    --pixel-dissolve-step: 12ms; /* ...staggered over 20 steps: about 430ms in all. Snappy. */
+    --pixel-start-scale: 0.35;
+  }
+
+  /* Anything that sets its own --color-accent (a case study, a card, the next-study link)
+     marks itself data-accent, and the colours derived from the accent are recomputed there.
+     Custom properties are computed where they're declared, so :root's mixes would
+     otherwise keep the site accent. */
+  :where([data-accent]) {
+    --color-accent-strong: color-mix(in oklch, var(--color-accent) 80%, var(--color-navy-950));
+    --color-accent-subtle: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+  }
+
+  /* Snap the fluid steps to the grid where round() is supported (progressive enhancement:
+     elsewhere they stay smoothly fluid). Type to 2px steps, space and pixels to 4px. In rem,
+     so the steps grow with the reader's own text size. */
+  @supports (inline-size: round(nearest, 1px, 1px)) {
+    :root {
+      --step--1: round(nearest, clamp(0.875rem, 0.85rem + 0.125vi, 1rem), 0.125rem);
+      --step-0: round(nearest, clamp(1rem, 0.95rem + 0.25vi, 1.25rem), 0.125rem);
+      --step-1: round(nearest, clamp(1.25rem, 1.15rem + 0.5vi, 1.75rem), 0.125rem);
+      --step-2: round(nearest, clamp(1.5rem, 1.35rem + 0.75vi, 2.25rem), 0.125rem);
+      --step-3: round(nearest, clamp(1.75rem, 1.5rem + 1.25vi, 3rem), 0.125rem);
+      --step-4: round(nearest, clamp(2rem, 1.6rem + 2vi, 4rem), 0.125rem);
+      --step-5: round(nearest, clamp(2.5rem, 1.95rem + 2.75vi, 5.25rem), 0.125rem);
+      --step-6: round(nearest, clamp(3rem, 2.2rem + 4vi, 7rem), 0.125rem);
+      --space-xs: round(nearest, clamp(0.75rem, 0.7rem + 0.25vi, 1rem), 0.25rem);
+      --space-s: round(nearest, clamp(1rem, 0.95rem + 0.25vi, 1.25rem), 0.25rem);
+      --space-m: round(nearest, clamp(1.5rem, 1.4rem + 0.5vi, 2rem), 0.25rem);
+      --space-l: round(nearest, clamp(2rem, 1.9rem + 0.5vi, 2.5rem), 0.25rem);
+      --space-xl: round(nearest, clamp(3rem, 2.85rem + 0.75vi, 3.75rem), 0.25rem);
+      --space-2xl: round(nearest, clamp(4rem, 3.8rem + 1vi, 5rem), 0.25rem);
+      --space-3xl: round(nearest, clamp(6rem, 5.7rem + 1.5vi, 7.5rem), 0.25rem);
+      --space-xs-s: round(nearest, clamp(0.75rem, 0.65rem + 0.5vi, 1.25rem), 0.25rem);
+      --space-s-l: round(nearest, clamp(1rem, 0.7rem + 1.5vi, 2.5rem), 0.25rem);
+      --space-m-xl: round(nearest, clamp(1.5rem, 1.05rem + 2.25vi, 3.75rem), 0.25rem);
+      --space-l-3xl: round(nearest, clamp(2rem, 0.9rem + 5.5vi, 7.5rem), 0.25rem);
+      --step-wordmark: round(nearest, clamp(3rem, 0.8rem + 11vi, 13rem), 0.125rem);
+      --pixel-l: round(nearest, clamp(1rem, 0.9rem + 0.5vi, 1.5rem), 0.25rem);
+    }
+  }
+}

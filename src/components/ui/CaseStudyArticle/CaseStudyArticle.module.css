@@ -1,0 +1,10 @@
+@layer components {
+  /* No top padding: the hero opens at the same spot as every page's h1. Text stays charcoal
+     (Dena, 2026-11-20): the study's colour is a highlight only, in its pixels, link
+     underlines and markers, never on the words themselves. */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+}

@@ -1,0 +1,23 @@
+@layer components {
+  .picture {
+    display: contents;
+  }
+
+  .image {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+    background-color: var(--color-surface-sunken);
+    object-fit: cover;
+    border-radius: var(--media-radius);
+  }
+
+  .ratio-16x9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .ratio-4x3 {
+    aspect-ratio: 4 / 3;
+  }
+}

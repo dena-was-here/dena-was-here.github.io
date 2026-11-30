@@ -1,0 +1,1 @@
+A sample file for the /kit DownloadLink example. The real CV PDF will live alongside it.

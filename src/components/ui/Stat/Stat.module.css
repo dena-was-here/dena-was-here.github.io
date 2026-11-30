@@ -1,0 +1,43 @@
+@layer components {
+  /* A key number card: tinted panel, big number, what it means, and one pixel of the
+     study's colour in the corner as the only colour (text stays charcoal). */
+  .stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    padding: var(--space-m);
+    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+
+    &::after {
+      position: absolute;
+      inset-block-start: var(--space-s);
+      inset-inline-end: var(--space-s);
+      inline-size: var(--pixel-s);
+      block-size: var(--pixel-s);
+      background-color: var(--color-accent);
+      content: '';
+    }
+  }
+
+  .value {
+    font-family: var(--font-display);
+    font-size: var(--step-5);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text);
+  }
+
+  .label {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .stat {
+      border: var(--border-hairline) solid CanvasText;
+    }
+  }
+}

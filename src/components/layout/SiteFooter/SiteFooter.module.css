@@ -1,0 +1,56 @@
+@layer layout {
+  /* The pixels sit hard in the page's bottom-right corner (Dena, 2026-11-20), so the
+     footer is their containing block and keeps room for them under the words when narrow. */
+  .footer {
+    position: relative;
+    padding-block-start: var(--space-l);
+    margin-block-start: var(--space-l-3xl);
+    border-block-start: var(--border-hairline) solid var(--color-text);
+    container-type: inline-size;
+  }
+
+  .layout {
+    padding-block-end: calc(4 * var(--pixel-m) + var(--space-m) + env(safe-area-inset-bottom));
+  }
+
+  .art {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+  }
+
+  /* The easter egg's hint: a small dark label above the pixels, only while they're hovered
+     or keyboard-focused. Still in the page for screen readers, as the link's name. */
+  .guide-hint {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-end: var(--space-xs);
+    padding: var(--space-3xs) var(--space-2xs);
+    margin-block-end: var(--space-2xs);
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
+    color: var(--color-surface);
+    white-space: nowrap;
+    pointer-events: none;
+    background-color: var(--color-text);
+    border-radius: var(--radius-s);
+    opacity: 0;
+  }
+
+  :where(.art a):is(:hover, :focus-visible) .guide-hint {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .guide-hint {
+      transition: opacity var(--duration-base) var(--ease-standard);
+    }
+  }
+
+  /* Roomy: the words sit on the left, clear of the corner, so they need no extra room. */
+  @container (inline-size >= 52em) {
+    .layout {
+      padding-block-end: max(var(--space-l), env(safe-area-inset-bottom));
+    }
+  }
+}

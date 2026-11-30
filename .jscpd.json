@@ -1,0 +1,9 @@
+{
+  "threshold": 0,
+  "minLines": 8,
+  "minTokens": 70,
+  "reporters": ["console"],
+  "ignore": ["**/*.test.tsx", "**/*.test.ts", "**/*.kit.tsx", "**/+types/**"],
+  "gitignore": true,
+  "absolute": false
+}

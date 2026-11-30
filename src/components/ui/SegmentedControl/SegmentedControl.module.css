@@ -1,0 +1,129 @@
+@layer components {
+  .control {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .label {
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+  }
+
+  /* A tray of options; wraps onto more lines rather than overflowing. */
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: var(--space-3xs);
+    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+  }
+
+  .option {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--target-min);
+    padding-inline: var(--space-s);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    cursor: pointer;
+    border-radius: var(--radius-m);
+  }
+
+  .option[data-focus-visible] {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  .option[data-hovered]:not([data-selected]),
+  .option[data-focus-visible]:not([data-selected]) {
+    background-color: var(--color-surface);
+  }
+
+  .option[data-selected] {
+    color: var(--color-on-accent);
+  }
+
+  /* Sits behind the chosen option's text. Only the chosen option has one; giving every
+     control's pill its own view-transition-name lets the browser slide it from the old
+     option to the new one (timing in base.css). */
+  .pill {
+    --pill-name: none; /* Set per control by SegmentedControl.tsx. */
+
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-below);
+    view-transition-name: var(--pill-name);
+    view-transition-class: pill;
+    background-color: var(--color-accent);
+    border-radius: inherit;
+  }
+
+  /* The labels join the transition too, so the sliding pill passes under them, not over. */
+  .text {
+    --label-name: none; /* Set per option by SegmentedControl.tsx. */
+
+    position: relative;
+    view-transition-name: var(--label-name);
+    view-transition-class: pill-label;
+  }
+
+  /* Too narrow for one row (a phone, or big text): a tidy column instead of a ragged wrap.
+     The pill slides up and down. */
+  @container (inline-size < 26em) {
+    .options {
+      flex-direction: column;
+      inline-size: 100%;
+    }
+
+    .option {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .option {
+      transition:
+        color var(--duration-base) var(--ease-standard),
+        background-color var(--duration-base) var(--ease-standard);
+    }
+  }
+
+  /* High contrast: the browser paints a plain backplate behind text, which covered the
+     pill and left the chosen option as an empty box. So the options set their own system
+     colours instead of being adjusted. */
+  @media (forced-colors: active) {
+    .option {
+      forced-color-adjust: none;
+      color: CanvasText;
+      background-color: Canvas;
+    }
+
+    .option[data-focus-visible] {
+      outline-color: CanvasText;
+    }
+
+    .option[data-hovered]:not([data-selected]),
+    .option[data-focus-visible]:not([data-selected]) {
+      background-color: Canvas;
+    }
+
+    .option[data-selected] {
+      color: HighlightText;
+      background-color: transparent;
+    }
+
+    .pill {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
+}

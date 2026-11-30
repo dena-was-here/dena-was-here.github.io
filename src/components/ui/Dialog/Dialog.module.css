@@ -1,0 +1,110 @@
+@layer components {
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    display: grid;
+    place-items: center;
+    padding: var(--space-s);
+    background-color: var(--color-scrim);
+  }
+
+  .modal {
+    inline-size: 100%;
+    max-block-size: calc(100dvh - 2 * var(--space-s));
+    overflow: auto;
+    overscroll-behavior: contain;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-l);
+  }
+
+  .medium {
+    max-inline-size: var(--measure);
+  }
+
+  .large {
+    max-inline-size: var(--content-max);
+  }
+
+  .full {
+    max-inline-size: none;
+  }
+
+  .dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-m);
+  }
+
+  .header {
+    display: flex;
+    gap: var(--space-s);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-tight);
+  }
+
+  .header[data-title-hidden] {
+    justify-content: flex-end;
+  }
+
+  .actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-2xs);
+    align-items: center;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--travel-s));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .overlay[data-entering] {
+      animation: fade-in var(--duration-base) var(--ease-standard);
+    }
+
+    .overlay[data-exiting] {
+      animation: fade-in var(--duration-fast) var(--ease-standard) reverse;
+    }
+
+    .modal[data-entering] {
+      animation: rise-in var(--duration-base) var(--ease-out-expo);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .overlay[data-entering] {
+      animation: fade-in var(--duration-fast) var(--ease-linear);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .modal {
+      border: var(--border-hairline) solid CanvasText;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Framework + root (loaded on every route)",
+    "path": [
+      "build/client/assets/entry.client-*.js",
+      "build/client/assets/jsx-runtime-*.js",
+      "build/client/assets/manifest-*.js",
+      "build/client/assets/root-*.js"
+    ],
+    "limit": "120 kB",
+    "gzip": true
+  },
+  {
+    "name": "Home route (the work list)",
+    "path": "build/client/assets/work-*.js",
+    "limit": "15 kB",
+    "gzip": true
+  },
+  {
+    "name": "Kit route (unlinked, noindex style guide; carries every component at once)",
+    "path": "build/client/assets/kit-*.js",
+    "limit": "130 kB",
+    "gzip": true
+  }
+]

@@ -1,0 +1,132 @@
+---
+title: 'Revenue Near Me: trip planning'
+summary: Bringing an AI assistant into finding new revenue, and turning the results into a sales trip.
+role: 'Sole designer: the discovery and trip planning redesign, wireframes and prototypes'
+timeframe: '2025 to now'
+team: 'A combined effort: our New Zealand team and a contract team in Pakistan'
+tools:
+  - Figma
+  - Claude Design
+outcome: Finding new revenue and planning a trip to it now work as one flow, with the AI assistant in both. Being built now, ahead of a soft launch to existing customers.
+tags:
+  - AI assistant
+  - Responsive
+  - Wireframes
+coverAlt: 'Revenue Near Me on desktop: the assistant panel on the left listing nine prospects found within 10 km of Christchurch, with suggestions like "Plan a route" and "Which one should I visit first?", and the prospects as pins on a map, with "Create a trip" and "Reveal revenue" buttons below.'
+# RNM's orange, from its logo. Darkened automatically where it's used for text.
+accent: '#f88800'
+---
+
+import analysingDesktop from './analysing-desktop.jpg?responsive';
+import analysingMobile from './analysing-mobile.png?responsive';
+import planningDesktop from './planning-desktop.png?responsive';
+import planningMobile from './planning-mobile.png?responsive';
+import workflowPlanTrip from './workflow-plan-trip.jpg?responsive';
+
+<CaseStudySection title="The problem" eyebrow="01">
+
+Revenue Near Me is a sister product to Numerik. It helps sales reps find new business they might not know about in their area: it takes their business profile, searches nearby, and returns the businesses AI thinks could be a good fit, with a guess at how much revenue each could bring in.
+
+Reps can also plan a trip from those results. But in the first version, a fast, largely AI-generated build, trip planning sat apart from the main workflow of finding revenue, and the built-in AI assistant wasn't part of finding revenue at all.
+
+So the redesign set out to do two things:
+
+- **Bring the assistant into finding revenue,** not just planning.
+- **Make the move from finding revenue to planning a trip seamless,** as one cohesive flow.
+
+The direction came from two places. We'd seen how well a similar approach was working in Numerik's Personal Trainer, an agent-driven feature. And I wanted to move RNM towards an intent-based interface, where reps can say what they're after (like "plan Tuesday with the top three") and the assistant helps them get there, rather than the very rigid interface we started with.
+
+</CaseStudySection>
+
+<CaseStudySection title="How I worked" eyebrow="02">
+
+<ProcessSteps>
+  <ProcessStep title="Workflow mapping">
+    Mapping how reps move from finding revenue to planning a trip, so the two could become one flow.
+  </ProcessStep>
+  <ProcessStep title="Wireframes">
+    I wrote down the reasoning beside each wireframe as I went, so the decisions travel with the
+    design.
+  </ProcessStep>
+  <ProcessStep title="A prototype for feedback">
+    A fully responsive prototype in Claude Design, worked through several rounds of feedback from
+    senior stakeholders and the select customers they shared it with. Every step works on both
+    mobile and desktop, each laid out for how it's used rather than one squeezed into the other.
+    (The map in it is a placeholder: the app will use Google Maps with a custom theme.)
+  </ProcessStep>
+  <ProcessStep title="On to development">
+    Built by our team here in New Zealand together with a contract team in Pakistan.
+  </ProcessStep>
+</ProcessSteps>
+
+<Figure
+  src={workflowPlanTrip}
+  bleed="wide"
+  alt="Workflow map for planning a trip. It starts from the results, a pin card or the Plan a route chip, then Select businesses. A decision, Trip open?: if no, Add to trip, as a new trip or a saved one; if yes, the businesses are added as stops. Then: Route view opens, with stops in order; Shape the day: optimise, suggest a day, breaks, reorder; Save trip to My trips; and finally Add to Calendar or open in Google Maps. A dashed branch covers closing with unsaved stops: save, discard or keep editing."
+  caption="The trip planning workflow, one of the flows I mapped before wireframing: from picking businesses to a saved trip, including what happens if someone closes it with unsaved stops."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="The assistant in finding revenue" eyebrow="03">
+
+The assistant now starts working as soon as a rep arrives. It reads their business website and shows its progress step by step: reading the site, identifying the products and services, working out who buys from them, matching them to business categories and building their business profile.
+
+While it works, the rep isn't left waiting: a short tip shows them how to drag the pin and set the search area on the map. Once the results are in, the same assistant panel lists the prospects found and suggests what to do next, like "Plan a route", "Give me talking points" or "Which one should I visit first?". A "Create a trip" button sits right beside the results, so planning is one step away.
+
+<Figure
+  images={[
+    {
+      src: analysingDesktop,
+      alt: 'The prototype on desktop while the assistant analyses a business website: a progress panel at step 4 of 5 (reading the website, identifying products and services, working out who buys from them, matching business categories), and a tip over the map saying to drag the pin to set the search area.',
+    },
+    {
+      src: analysingMobile,
+      alt: 'The same step on mobile: the map at the top with the search area, the tip to set the search area, and the analysis progress below.',
+    },
+  ]}
+  bleed="wide"
+  caption="While the assistant builds the business profile, a tip shows how to set the search area: the same flow on desktop and mobile."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="Planning the trip" eyebrow="04">
+
+**Picking stops where you already are.** Reps can build a trip straight from their results. On the list, a long-press starts selecting and a tap adds more; on the map, they can tap pins or lasso a group of them. The actions sit just above the tabs, where a thumb can reach them.
+
+**Showing what the assistant left out.** When the assistant suggests a day, it explains its choice: for example, five of fifty results, picked for the highest potential within working hours and under an hour and a half of driving, and what it left out and why. Reps can see the reasoning, see the full list, or undo.
+
+**Not cramming chat and route together on a phone.** On mobile, the chat and the route aren't on screen at the same time. The assistant's reply includes a short version of the stops, "View route" goes to the Route tab, and a dot on the tab shows something new has arrived.
+
+<Figure
+  src={planningMobile}
+  alt="Four mobile wireframes of trip planning: picking several results from a list, lassoing pins on a map, the assistant suggesting a day of five stops, and the day as a route of stop cards with drive times."
+  caption="Mobile wireframes, with the reasoning written beside each one: from picking stops to the finished route."
+/>
+
+**The day as a real itinerary.** Stops become cards on mobile: drag to reorder, swipe to remove, and the finish time stays pinned above the tabs. On desktop, drive time is a column rather than rows between stops, so the grid stays a real table and dragging only crosses stops. Visit length is a dropdown in the row, and the footer keeps the finish time and totals next to the stops.
+
+<Figure
+  src={planningDesktop}
+  alt="Desktop wireframe of a planned trip: the assistant chat on the left, a map of three numbered stops at the top, and below it a route table with columns for stop, drive time, arrival, visit length, leave time and potential revenue, a break row, and a footer with the finish time and total potential."
+  caption="On desktop the route is a table: drive time is a column, visit length is a dropdown, and the footer holds the finish time and totals."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="Where it's at" eyebrow="05">
+
+The redesign is being built now. The first launch will be a soft one, to existing customers, to harden the product experience before it goes wider.
+
+Success at that stage looks like existing users getting behind the tool and giving us feedback. There are no real users on it yet, so the results will come once it's live.
+
+</CaseStudySection>
+
+<CaseStudySection title="What I learned" eyebrow="06">
+
+Get involved earlier. When I hear a prototype has been vibe coded and I haven't seen it yet, I'll ask to see it straight away. This one had a few UX black holes that would have been easier to deal with sooner rather than later.
+
+A lot of the vibe-coded feel has gone from the UI now, but I think it could still use a bit more work.
+
+</CaseStudySection>

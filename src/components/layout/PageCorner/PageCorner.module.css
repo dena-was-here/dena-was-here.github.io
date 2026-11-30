@@ -1,0 +1,74 @@
+@layer layout {
+  .corner {
+    --pixel-share: 40cqi;
+
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: var(--z-corner);
+
+    /* Without JS the nav can wrap in under the corner on a phone, so clicks pass through... */
+    pointer-events: none;
+  }
+
+  /* ...but once JS has loaded (phones get the menu instead), the nav is clear of the corner,
+     so the pixels take the pointer again for their paint-on-hover and twinkle. */
+  :where(body:has(header[data-enhanced])) .corner {
+    pointer-events: auto;
+  }
+
+  .playable {
+    cursor: pointer;
+  }
+
+  /* Playing: the canvas has the pixels, so the page's own cluster steps aside. Multiply
+     lets the header and page text show through the wandering pixels. */
+  .corner[data-state='playing'] {
+    mix-blend-mode: multiply;
+  }
+
+  .corner[data-state='playing'] .art {
+    visibility: hidden;
+  }
+
+  /* Wider than the corner on purpose (the pixels wander across the page), so not capped
+     at the container's width like other media (base.css). */
+  .life-canvas {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    max-inline-size: none;
+    pointer-events: none;
+  }
+
+  /* The keyboard way in: out of sight (the visually-hidden utility) until focused, then a
+     small button tucked under the corner. */
+  .play-button:focus-within {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: var(--space-s);
+    white-space: nowrap;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-m);
+  }
+
+  /* Reduced motion: a soft dim and back instead of the game. Opacity only, nothing moves. */
+  @keyframes calm {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .corner[data-state='calm'] .art {
+      animation: calm var(--duration-calm) var(--ease-in-out);
+    }
+  }
+
+  /* High contrast mode hides the pixels, so there's nothing to play with. */
+  @media (forced-colors: active) {
+    .play-button {
+      display: none;
+    }
+  }
+}

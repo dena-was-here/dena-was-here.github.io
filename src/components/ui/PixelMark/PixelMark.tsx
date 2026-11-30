@@ -1,0 +1,36 @@
+/**
+ * PixelMark: Dena's logo. Four pixels from the palette in a 3x2 grid, like a tiny corner
+ * cluster. Sits before the site name; twinkles when its link is hovered or focused.
+ *
+ * A11y notes:
+ * - Decorative: aria-hidden, so the link is still named by its words ("Dena Emanuel, home").
+ * - The twinkle only runs while the parent link is hovered or keyboard-focused, never on its
+ *   own, and only when the visitor hasn't asked for reduced motion.
+ * - Square pixels keep their palette colours in forced-colours mode (they're decoration).
+ */
+import type { CSSProperties } from 'react';
+import styles from './PixelMark.module.css';
+
+/** Column, row and palette tone of each pixel (1 to 8, as in PixelCluster). */
+const CELLS = [
+  { col: 2, row: 1, tone: 4, flicker: 6 },
+  { col: 3, row: 1, tone: 7, flicker: 8 },
+  { col: 1, row: 2, tone: 1, flicker: 3 },
+  { col: 2, row: 2, tone: 3, flicker: 1 },
+] as const;
+
+export function PixelMark() {
+  return (
+    <span className={styles.mark} aria-hidden="true" data-pixel-mark="">
+      {CELLS.map((cell, index) => (
+        <span
+          key={`${String(cell.col)}-${String(cell.row)}`}
+          className={styles.cell}
+          data-tone={cell.tone}
+          data-flicker={cell.flicker}
+          style={{ '--col': cell.col, '--row': cell.row, '--i': index } as CSSProperties}
+        />
+      ))}
+    </span>
+  );
+}

@@ -1,0 +1,69 @@
+@layer components {
+  .mark {
+    display: inline-grid;
+    flex: none;
+    grid-template-rows: repeat(2, var(--pixel-bullet));
+    grid-template-columns: repeat(3, var(--pixel-bullet));
+    margin-inline-end: var(--space-2xs);
+    vertical-align: middle;
+    forced-color-adjust: none;
+  }
+
+  /* Square on purpose: no radius (BRIEF.md, pixels). */
+  .cell {
+    /* Set per pixel inline; these are only fallbacks. */
+    --row: 1;
+    --col: 1;
+    --i: 0;
+
+    grid-row: var(--row);
+    grid-column: var(--col);
+    background-color: var(--tone);
+  }
+
+  .cell[data-tone='1'] {
+    --tone: var(--color-pixel-1);
+  }
+
+  .cell[data-tone='3'] {
+    --tone: var(--color-pixel-3);
+  }
+
+  .cell[data-tone='4'] {
+    --tone: var(--color-pixel-4);
+  }
+
+  .cell[data-tone='7'] {
+    --tone: var(--color-pixel-7);
+  }
+
+  .cell[data-flicker='1'] {
+    --flicker: var(--color-pixel-1);
+  }
+
+  .cell[data-flicker='3'] {
+    --flicker: var(--color-pixel-3);
+  }
+
+  .cell[data-flicker='6'] {
+    --flicker: var(--color-pixel-6);
+  }
+
+  .cell[data-flicker='8'] {
+    --flicker: var(--color-pixel-8);
+  }
+
+  @keyframes mark-twinkle {
+    50% {
+      background-color: var(--flicker);
+    }
+  }
+
+  /* While the link it sits in is hovered or keyboard-focused: each pixel flickers in turn. */
+  @media (prefers-reduced-motion: no-preference) {
+    :where(:hover, :focus-visible) > .mark > .cell {
+      animation: mark-twinkle var(--pixel-mark-twinkle) var(--ease-in-out) infinite;
+      animation-delay: calc(var(--i) * var(--pixel-mark-stagger));
+    }
+  }
+}

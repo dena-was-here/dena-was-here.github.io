@@ -1,0 +1,3 @@
+# BRIEF.md section 3: prefer Baseline Widely available.
+# Newly available features are allowed only behind @supports.
+baseline widely available

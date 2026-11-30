@@ -1,0 +1,70 @@
+@layer components {
+  /* Navy text, coloured underline: the accent lives in the line, not the letters. */
+  .link {
+    color: var(--color-link);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: var(--border-hairline);
+    text-underline-offset: 0.25em;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-link-hover);
+      text-decoration-thickness: var(--border-thick);
+    }
+  }
+
+  .standalone {
+    display: inline-flex;
+    gap: var(--space-3xs);
+    align-items: center;
+    justify-content: center;
+    inline-size: fit-content; /* never stretch to a flex column's width */
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    font-weight: var(--weight-bold);
+
+    & > svg {
+      transition: none;
+    }
+  }
+
+  .inline {
+    overflow-wrap: anywhere;
+
+    /* The external arrow is drawn in the middle of its square, so its empty sides read as
+       extra spaces ("herdingmeeple.com  ↗ ."). Pull the arrow and what follows back in. */
+    & > svg {
+      margin-inline: -0.2em -0.25em;
+    }
+  }
+
+  .quiet {
+    font-weight: inherit;
+    color: inherit;
+    text-decoration-color: transparent;
+
+    &:hover,
+    &:focus-visible {
+      color: inherit;
+      text-decoration-color: var(--color-accent);
+    }
+  }
+
+  /* A whole block (an image plus caption) as one link. */
+  .block {
+    display: block;
+    color: inherit;
+    text-decoration-line: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .standalone > svg {
+      transition: transform var(--duration-fast) var(--ease-out-expo);
+    }
+
+    .standalone:is(:hover, :focus-visible) > :where(svg[data-icon='arrowRight']) {
+      transform: translateX(var(--space-3xs));
+    }
+  }
+}

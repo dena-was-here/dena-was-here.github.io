@@ -1,0 +1,90 @@
+@layer components {
+  .frame {
+    container-type: inline-size;
+  }
+
+  .wall {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl) var(--space-m);
+    align-items: start;
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+  }
+
+  /* Narrow wall: one column, tiles nudged alternately left and right. */
+  .item {
+    grid-column: 1 / -1;
+  }
+
+  .item:nth-child(odd) {
+    margin-inline-end: 15%;
+  }
+
+  .item:nth-child(even) {
+    margin-inline-start: 15%;
+  }
+
+  .caption {
+    display: block;
+    padding-block-start: var(--space-2xs);
+    font-size: var(--step--1);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: var(--border-thick);
+    text-underline-offset: 0.3em;
+  }
+
+  .item :is(:hover, :focus-visible) > .caption {
+    text-decoration-color: var(--color-accent);
+  }
+
+  /* Roomy wall: a repeating seven-tile scatter on 12 columns. Explicit start columns make
+     tiles pair up on a row when they fit side by side, and drop to a new row when not.
+     em, not a token: custom properties can't be used in container conditions. */
+  @container (inline-size >= 40em) {
+    /* Only here: with 11 gaps, a 12-column grid can't fit a narrow wall at 200% text. */
+    .wall {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .item:nth-child(n) {
+      margin-inline: 0;
+    }
+
+    .item:nth-child(7n + 1) {
+      grid-column: 2 / span 5;
+    }
+
+    .item:nth-child(7n + 2) {
+      grid-column: 8 / span 4;
+      margin-block-start: var(--space-3xl);
+    }
+
+    .item:nth-child(7n + 3) {
+      grid-column: 1 / span 4;
+    }
+
+    .item:nth-child(7n + 4) {
+      grid-column: 6 / span 6;
+      margin-block-start: var(--space-2xl);
+    }
+
+    .item:nth-child(7n + 5) {
+      grid-column: 3 / span 4;
+    }
+
+    .item:nth-child(7n + 6) {
+      grid-column: 8 / span 5;
+      margin-block-start: var(--space-xl);
+    }
+
+    .item:nth-child(7n + 7) {
+      grid-column: 2 / span 7;
+    }
+  }
+}

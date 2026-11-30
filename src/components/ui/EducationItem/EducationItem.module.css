@@ -1,0 +1,11 @@
+@layer components {
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+  }
+}

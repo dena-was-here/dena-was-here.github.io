@@ -1,0 +1,12 @@
+/*
+ * Deliberate accessibility overrides. The only file allowed !important
+ * (stylelint.config.js IMPORTANT_ALLOWLIST).
+ */
+@layer overrides {
+  /* Forced colours: make sure focus is always visible in the system palette. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight !important;
+    }
+  }
+}

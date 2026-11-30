@@ -1,0 +1,23 @@
+@layer components {
+  .video {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    background-color: var(--color-surface-sunken);
+    border-radius: var(--media-radius);
+  }
+
+  .figure {
+    margin: 0;
+  }
+
+  .ambient {
+    position: relative;
+  }
+
+  .control {
+    position: absolute;
+    inset-block-end: var(--space-xs);
+    inset-inline-end: var(--space-xs);
+  }
+}

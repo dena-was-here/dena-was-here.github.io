@@ -1,0 +1,39 @@
+@layer components {
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+    counter-reset: step;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2xs) var(--space-s);
+    counter-increment: step;
+
+    &::before {
+      grid-row: span 2;
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+
+      /* Equal-width digits, so every step's title starts in the same place. */
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text-muted);
+
+      /* Visual only: the <ol> already tells assistive tech the position. */
+      content: counter(step, decimal-leading-zero) / '';
+    }
+  }
+
+  .body {
+    display: flex;
+    grid-column: 2;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    max-inline-size: var(--measure);
+  }
+}

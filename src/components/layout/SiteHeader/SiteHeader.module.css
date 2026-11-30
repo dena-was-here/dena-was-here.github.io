@@ -1,0 +1,44 @@
+@layer layout {
+  /* No bar: just the name and the nav on the white wall, staying at the top as the page
+     scrolls (on white, so what scrolls under it doesn't show through). Everything sits on
+     the left, beside the name, leaving the top-right corner to the pixels (Dena, 2026-11-20). */
+  .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-header);
+    container: site-header / inline-size;
+    padding-block-start: env(safe-area-inset-top);
+    background-color: var(--color-surface);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-m);
+    align-items: center;
+    padding-block: var(--space-xs);
+  }
+
+  .brand {
+    font-size: var(--step-0);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .menu {
+    display: none;
+  }
+
+  /* Only once the (lazily loaded) menu actually exists: swap the inline nav for it when the
+     header is narrow. Until then, and without JS, the inline nav stays and wraps.
+     em, not a token, because custom properties can't be used in container conditions. */
+  @container site-header (inline-size < 40em) {
+    .header:has(.menu) .inline-nav {
+      display: none;
+    }
+
+    .header:has(.menu) .menu {
+      display: block;
+    }
+  }
+}

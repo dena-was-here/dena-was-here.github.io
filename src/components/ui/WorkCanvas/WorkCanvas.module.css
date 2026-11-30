@@ -1,0 +1,253 @@
+@layer components {
+  /* The container whose width decides canvas or list. */
+  .root {
+    container-type: inline-size;
+  }
+
+  /* ---- List (default: no JS, touch, narrow, or "List view" on) ---------- */
+  .inner {
+    --px: 0cqi;
+    --py: 0cqi;
+    --cx: 0cqi;
+    --cy: 0cqi;
+    --stage-top: 0cqi;
+    --title-color: var(--color-text); /* usePan sets it to the hovered tile's accent. */
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    max-inline-size: calc(var(--content-max) + 2 * var(--gutter));
+    padding-block: var(--space-m-xl);
+    padding-inline: var(--gutter);
+    margin-inline: auto;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .head h1 {
+    color: var(--title-color);
+  }
+
+  .hint,
+  .stage,
+  .controls {
+    display: none;
+  }
+
+  /* ---- Canvas ------------------------------------------------------------ */
+
+  /* em, not a token: custom properties can't be used in container conditions.
+     :where() keeps the JS flag from adding specificity. */
+  @container (inline-size >= 40em) {
+    @media (hover: hover) and (pointer: fine) {
+      :where(:root[data-js]) .controls {
+        display: flex;
+      }
+
+      :where(:root[data-js]) .inner[data-view='canvas'] {
+        position: relative;
+        display: block;
+        block-size: max(36em, calc(100svh - var(--stage-top)));
+        max-inline-size: none;
+        padding: 0;
+
+        /* hidden, not clip: accessibility checkers (axe) understand hidden, so tiles that
+           slide past the edge don't count as crowding the footer's links. usePan undoes
+           the scrolling that hidden would otherwise allow. */
+        overflow: hidden;
+
+        /* The wordmark sits behind the images, where every page's h1 sits (Container plus a
+           compact Section's top padding). */
+        & .head {
+          position: absolute;
+          inset-block-start: 0;
+          inset-inline: 0;
+          z-index: var(--z-base);
+          box-sizing: border-box;
+          max-inline-size: calc(var(--content-max) + 2 * var(--gutter));
+          padding-block-start: var(--space-m-xl);
+          padding-inline: var(--gutter);
+          margin-inline: auto;
+          pointer-events: none;
+        }
+
+        & .hint {
+          display: block;
+          font-size: var(--step-0);
+        }
+
+        & .list {
+          display: none;
+        }
+
+        /* Cursors (grab, grabbing, none) are set by usePan: they only exist for a mouse. */
+        & .stage {
+          position: absolute;
+          inset: 0;
+          z-index: var(--z-raised);
+          display: block;
+          container-type: size;
+          user-select: none;
+        }
+
+        & .controls {
+          position: absolute;
+          inset-block-end: var(--space-s);
+          inset-inline-start: var(--gutter);
+          z-index: var(--z-raised);
+          padding-inline: var(--space-2xs);
+          background-color: var(--color-surface);
+          border-radius: var(--radius-m);
+        }
+      }
+    }
+  }
+
+  .tiles {
+    /* Copies of the pattern per side (set inline when there are more than 16 tiles). */
+    --k: 1;
+
+    /* Base cell: the larger viewport side plus room for a tile to wrap off-screen.
+       0.65, 0.35 and 1.2 match VIEW_SHARE, MARGIN_SHARE and TILE_SCALE in layout.ts. */
+    --base: calc(max(100cqi, 100cqb) / 0.65);
+    --cell: calc(var(--base) * var(--k));
+    --margin: calc(var(--base) * 0.35); /* Taller than the tallest tile. */
+
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+  }
+
+  /* Each tile wraps around the cell on its own: mod() keeps it within one cell of the
+     viewport, offset by --margin so it slides fully out before reappearing.
+     --u, --v (position in the cell) and --w (width) are set inline per slot. */
+  .tile {
+    --u: 0;
+    --v: 0;
+    --w: 0.15;
+
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: calc(var(--w) * var(--base) * 1.2);
+    overflow: clip;
+    border-radius: var(--media-radius);
+    translate: calc(
+        mod(var(--u) * var(--cell) - var(--px) + var(--margin), var(--cell)) - var(--margin)
+      )
+      calc(mod(var(--v) * var(--cell) - var(--py) + var(--margin), var(--cell)) - var(--margin));
+
+    & img {
+      -webkit-user-drag: none;
+    }
+
+    & a {
+      position: relative;
+      display: block;
+    }
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    justify-content: flex-end;
+    padding: var(--space-s);
+    color: var(--color-white);
+    text-align: start;
+    background-color: var(--color-scrim);
+    opacity: 0;
+  }
+
+  .title {
+    font-size: var(--step-3);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+  }
+
+  .summary {
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+  }
+
+  /* Hidden until usePan has picked a starting position that keeps the title clear. Repeat
+     tiles that would still cover it sit out until the first pan. */
+  .stage:not([data-ready]) .tiles,
+  .tile[data-sit-out] {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .tile:is(:hover, :focus-within) .overlay {
+    opacity: 1;
+  }
+
+  .stage[data-dragging] .overlay {
+    opacity: 0;
+  }
+
+  /* The big arrow that replaces the pointer over a tile (usePan sets data-cursor). */
+  .cursor {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: var(--z-raised);
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--target-min) * 2.5);
+    aspect-ratio: 1;
+    font-size: var(--step-3);
+    color: var(--color-white);
+    pointer-events: none;
+    background-color: var(--color-navy-950);
+    border-radius: var(--radius-round);
+    translate: calc(var(--cx) - 50%) calc(var(--cy) - 50%);
+    scale: 0;
+  }
+
+  .stage[data-cursor] .cursor {
+    scale: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .head h1 {
+      transition: color var(--duration-base) var(--ease-standard);
+    }
+
+    .tile img {
+      transition: scale var(--duration-slow) var(--ease-out-expo);
+    }
+
+    .tile:is(:hover, :focus-within) img {
+      scale: 1.06;
+    }
+
+    .overlay {
+      transition: opacity var(--duration-base) var(--ease-standard);
+    }
+
+    .tiles,
+    .tile {
+      transition: opacity var(--duration-slow) var(--ease-standard);
+    }
+
+    .cursor {
+      transition: scale var(--duration-base) var(--ease-out-expo);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cursor {
+      display: none;
+    }
+  }
+}

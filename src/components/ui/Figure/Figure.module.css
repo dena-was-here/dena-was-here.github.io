@@ -1,0 +1,70 @@
+@layer components {
+  .figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+  }
+
+  .bleed-none {
+    max-inline-size: 100%;
+  }
+
+  /* Bleeds break out of the text column towards its end edge only, keeping the start edge
+     in line with the text: the columns on this site are start-aligned, not centred (the old
+     centred version pushed images off the start of the page). How far they reach is set by
+     the nearest container, which CaseStudySection provides. wide stops at the content width;
+     full takes the container's whole width. */
+  .bleed-wide {
+    inline-size: min(var(--content-max), 100cqi);
+    max-inline-size: none;
+  }
+
+  /* A pair: side by side at the same height, each image in its own rounded frame (Image's
+     own radius). Stacks when the figure is too narrow for both to be readable. */
+  .pair {
+    container-type: inline-size;
+  }
+
+  .row {
+    display: flex;
+    gap: var(--space-m);
+    align-items: flex-start;
+  }
+
+  .item {
+    --ratio: 1;
+
+    flex: var(--ratio) 1 0;
+    min-inline-size: 0;
+  }
+
+  .keep-row .row {
+    gap: var(--space-s);
+  }
+
+  @container (inline-size < 36em) {
+    :where(.figure:not(.keep-row)) .row {
+      flex-direction: column;
+    }
+
+    :where(.figure:not(.keep-row)) .item {
+      flex: none;
+      inline-size: 100%;
+    }
+  }
+
+  /* Follows Image's rounded corners; high contrast mode turns it into a system colour. */
+  .framed img {
+    border: var(--border-hairline) solid var(--color-border);
+  }
+
+  .caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    max-inline-size: var(--measure);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+}

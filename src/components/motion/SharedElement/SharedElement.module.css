@@ -1,0 +1,6 @@
+@layer components {
+  .shared {
+    overflow: hidden;
+    border-radius: var(--media-radius);
+  }
+}

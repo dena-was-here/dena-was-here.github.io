@@ -1,0 +1,17 @@
+node_modules/
+build/
+.react-router/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example

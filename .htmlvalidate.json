@@ -1,0 +1,19 @@
+{
+  "extends": ["html-validate:recommended", "html-validate:document"],
+  "rules": {
+    "heading-level": "error",
+    "no-dup-id": "error",
+    "unique-landmark": "error",
+    "require-sri": "off",
+    "no-inline-style": "off",
+
+    "void-style": "off",
+    "attr-case": "off",
+    "attribute-boolean-style": "off",
+    "attribute-empty-style": "off",
+    "valid-id": ["error", { "relaxed": true }],
+
+    "no-missing-references": "warn",
+    "attribute-allowed-values": "warn"
+  }
+}

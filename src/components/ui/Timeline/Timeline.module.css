@@ -1,0 +1,43 @@
+@layer components {
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding: 0;
+    padding-inline-start: var(--space-m);
+    margin: 0;
+    list-style-type: '\200B'; /* Unbulleted, but Safari keeps list semantics (unlike none). */
+    border-inline-start: var(--border-thick) solid var(--color-border);
+  }
+
+  .entry {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+
+    &::before {
+      position: absolute;
+      inset-block-start: var(--space-3xs);
+      inset-inline-start: calc(
+        -1 * var(--space-m) - var(--space-2xs) / 2 - var(--border-thick) / 2
+      );
+      inline-size: var(--space-2xs);
+      block-size: var(--space-2xs);
+      content: '';
+      background-color: var(--color-accent);
+      border-radius: var(--radius-round);
+    }
+  }
+
+  .organisation {
+    color: var(--color-text-muted);
+  }
+
+  .summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    max-inline-size: var(--measure);
+  }
+}

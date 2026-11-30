@@ -1,0 +1,96 @@
+@layer components {
+  .page {
+    display: block;
+  }
+
+  /* Pixels: a full-screen grid of square-ish tiles, about half in the palette.
+     Tiles rest at opacity 0: they only show while the animation below is running. */
+  .pixels {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-transition);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    pointer-events: none;
+  }
+
+  @media (orientation: portrait) {
+    .pixels {
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(12, 1fr);
+    }
+  }
+
+  .tile {
+    --step: 0;
+
+    background-color: var(--color-surface);
+    opacity: 0;
+  }
+
+  .tile[data-tone='1'] {
+    background-color: var(--color-pixel-1);
+  }
+
+  .tile[data-tone='2'] {
+    background-color: var(--color-pixel-2);
+  }
+
+  .tile[data-tone='3'] {
+    background-color: var(--color-pixel-3);
+  }
+
+  .tile[data-tone='4'] {
+    background-color: var(--color-pixel-4);
+  }
+
+  .tile[data-tone='5'] {
+    background-color: var(--color-pixel-5);
+  }
+
+  .tile[data-tone='6'] {
+    background-color: var(--color-pixel-6);
+  }
+
+  .tile[data-tone='7'] {
+    background-color: var(--color-pixel-7);
+  }
+
+  @keyframes pixel-out {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      animation: pixel-out var(--pixel-dissolve) var(--ease-standard) both;
+      animation-delay: calc(var(--step) * var(--pixel-dissolve-step));
+    }
+
+    /* backwards, not both: once the fade ends nothing of it is left on the page. A kept
+       opacity would make the page its own stacking context and trap the corner pixels
+       under the sticky header. */
+    .arriving {
+      animation: page-in var(--duration-base) var(--ease-standard) backwards;
+    }
+  }
+
+  /* Reduced motion: no tiles (not rendered), just a short fade. */
+  @media (prefers-reduced-motion: reduce) {
+    .arriving {
+      animation: page-in var(--duration-fast) var(--ease-linear) backwards;
+    }
+  }
+}

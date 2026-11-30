@@ -1,0 +1,39 @@
+@layer components {
+  .tooltip {
+    max-inline-size: var(--measure-narrow);
+    padding-block: var(--space-3xs);
+    padding-inline: var(--space-2xs);
+    font-size: var(--step--1);
+    color: var(--color-text-inverse);
+    background-color: var(--color-surface-inverse);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-m);
+  }
+
+  .arrow svg {
+    display: block;
+    fill: var(--color-surface-inverse);
+  }
+
+  .arrow[data-placement='bottom'] svg {
+    transform: rotate(180deg);
+  }
+
+  @keyframes tooltip-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tooltip[data-entering] {
+      animation: tooltip-in var(--duration-fast) var(--ease-standard);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tooltip {
+      border: var(--border-hairline) solid CanvasText;
+    }
+  }
+}
