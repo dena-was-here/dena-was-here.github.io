@@ -39,5 +39,7 @@ export const pages = {
     body: "There's nothing at this address. It may have moved, or it never existed.",
     home: 'Go to the home page',
     cv: 'Read my CV',
+    // Draft wording (Claude, 2026-12-01): Dena to confirm.
+    work: 'Maybe you were after one of these?',
   },
 } as const;

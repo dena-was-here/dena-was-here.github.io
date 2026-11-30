@@ -38,6 +38,29 @@ describe('PixelCluster', () => {
       expect(filledIn('top-end', 0)).toBeGreaterThan(filledIn('top-end', 5));
       expect(filledIn('bottom-end', 5)).toBeGreaterThan(filledIn('bottom-end', 0));
     });
+
+    it('draws digits as a 3 x 5 pixel font, one empty column apart', () => {
+      const { container } = render(<PixelCluster text="404" seed={1} />);
+      const filled = [...cells(container)].map((cell) =>
+        cell.hasAttribute('data-tone') ? '#' : '.',
+      );
+      // 3 digits x 3 columns + 2 gaps = 11 columns, 5 rows.
+      expect(filled).toHaveLength(55);
+      const rows = Array.from({ length: 5 }, (_, row) =>
+        filled.slice(row * 11, row * 11 + 11).join(''),
+      );
+      expect(rows).toEqual([
+        '#.#.###.#.#',
+        '#.#.#.#.#.#',
+        '###.#.#.###',
+        '..#.#.#...#',
+        '..#.###...#',
+      ]);
+    });
+
+    it('refuses characters it has no pixels for', () => {
+      expect(() => render(<PixelCluster text="4O4" />)).toThrow(/digits only/);
+    });
   });
 
   describe('roles and names', () => {

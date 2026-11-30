@@ -16,34 +16,50 @@
  * - Its width is capped at --pixel-share of the container (default: all of it).
  * - `tone="accent"` draws it in shades of the surrounding --color-accent (a case study's
  *   colour) instead of the site palette. Colour never carries meaning here.
+ * - `text` draws digits in pixels instead of a corner scatter (the 404 page). Still purely
+ *   decoration: the real words must be on the page as text too.
  */
 import type { CSSProperties } from 'react';
 import { cx } from '../../../lib/cx';
-import { clusterCells } from '../../../lib/pixels';
+import { clusterCells, glyphCells } from '../../../lib/pixels';
 import styles from './PixelCluster.module.css';
 
-export interface PixelClusterProps {
-  cols: number;
-  rows: number;
+interface PixelClusterCommon {
   /** Change it for a different arrangement. */
   seed?: number;
   /** Pixel size: m (22px) or l (16px on a phone to 26px on a big screen). */
   size?: 'm' | 'l';
-  /** The dense corner. */
-  anchor?: 'top-end' | 'bottom-end';
   /** The site's teal-and-pink palette, or shades of the surrounding accent colour. */
   tone?: 'palette' | 'accent';
 }
 
-export function PixelCluster({
-  cols,
-  rows,
-  seed = 1,
-  size = 'l',
-  anchor = 'top-end',
-  tone = 'palette',
-}: PixelClusterProps) {
-  const cells = clusterCells(seed, cols, rows, anchor);
+interface PixelScatter {
+  cols: number;
+  rows: number;
+  /** The dense corner. */
+  anchor?: 'top-end' | 'bottom-end';
+  text?: undefined;
+}
+
+interface PixelText {
+  /** Digits to draw in pixels (3 x 5 each) instead of a scatter. */
+  text: string;
+  cols?: undefined;
+  rows?: undefined;
+  anchor?: undefined;
+}
+
+export type PixelClusterProps = PixelClusterCommon & (PixelScatter | PixelText);
+
+export function PixelCluster(props: PixelClusterProps) {
+  const { seed = 1, size = 'l', tone = 'palette' } = props;
+  const { cols, cells } =
+    props.text === undefined
+      ? {
+          cols: props.cols,
+          cells: clusterCells(seed, props.cols, props.rows, props.anchor ?? 'top-end'),
+        }
+      : glyphCells(seed, props.text);
   return (
     <div
       className={cx(styles.cluster, styles[`size-${size}`], tone === 'accent' && styles.accent)}

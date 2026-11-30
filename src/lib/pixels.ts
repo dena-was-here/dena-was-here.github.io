@@ -109,3 +109,55 @@ export function tileCells(
   }
   return cells;
 }
+
+/** Digits drawn 3 pixels wide by 5 tall ("1" = filled), for PixelCluster's `text`. */
+const GLYPHS: Readonly<Record<string, readonly string[]>> = {
+  '0': ['111', '101', '101', '101', '111'],
+  '1': ['010', '110', '010', '010', '111'],
+  '2': ['111', '001', '111', '100', '111'],
+  '3': ['111', '001', '111', '001', '111'],
+  '4': ['101', '101', '111', '001', '001'],
+  '5': ['111', '100', '111', '001', '111'],
+  '6': ['111', '100', '111', '101', '111'],
+  '7': ['111', '001', '010', '010', '010'],
+  '8': ['111', '101', '111', '101', '111'],
+  '9': ['111', '101', '111', '001', '111'],
+};
+export const GLYPH_ROWS = 5;
+const GLYPH_COLS = 3;
+
+/** For digits: only the darker teals (1-4) and the strong pink, so the shapes read on white. */
+function glyphTone(rand: () => number): number {
+  return rand() < POP_CHANCE ? TEALS + 1 : 1 + Math.floor(rand() * 4);
+}
+
+/**
+ * Digits as pixels: each 3 x 5 with one empty column between, in the darker palette tones
+ * (the lightest teals broke the digits up). They pop in left to right. Row-major order.
+ */
+export function glyphCells(seed: number, text: string): { cols: number; cells: ClusterCell[] } {
+  const chars = [...text];
+  const glyphs = chars.map((char) => {
+    const glyph = GLYPHS[char];
+    if (!glyph) throw new Error(`PixelCluster text: no pixel glyph for "${char}" (digits only).`);
+    return glyph;
+  });
+  const cols = chars.length * (GLYPH_COLS + 1) - 1;
+  const rand = seeded(seed);
+  const cells: ClusterCell[] = [];
+  for (let y = 0; y < GLYPH_ROWS; y++) {
+    for (let x = 0; x < cols; x++) {
+      const column = x % (GLYPH_COLS + 1);
+      const filled =
+        column < GLYPH_COLS && glyphs[Math.floor(x / (GLYPH_COLS + 1))]?.[y]?.[column] === '1';
+      const tone = glyphTone(rand);
+      const twinkles = filled && rand() < TWINKLE_CHANCE;
+      cells.push({
+        tone: filled ? tone : 0,
+        twinkle: twinkles ? glyphTone(rand) : 0,
+        order: x + y,
+      });
+    }
+  }
+  return { cols, cells };
+}

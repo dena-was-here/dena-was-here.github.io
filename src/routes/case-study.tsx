@@ -8,7 +8,7 @@ import { CaseStudyArticle } from '../components/ui/CaseStudyArticle';
 import { CaseStudyHero } from '../components/ui/CaseStudyHero';
 import { NextCaseStudy } from '../components/ui/NextCaseStudy';
 import { PixelCluster } from '../components/ui/PixelCluster';
-import { getCaseStudy, nextCaseStudy } from '../content/case-studies';
+import { caseStudies, getCaseStudy, nextCaseStudy } from '../content/case-studies';
 import { caseStudyParts, loadCaseStudy, loadedCaseStudy } from '../content/case-studies/bodies';
 import { pages } from '../content/pages';
 import { site } from '../content/site';
@@ -55,6 +55,8 @@ export default function CaseStudyPage({ params }: Route.ComponentProps) {
         body={pages.notFound.body}
         homeLabel={pages.notFound.home}
         cvLabel={pages.notFound.cv}
+        workHeading={pages.notFound.work}
+        studies={caseStudies}
       />
     );
   }
