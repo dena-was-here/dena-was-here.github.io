@@ -361,7 +361,7 @@ test('bots are turned away, except link previews; every page is noindex', async 
   expect(allowed.length).toBeGreaterThan(0);
   for (const agent of allowed) {
     expect(agent).not.toMatch(
-      /googlebot|bingbot|gptbot|claude|ccbot|perplexity|meta-external|applebot|\*/i,
+      /googlebot|bingbot|gptbot|claude|ccbot|perplexity|meta-externalagent|applebot|\*/i,
     );
   }
   for (const path of ['/', '/cv', '/work/numerik', '/kit']) {

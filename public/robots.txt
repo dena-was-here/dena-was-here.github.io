@@ -1,25 +1,41 @@
 # No search engines or AI bots, anywhere on the site (Dena, 2026-11-23). People find the
 # portfolio through links Dena sends, and every page also says noindex.
 #
-# The one exception (Dena, 2026-12-01): the fetchers that build a link preview when a link is
-# shared in a message or post, so it shows the title, description and picture. They read a
-# page when someone shares it; they don't index it for search.
+# The one exception (Dena, 2026-12-01): the fetchers that build a link preview when a link
+# is shared (Facebook, Messenger, Instagram, WhatsApp, LinkedIn, X, Slack, Discord, Telegram,
+# Teams and Skype). They read a page when someone shares it; they don't index it for search.
+# Each has its own block with no comments inside: Facebook's reader is fussier than the
+# standard and ignored the grouped version.
 
-# Facebook, Messenger, Instagram and WhatsApp
 User-agent: facebookexternalhit
+Allow: /
+
 User-agent: Facebot
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
 User-agent: WhatsApp
-# LinkedIn
+Allow: /
+
 User-agent: LinkedInBot
-# X (Twitter)
+Allow: /
+
 User-agent: Twitterbot
-# Slack, Discord, Telegram, Microsoft Teams and Skype
+Allow: /
+
 User-agent: Slackbot
+Allow: /
+
 User-agent: Discordbot
+Allow: /
+
 User-agent: TelegramBot
+Allow: /
+
 User-agent: SkypeUriPreview
 Allow: /
 
-# Everything else, including search engines and AI crawlers
 User-agent: *
 Disallow: /
