@@ -55,7 +55,7 @@ export const site = {
   preview: {
     image: '/og/home.jpg',
     // In folder order, as the picture lays them out.
-    alt: "Covers of Dena's four case studies: Numerik, RNM, Herding Meeple and Teeny Rockers.",
+    alt: "Covers of Dena's case studies: Numerik, Herding Meeple and Teeny Rockers.",
   },
 
   pages: {

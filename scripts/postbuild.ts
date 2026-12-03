@@ -43,7 +43,7 @@ for (const css of all.filter((file) => file.endsWith('.css'))) {
 
 /*
  * Link preview pictures (og:image, see src/lib/meta.ts): 1200 x 630 JPEGs in build/client/og/.
- * Each case study uses its cover; the home page and CV use the four covers as a 2 x 2 grid.
+ * Each case study uses its cover; the home page and CV use up to four covers together.
  */
 const og = join(client, 'og');
 mkdirSync(og, { recursive: true });
@@ -60,17 +60,43 @@ for (const study of covers) {
     .toFile(join(og, `${study.slug}.jpg`));
 }
 
+// Up to four covers: 4 as a 2 x 2 grid, 3 as one tall on the left and two stacked on the
+// right, 2 side by side, 1 on its own. The case studies change, so the layout follows.
 const GAP = 8;
-const tileW = (W - GAP * 3) / 2;
-const tileH = (H - GAP * 3) / 2;
+const half = (size: number) => (size - GAP * 3) / 2;
+const full = (size: number) => size - GAP * 2;
+type Box = [left: number, top: number, width: number, height: number];
+const layouts: Record<number, Box[]> = {
+  1: [[GAP, GAP, full(W), full(H)]],
+  2: [
+    [GAP, GAP, half(W), full(H)],
+    [GAP * 2 + half(W), GAP, half(W), full(H)],
+  ],
+  3: [
+    [GAP, GAP, half(W), full(H)],
+    [GAP * 2 + half(W), GAP, half(W), half(H)],
+    [GAP * 2 + half(W), GAP * 2 + half(H), half(W), half(H)],
+  ],
+  4: [
+    [GAP, GAP, half(W), half(H)],
+    [GAP * 2 + half(W), GAP, half(W), half(H)],
+    [GAP, GAP * 2 + half(H), half(W), half(H)],
+    [GAP * 2 + half(W), GAP * 2 + half(H), half(W), half(H)],
+  ],
+};
+const shown = covers.slice(0, 4);
+const boxes = layouts[shown.length] ?? [];
 const tiles = await Promise.all(
-  covers.slice(0, 4).map(async (study, index) => ({
-    input: await sharp(study.cover)
-      .resize(Math.round(tileW), Math.round(tileH), { fit: 'cover' })
-      .toBuffer(),
-    left: Math.round(GAP + (index % 2) * (tileW + GAP)),
-    top: Math.round(GAP + Math.floor(index / 2) * (tileH + GAP)),
-  })),
+  shown.map(async (study, index) => {
+    const [left, top, width, height] = boxes[index] ?? [0, 0, W, H];
+    return {
+      input: await sharp(study.cover)
+        .resize(Math.round(width), Math.round(height), { fit: 'cover' })
+        .toBuffer(),
+      left: Math.round(left),
+      top: Math.round(top),
+    };
+  }),
 );
 await sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } })
   .composite(tiles)

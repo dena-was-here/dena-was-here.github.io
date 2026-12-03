@@ -32,9 +32,9 @@ test('the case study is an article with hero, chapters in order, and a next link
   ]);
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
   // Previous and next follow the folder order, wrapping round: before 01 Numerik comes the
-  // last study (04 Teeny Rockers), after it 02 RNM.
+  // last study (04 Teeny Rockers), after it 03 Herding Meeple.
   const more = page.getByRole('navigation', { name: 'More case studies' });
-  await expect(more.getByRole('link')).toHaveText(['Teeny Rockers', /Revenue Near Me/]);
+  await expect(more.getByRole('link')).toHaveText(['Teeny Rockers', /Herding Meeple/]);
 });
 
 test('the case study accent is applied and contrast-checked', async ({ page }) => {
@@ -174,16 +174,16 @@ test('case study images open larger, at actual size too, and close back to the i
   });
   // networkidle: the study's own code (a separate chunk) has loaded, so the image responds.
   // On a slow machine an earlier click lands before it has, and does nothing.
-  await page.goto('/work/rnm', { waitUntil: 'networkidle' });
+  await page.goto('/work/numerik', { waitUntil: 'networkidle' });
   // The viewer's code waits until someone heads for an image.
   expect(viewerLoads).toEqual([]);
 
-  const image = page.getByRole('button', { name: /^View larger: Workflow map/ });
+  const image = page.getByRole('button', { name: /^View larger: The component library in Figma/ });
   await image.scrollIntoViewIfNeeded();
   await image.click();
-  const dialog = page.getByRole('dialog', { name: /^Workflow map/ });
+  const dialog = page.getByRole('dialog', { name: /^The component library in Figma/ });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('The trip planning workflow');
+  await expect(dialog).toContainText('The library is split into pages');
 
   await dialog.getByRole('button', { name: 'Actual size' }).click();
   const area = dialog.getByRole('region', { name: /at actual size$/ });
