@@ -22,6 +22,9 @@ export default function LinkKit() {
       <Link href="https://www.example.com/" appearance="button-secondary">
         LinkedIn
       </Link>
+      <Link href="/cv" appearance="chip">
+        Chip (expertise)
+      </Link>
     </Cluster>
   );
 }

@@ -10,6 +10,7 @@ export default function SiteHeaderKit() {
   return (
     <SiteHeader
       siteName="Example name"
+      homeSuffix=", home"
       navLabel="Example header links"
       navItems={[
         { href: '/', label: 'Home' },

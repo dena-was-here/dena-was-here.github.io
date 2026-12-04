@@ -12,7 +12,6 @@ export const hiddenFromKit: readonly string[] = [
   'Accordion',
   'BeforeAfter',
   'Card',
-  'CaseStudyCard',
   'Disclosure',
   'DownloadLink',
   'Parallax',

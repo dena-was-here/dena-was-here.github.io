@@ -19,8 +19,8 @@ export const site = {
 
   /** Main navigation, in order. */
   nav: [
-    // The work is the home page; case studies live under /work/, so Work stays current there.
-    { href: '/', label: 'Work', also: ['/work'] },
+    // Work and its case studies; the site name goes home (the home page is back, 2026-12-05).
+    { href: '/work', label: 'Work' },
     { href: '/cv', label: 'CV' },
     // Jumps to "Get in touch" in the footer, on whatever page you're on.
     { href: '#contact', label: 'Contact' },
@@ -59,13 +59,17 @@ export const site = {
   },
 
   pages: {
-    /** The home page is the work. */
-    work: {
-      heading: 'Work',
-      // In step with the CV tagline and the Work intro (Dena, 2026-11-23).
+    home: {
+      // In step with the CV tagline (Dena, 2026-11-23).
       title: 'Dena Emanuel: Product & UI designer',
       description:
         'Portfolio of Dena Emanuel, a product and UI designer in Christchurch, New Zealand, with 15+ years making complex software feel simple: case studies and CV.',
+    },
+    work: {
+      heading: 'Work',
+      title: 'Work | Dena Emanuel',
+      description:
+        'Case studies by Dena Emanuel, product and UI designer: the problem and the outcome first.',
     },
     cv: {
       heading: 'CV',
@@ -83,6 +87,8 @@ export const site = {
   } satisfies Record<string, PageMeta>,
 
   ui: {
+    /** Visually hidden after the site name, which links home: "Dena Emanuel, home". */
+    homeSuffix: ', home',
     skipLink: 'Skip to main content',
     mainNav: 'Main',
     menu: 'Menu',

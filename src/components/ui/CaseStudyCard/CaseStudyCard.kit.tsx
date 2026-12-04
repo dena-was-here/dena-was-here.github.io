@@ -13,19 +13,17 @@ export default function CaseStudyCardKit() {
   return (
     <Grid>
       <CaseStudyCard
-        as="li"
         title="Placeholder case study one"
         summary="Placeholder summary for the kit."
-        href="/"
+        href="/work"
         image={case01}
         tags={['Design systems', 'React']}
         accent="oklch(48% 0.15 262deg)"
       />
       <CaseStudyCard
-        as="li"
         title="Placeholder case study two"
         summary="Placeholder summary for the kit."
-        href="/"
+        href="/work"
         image={case02}
         tags={['UX research']}
         accent="oklch(45% 0.11 160deg)"

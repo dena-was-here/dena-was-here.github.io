@@ -8,9 +8,15 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: './build/client',
-      // The work list, the CV (the page with the most script) and the case study with the
-      // most images, so each kind of page is held to the budgets, not just the home page.
-      url: ['http://localhost/', 'http://localhost/cv/', 'http://localhost/work/numerik/'],
+      // Home (with the case study covers), the work list, the CV (the page with the most
+      // script) and the case study with the most images, so each kind of page is held to the
+      // budgets.
+      url: [
+        'http://localhost/',
+        'http://localhost/work/',
+        'http://localhost/cv/',
+        'http://localhost/work/numerik/',
+      ],
       numberOfRuns: 3,
       chromePath: process.env.CHROME_PATH || chromium.executablePath(),
       settings: { chromeFlags: '--headless=new --no-sandbox' },

@@ -12,6 +12,8 @@
  *   focus; it relies on its position and the focus ring, so use it sparingly.
  * - mailto: and tel: links stay in the same tab and get no external treatment.
  * - `block` wraps an image (and caption) as one link.
+ * - `chip` is a small pill (the home page's expertise), still a 44px target.
+ * - `current` marks the page you're on (aria-current="page"), e.g. the site name on the home page.
  * - `hiddenFromAT` is for a duplicate of a link that's already on the page (e.g. extra
  *   images of the same project): clickable, but out of the tab order and hidden from
  *   assistive tech, so keyboard and screen reader users meet each destination once.
@@ -24,7 +26,7 @@ import { Icon } from '../Icon';
 import styles from './Link.module.css';
 
 export type LinkAppearance =
-  'standalone' | 'quiet' | 'inline' | 'block' | 'button' | 'button-secondary';
+  'standalone' | 'quiet' | 'inline' | 'block' | 'button' | 'button-secondary' | 'chip';
 
 export interface LinkProps {
   href: string;
@@ -37,6 +39,8 @@ export interface LinkProps {
   hiddenFromAT?: boolean;
   /** id of an element that describes the link (read after its name). */
   describedBy?: string;
+  /** This link is the page you're on. */
+  current?: boolean;
   children: ReactNode;
 }
 
@@ -57,6 +61,7 @@ export function Link({
   withBackArrow = false,
   hiddenFromAT = false,
   describedBy,
+  current = false,
   children,
 }: LinkProps) {
   const className = classFor(appearance);
@@ -95,6 +100,7 @@ export function Link({
       className={className}
       data-target-exempt={targetExempt}
       aria-describedby={describedBy}
+      aria-current={current ? 'page' : undefined}
       {...hidden}
     >
       {backArrow}

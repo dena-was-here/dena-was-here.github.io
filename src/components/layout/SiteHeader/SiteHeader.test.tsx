@@ -13,6 +13,7 @@ beforeAll(async () => {
 
 const props: SiteHeaderProps = {
   siteName: 'Dena Emanuel',
+  homeSuffix: ', home',
   navLabel: 'Main',
   navItems: [
     { href: '/work', label: 'Work' },
@@ -44,13 +45,23 @@ describe('SiteHeader', () => {
   });
 
   describe('roles and names', () => {
-    it('is the banner with a Main navigation; the name is a signature, not a second home link', () => {
+    it('is the banner with a Main navigation; the name links home', () => {
       render(tree('/cv'));
       expect(screen.getByRole('banner')).toBeInTheDocument();
       expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
-      expect(screen.getByText('Dena Emanuel').closest('a')).toBeNull();
+      const home = screen.getByRole('link', { name: 'Dena Emanuel, home' });
+      expect(home).toHaveAttribute('href', '/');
+      expect(home).not.toHaveAttribute('aria-current');
       expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/work');
       expect(screen.getByRole('link', { name: 'CV' })).toHaveAttribute('aria-current', 'page');
+    });
+
+    it('marks the name as the current page on the home page', () => {
+      render(tree('/'));
+      expect(screen.getByRole('link', { name: 'Dena Emanuel, home' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
     });
   });
 

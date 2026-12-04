@@ -100,6 +100,7 @@ export default function Cv() {
             showMoreLabel={copy.focus.showMore}
             showFewerLabel={copy.focus.showFewer}
             moreListLabel={copy.focus.moreList}
+            anchorPrefix="expertise-"
           />
         </Section>
 

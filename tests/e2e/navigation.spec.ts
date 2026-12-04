@@ -29,28 +29,17 @@ async function navTo(page: Page, label: string) {
 
 const announcer = (page: Page) => page.locator('[data-route-announcer]');
 const curtain = (page: Page) => page.locator('[data-page-transition="site"]');
+/** The site name in the header, which links home. */
+const homeLink = (page: Page) =>
+  page.getByRole('banner').getByRole('link', { name: /^Dena Emanuel ?, home$/ });
+
 /**
- * Goes home (Work) from the keyboard, through the menu when the header is narrow. Focuses
- * without scrolling, so a test can check scroll restoration afterwards.
+ * Goes home from the keyboard with the site name. Focuses without scrolling, so a test can
+ * check scroll restoration afterwards.
  */
 async function keyboardHome(page: Page) {
-  const focusAndEnter = async (target: ReturnType<Page['getByRole']>) => {
-    await target.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
-    await page.keyboard.press('Enter');
-  };
-  // Scoped to the site header: the kit page has example menus and navs of its own.
-  const header = page.getByRole('banner');
-  const menu = header.getByRole('button', { name: 'Menu', exact: true });
-  if (await menu.isVisible()) {
-    await focusAndEnter(menu);
-    await focusAndEnter(page.getByRole('dialog').getByRole('link', { name: 'Work', exact: true }));
-  } else {
-    await focusAndEnter(
-      page
-        .getByRole('navigation', { name: 'Main' })
-        .getByRole('link', { name: 'Work', exact: true }),
-    );
-  }
+  await homeLink(page).evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
+  await page.keyboard.press('Enter');
 }
 
 test.describe('navigation', () => {
@@ -67,7 +56,6 @@ test.describe('navigation', () => {
   test('works from the keyboard', async ({ page }) => {
     await page.goto('/cv');
     await ready(page);
-    // Work in the Main nav (or the menu, on phones) is the way home.
     await keyboardHome(page);
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('main h1')).toBeFocused();
@@ -111,7 +99,7 @@ test.describe('navigation', () => {
 
     // Clicking straight through to another page mid-wipe works.
     await navTo(page, 'Work');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/work$/);
     await expect(page.locator('main h1')).toHaveText('Work');
 
     // Fully revealed (every pixel faded out) in under a second.
@@ -128,7 +116,7 @@ test.describe('navigation', () => {
     await ready(page);
     await navTo(page, 'CV');
     await expect(page).toHaveURL(/\/cv$/);
-    await navTo(page, 'Work');
+    await homeLink(page).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(curtain(page)).toHaveCount(1);
   });

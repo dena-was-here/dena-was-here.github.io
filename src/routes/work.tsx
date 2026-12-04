@@ -9,7 +9,7 @@ import { pages } from '../content/pages';
 import { site } from '../content/site';
 import { pageMeta } from '../lib/meta';
 
-export const meta = () => pageMeta(site.pages.work, { path: '/' });
+export const meta = () => pageMeta(site.pages.work, { path: '/work' });
 
 const projects: WorkListItem[] = caseStudies.map((study) => ({
   key: study.slug,

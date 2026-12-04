@@ -3,8 +3,9 @@ import { type RouteConfig, index, route } from '@react-router/dev/routes';
 // Every route added here must also be added to tests/e2e/routes.ts so it gets the
 // full Playwright standards suite.
 export default [
-  // The work is the home page. Case studies keep their /work/... addresses.
-  index('routes/work.tsx'),
+  // The home page (back, Dena 2026-12-05): intro, expertise and featured work.
+  index('routes/home.tsx'),
+  route('work', 'routes/work.tsx'),
   route('work/:slug', 'routes/case-study.tsx'),
   route('cv', 'routes/cv.tsx'),
   route('kit', 'routes/kit.tsx'),

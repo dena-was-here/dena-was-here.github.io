@@ -75,7 +75,10 @@ export default function CaseStudyPage({ params }: Route.ComponentProps) {
         title={study.title}
         breadcrumbs={
           <Breadcrumbs
-            items={[{ label: pages.caseStudy.breadcrumbWork, href: '/' }, { label: study.title }]}
+            items={[
+              { label: pages.caseStudy.breadcrumbWork, href: '/work' },
+              { label: study.title },
+            ]}
           />
         }
         outcome={study.outcome}

@@ -48,8 +48,26 @@ test('the case study accent is applied and contrast-checked', async ({ page }) =
   expect(accent).not.toBe('#ec008c');
 });
 
-test('home is the work: every case study listed, linking to it', async ({ page }) => {
+test('home: name and role, expertise chips that open the CV, and the work', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('main h1')).toHaveText('Dena Emanuel');
+  await expect(page.getByText('Product & UI designer, Christchurch')).toBeVisible();
+  const chips = page.getByRole('region', { name: 'What I do' }).getByRole('listitem');
+  await expect(chips).toHaveCount(10);
+  const featured = page.getByRole('region', { name: 'Selected work' });
+  const studies = routes.filter((route) => route.path.startsWith('/work/'));
+  await expect(featured.getByRole('article')).toHaveCount(studies.length);
+
+  await page
+    .getByRole('region', { name: 'What I do' })
+    .getByRole('link', { name: 'Design systems' })
+    .click();
+  await expect(page).toHaveURL(/\/cv#expertise-design-systems$/);
+  await expect(page.locator('#expertise-design-systems')).toBeInViewport();
+});
+
+test('Work: every case study listed, linking to it', async ({ page }) => {
+  await page.goto('/work');
   await expect(page.locator('main h1')).toHaveText('Work');
   const work = page.getByRole('region', { name: 'Selected projects' });
   // One article per case study page in the route list.
@@ -139,7 +157,7 @@ test('a work row lights up on hover or focus: tint, and its pixel tile grows', a
 }) => {
   test.skip(isMobile, 'Hover is for a mouse or trackpad; touch gets the plain row.');
   await page.emulateMedia({ reducedMotion: 'reduce' }); // No pop-in to wait for.
-  await page.goto('/');
+  await page.goto('/work');
   const row = page.getByRole('region', { name: 'Selected projects' }).getByRole('article').first();
   const extra = row.locator('[data-pixels] [data-extra]').first();
   const tint = () => row.evaluate((el) => getComputedStyle(el).backgroundColor);
@@ -157,7 +175,7 @@ test('a work row lights up on hover or focus: tint, and its pixel tile grows', a
 });
 
 test('the pixels are decoration, hidden from assistive tech', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/work');
   const pixels = page.locator('[data-pixels]');
   expect(await pixels.count()).toBeGreaterThan(2);
   for (const element of await pixels.all()) {
@@ -310,19 +328,12 @@ test('corner pixels stay on top of the header after moving between pages', async
 
   await page.goto('/');
   await expect.poll(cornerOnTop).toBe(true);
-  // Start on the CV, then go to Work from the header: the Main nav, or the menu on phones.
+  // Start on the CV, then go home with the site name in the header.
   await page.goto('/cv', { waitUntil: 'networkidle' });
-  const header = page.getByRole('banner');
-  const menu = header.getByRole('button', { name: 'Menu', exact: true });
-  if (await menu.isVisible()) {
-    await menu.click();
-    await page.getByRole('dialog').getByRole('link', { name: 'Work', exact: true }).click();
-  } else {
-    await header
-      .getByRole('navigation', { name: 'Main' })
-      .getByRole('link', { name: 'Work', exact: true })
-      .click();
-  }
+  await page
+    .getByRole('banner')
+    .getByRole('link', { name: /^Dena Emanuel ?, home$/ })
+    .click();
   await expect(page).toHaveURL(/\/$/);
   await expect.poll(cornerOnTop, { timeout: 3000 }).toBe(true);
 });

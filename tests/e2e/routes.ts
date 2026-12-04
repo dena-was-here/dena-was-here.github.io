@@ -14,8 +14,8 @@ export interface RouteSpec {
 }
 
 export const routes: RouteSpec[] = [
-  // The work list is the home page; case studies stay under /work/.
-  { path: '/', name: 'work', indexable: false },
+  { path: '/', name: 'home', indexable: false },
+  { path: '/work', name: 'work', indexable: false },
   ...caseStudySources().map(({ slug }) => ({
     path: `/work/${slug}`,
     name: slug,

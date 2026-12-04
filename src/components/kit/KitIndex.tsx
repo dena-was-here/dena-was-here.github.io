@@ -23,7 +23,6 @@ const modules = import.meta.glob<KitModule>(
     '!../**/Accordion/*.kit.tsx',
     '!../**/BeforeAfter/*.kit.tsx',
     '!../**/Card/*.kit.tsx',
-    '!../**/CaseStudyCard/*.kit.tsx',
     '!../**/Disclosure/*.kit.tsx',
     '!../**/DownloadLink/*.kit.tsx',
     '!../**/Parallax/*.kit.tsx',

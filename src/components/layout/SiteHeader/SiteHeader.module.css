@@ -19,7 +19,7 @@
     padding-block: var(--space-xs);
   }
 
-  /* The name is a signature, not a link (it was the same as Work). */
+  /* The name, a quiet link home. */
   .brand {
     display: inline-flex;
     align-items: center;

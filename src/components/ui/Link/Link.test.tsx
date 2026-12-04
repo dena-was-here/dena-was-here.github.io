@@ -20,6 +20,7 @@ const appearances: LinkAppearance[] = [
   'block',
   'button',
   'button-secondary',
+  'chip',
 ];
 
 describe('Link', () => {
@@ -49,6 +50,15 @@ describe('Link', () => {
       const link = screen.getByRole('link', { name: 'Example (opens in a new tab)' });
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    });
+
+    it('marks the current page when asked', () => {
+      renderWithRouter(
+        <Link href="/" current>
+          Home
+        </Link>,
+      );
+      expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
     });
 
     it('keeps mailto links in the same tab', () => {

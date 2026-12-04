@@ -58,6 +58,28 @@
     text-decoration-line: none;
   }
 
+  /* A small pill, like a Tag, but a link: 44px tall to tap, border to accent on hover. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-min);
+    padding-inline: var(--space-s);
+    font-size: var(--step--1);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+    text-decoration-line: none;
+    border: var(--border-hairline) solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text);
+      background-color: var(--color-surface-sunken);
+      border-color: var(--color-accent);
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     .standalone > svg {
       transition: transform var(--duration-fast) var(--ease-out-expo);

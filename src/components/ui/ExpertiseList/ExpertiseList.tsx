@@ -8,6 +8,8 @@
  * - "Show more" is a real button with aria-expanded, pointing (aria-controls) at the extra
  *   list, which is its own list named by `moreListLabel`. Nothing is hidden by CSS alone.
  * - Reading order is the visual order, before and after a reorder.
+ * - With `anchorPrefix`, each item has an id (`<prefix><item id>`) so other pages can link
+ *   straight to it (the home page's expertise chips). scroll-margin keeps it clear of the top.
  * - Movement is a View Transition (lib/viewTransition.ts) with the standard spring. Under
  *   reduced motion items change place at once; only the gentle cross-fade remains.
  */
@@ -33,6 +35,8 @@ export interface ExpertiseListProps {
   showFewerLabel: string;
   /** Accessible name for the list of extra items. */
   moreListLabel: string;
+  /** Gives each item an id, prefix + item id, for links from elsewhere. */
+  anchorPrefix?: string;
 }
 
 /** Each item and the button get a page-unique view-transition-name, so they slide. */
@@ -42,11 +46,16 @@ interface ItemProps {
   item: ExpertiseListItem;
   headingLevel: HeadingLevel;
   name: string;
+  anchorPrefix?: string;
 }
 
-function Item({ item, headingLevel, name }: ItemProps) {
+function Item({ item, headingLevel, name, anchorPrefix }: ItemProps) {
   return (
-    <li className={styles.item} style={named(name)}>
+    <li
+      id={anchorPrefix ? `${anchorPrefix}${item.id}` : undefined}
+      className={styles.item}
+      style={named(name)}
+    >
       <Heading level={headingLevel} size="s">
         {item.name}
       </Heading>
@@ -62,6 +71,7 @@ export function ExpertiseList({
   showMoreLabel,
   showFewerLabel,
   moreListLabel,
+  anchorPrefix,
 }: ExpertiseListProps) {
   const listId = useId();
   const moreId = useId();
@@ -79,7 +89,13 @@ export function ExpertiseList({
     <div className={styles.wrap}>
       <ul className={styles.grid}>
         {items.map((item) => (
-          <Item key={item.id} item={item} headingLevel={headingLevel} name={itemName(item)} />
+          <Item
+            key={item.id}
+            item={item}
+            headingLevel={headingLevel}
+            name={itemName(item)}
+            anchorPrefix={anchorPrefix}
+          />
         ))}
       </ul>
       {more.length > 0 ? (
@@ -97,7 +113,13 @@ export function ExpertiseList({
       {more.length > 0 && expanded ? (
         <ul id={moreId} aria-label={moreListLabel} className={styles.grid}>
           {more.map((item) => (
-            <Item key={item.id} item={item} headingLevel={headingLevel} name={itemName(item)} />
+            <Item
+              key={item.id}
+              item={item}
+              headingLevel={headingLevel}
+              name={itemName(item)}
+              anchorPrefix={anchorPrefix}
+            />
           ))}
         </ul>
       ) : null}

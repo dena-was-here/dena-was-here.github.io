@@ -3,11 +3,19 @@
  * site-wide strings in site.ts.
  */
 export const pages = {
-  /** The home page: the work list. */
-  work: {
-    // Who first (Dena, 2026-11-20), then the line from the approved work-page mockup.
+  // The home page (back, Dena 2026-12-05): name, role, intro, expertise and the work.
+  home: {
+    role: 'Product & UI designer, Christchurch',
     intro:
-      "I'm Dena, a product and UI designer in Christchurch with 15+ years making complex software feel simple. Design systems, SaaS screens, and the occasional skull-print onesie. Most of my work lives inside products, so here it's the problem and the outcome first.",
+      '15+ years making complex software feel simple. Design systems, SaaS screens, and the occasional skull-print onesie.',
+    // Each chip opens that expertise on the CV.
+    expertiseLabel: 'What I do',
+    workCta: 'See my work',
+    cvCta: 'Read my CV',
+    featured: 'Selected work',
+  },
+  work: {
+    intro: "Most of my work lives inside products, so here it's the problem and the outcome first.",
     projects: 'Selected projects',
   },
   caseStudy: {

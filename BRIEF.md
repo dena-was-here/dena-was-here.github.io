@@ -238,7 +238,8 @@ The source code for the Motion+ examples is paywalled, so these are recipes for 
 
 ## 9. Information architecture
 
-- `/` Work (the home page): who I am in one line, then the case studies as a text-led list
+- `/` Home (back, Dena 2026-12-05): my name, role and a short intro, expertise chips that open that expertise on the CV (`/cv#expertise-<id>`), then featured work as cards
+- `/work` Work: the case studies as a text-led list
 - `/work/:slug` Case study (template, MDX)
 - `/cv` CV: the generic version, with expertise views per role (`?focus=product`, `?focus=ui`); no PDF download (Dena sends the right CV with each application)
 - Side projects and outside work aren't shown (Dena, 2026-11-06); their text from the CV stays in `profile.ts`. Herding Meeple's live site is "the vibe-coded prototype" wherever it's linked
