@@ -18,16 +18,16 @@ export const meta = () => pageMeta(site.pages.home, { path: '/' });
 const copy = pages.home;
 
 /**
- * Home: who Dena is (name, role, intro), what she does (chips, each opening that expertise
+ * Home: who Dena is (a greeting and intro), what she does (chips, each opening that expertise
  * on the CV) and the work. The full list with dates lives on /work.
  */
 export default function Home() {
   return (
     <>
       <Container>
-        <Section title={site.name} headingLevel={1} headingSize="wordmark" spacing="compact">
-          <Text size="lead">{copy.role}</Text>
-          <Text>{copy.intro}</Text>
+        <Section title={copy.heading} headingLevel={1} headingSize="wordmark" spacing="compact">
+          <Text size="lead">{copy.intro}</Text>
+          <Text>{copy.more}</Text>
           <Cluster space="s">
             <Link href="/work" appearance="button">
               {copy.workCta}

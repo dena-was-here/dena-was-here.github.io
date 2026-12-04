@@ -48,10 +48,12 @@ test('the case study accent is applied and contrast-checked', async ({ page }) =
   expect(accent).not.toBe('#ec008c');
 });
 
-test('home: name and role, expertise chips that open the CV, and the work', async ({ page }) => {
+test('home: a greeting and intro, expertise chips that open the CV, and the work', async ({
+  page,
+}) => {
   await page.goto('/');
-  await expect(page.locator('main h1')).toHaveText('Dena Emanuel');
-  await expect(page.getByText('Product & UI designer, Christchurch')).toBeVisible();
+  await expect(page.locator('main h1')).toHaveText("Hi, I'm Dena");
+  await expect(page.getByText(/^I'm a product and UI designer in Christchurch/)).toBeVisible();
   const chips = page.getByRole('region', { name: 'What I do' }).getByRole('listitem');
   await expect(chips).toHaveCount(10);
   const featured = page.getByRole('region', { name: 'Selected work' });

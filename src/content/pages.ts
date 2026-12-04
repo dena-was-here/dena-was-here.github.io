@@ -5,9 +5,11 @@
 export const pages = {
   // The home page (back, Dena 2026-12-05): name, role, intro, expertise and the work.
   home: {
-    role: 'Product & UI designer, Christchurch',
+    // A greeting, then the intro that used to sit under Work (Dena, 2026-12-05).
+    heading: "Hi, I'm Dena",
     intro:
-      '15+ years making complex software feel simple. Design systems, SaaS screens, and the occasional skull-print onesie.',
+      "I'm a product and UI designer in Christchurch with 15+ years making complex software feel simple. Design systems, SaaS screens, and the occasional skull-print onesie.",
+    more: 'Most of my work lives inside products, so my case studies start with the problem and how it turned out.',
     // Each chip opens that expertise on the CV.
     expertiseLabel: 'What I do',
     workCta: 'See my work',
@@ -15,7 +17,8 @@ export const pages = {
     featured: 'Selected work',
   },
   work: {
-    intro: "Most of my work lives inside products, so here it's the problem and the outcome first.",
+    intro:
+      'Case studies from product teams and my own projects. Each one starts with the problem and how it turned out.',
     projects: 'Selected projects',
   },
   caseStudy: {
