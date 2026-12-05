@@ -4,7 +4,7 @@ import { Link } from './Link';
 export const meta = {
   name: 'Link',
   description:
-    'Navigation. Internal links route client-side; external ones open a new tab and say so. Can look like a button, but still navigates.',
+    'Navigation. Internal links route client-side; external ones open a new tab and say so. Can look like a button (filled for the main action, outlined for the rest) or a chip (a tinted tile with an arrow, for a set of destinations), but still navigates.',
 };
 
 export default function LinkKit() {

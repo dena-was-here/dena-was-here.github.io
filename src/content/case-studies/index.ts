@@ -19,8 +19,8 @@ import accents from './accents.json';
 import { folderFromPath, isCover, orderFromFolder, slugFromFolder } from './folders';
 import type { FolderCaseStudyFrontmatter } from './schema';
 
-type RawFolderFrontmatter = Omit<FolderCaseStudyFrontmatter, 'tags'> &
-  Partial<Pick<FolderCaseStudyFrontmatter, 'tags'>> & {};
+type RawFolderFrontmatter = Omit<FolderCaseStudyFrontmatter, 'tags' | 'expertise'> &
+  Partial<Pick<FolderCaseStudyFrontmatter, 'tags' | 'expertise'>> & {};
 
 const folderFrontmatters = import.meta.glob<RawFolderFrontmatter>('./*/index.mdx', {
   eager: true,
@@ -69,6 +69,7 @@ function fromFolder(path: string, fm: RawFolderFrontmatter): CaseStudy {
     slug,
     order: orderFromFolder(folder),
     tags: fm.tags ?? [],
+    expertise: fm.expertise ?? [],
     accent: accentFor(folder, slug),
     hero: { src: cover[1], alt: coverAlt },
     href: `/work/${slug}`,

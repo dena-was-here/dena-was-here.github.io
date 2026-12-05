@@ -14,6 +14,7 @@ import {
   previousCaseStudy,
 } from '../content/case-studies';
 import { caseStudyParts, loadCaseStudy, loadedCaseStudy } from '../content/case-studies/bodies';
+import { chipsFor } from '../content/expertise';
 import { pages } from '../content/pages';
 import { site } from '../content/site';
 import { pageMeta } from '../lib/meta';
@@ -82,6 +83,7 @@ export default function CaseStudyPage({ params }: Route.ComponentProps) {
           />
         }
         outcome={study.outcome}
+        expertise={{ label: pages.caseStudy.expertise, items: chipsFor(study) }}
         image={study.hero}
         meta={{
           position: study.role,

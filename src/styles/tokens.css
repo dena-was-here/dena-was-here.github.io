@@ -70,6 +70,11 @@
     --color-accent-strong: color-mix(in oklch, var(--color-accent) 80%, var(--color-navy-950));
     --color-accent-subtle: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
 
+    /* Quiet fills for links that look like tiles (the expertise chips): a step darker than
+       the sunken surface, so they show on it too, warming to the accent on hover. */
+    --color-fill-quiet: var(--color-navy-100);
+    --color-fill-quiet-hover: color-mix(in oklch, var(--color-accent) 18%, var(--color-surface));
+
     /* Pixels (PixelCluster, WorkList tiles). Decoration only, always aria-hidden, so they
        have no contrast pairs. Tones 1-6 teal, 7-8 the occasional pink. */
     --color-pixel-1: var(--color-teal-700);

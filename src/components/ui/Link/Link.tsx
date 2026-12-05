@@ -12,8 +12,10 @@
  *   focus; it relies on its position and the focus ring, so use it sparingly.
  * - mailto: and tel: links stay in the same tab and get no external treatment.
  * - `block` wraps an image (and caption) as one link.
- * - `chip` is a small pill (the home page's expertise), still a 44px target.
+ * - `chip` is a tinted tile with a trailing arrow (the home page's expertise), still a 44px
+ *   target. The arrow is decorative and always shown: chips go somewhere, Tags don't.
  * - `current` marks the page you're on (aria-current="page"), e.g. the site name on the home page.
+ *   A current quiet link keeps its accent underline, so it's shown by more than position.
  * - `hiddenFromAT` is for a duplicate of a link that's already on the page (e.g. extra
  *   images of the same project): clickable, but out of the tab order and hidden from
  *   assistive tech, so keyboard and screen reader users meet each destination once.
@@ -67,7 +69,7 @@ export function Link({
   const className = classFor(appearance);
   const hidden = hiddenFromAT ? ({ tabIndex: -1, 'aria-hidden': true } as const) : {};
   const targetExempt = appearance === 'inline' ? 'inline' : undefined;
-  const arrow = withArrow ? <Icon name="arrowRight" /> : null;
+  const arrow = withArrow || appearance === 'chip' ? <Icon name="arrowRight" /> : null;
   const backArrow = withBackArrow ? <Icon name="arrowLeft" /> : null;
 
   if (isExternal(href)) {

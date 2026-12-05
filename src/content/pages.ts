@@ -7,8 +7,12 @@ export const pages = {
   home: {
     // A greeting, then the intro that used to sit under Work (Dena, 2026-12-05).
     heading: "Hi, I'm Dena",
+    // Current role (from the CV) and what I'm looking for, so a recruiter can place me at a
+    // glance (Dena, 2026-12-06).
+    roleAt: (title: string, organisation: string) => `${title} at ${organisation}`,
+    openTo: 'Open to senior product design, UI, product owner and similar roles in Christchurch',
     intro:
-      "I'm a product and UI designer in Christchurch with 15+ years making complex software feel simple. Design systems, SaaS screens, chatting with users, and the occasional skull-print onesie.",
+      "I'm a senior product and UI/UX designer in Christchurch with 15+ years making complex software feel simple. Design systems, SaaS screens, chatting with users, and the occasional skull-print onesie.",
     more: 'Most of my work lives inside products, so my case studies start with the problem and how it turned out.',
     // Each chip opens that expertise on the CV.
     expertiseLabel: 'What I do',
@@ -20,9 +24,14 @@ export const pages = {
     intro:
       'Case studies from product teams and my own projects. Each one starts with the problem and how it turned out.',
     projects: 'Selected projects',
+    // Opened from an expertise chip: /work?expertise=design-systems.
+    filtered: (expertise: string) => `Showing the case studies for ${expertise}.`,
+    showAll: 'Show all case studies',
   },
   caseStudy: {
     breadcrumbWork: 'Work',
+    // Chips under the outcome: what this study shows (Dena, 2026-12-06).
+    expertise: 'What I did',
     // Previous and next at the bottom of each study (Dena, 2026-12-01).
     moreLabel: 'More case studies',
     previous: 'Previous case study',

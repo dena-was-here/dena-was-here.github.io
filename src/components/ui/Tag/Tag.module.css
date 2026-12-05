@@ -1,13 +1,30 @@
 @layer components {
+  /* A label, not a control (Dena, 2026-12-06): plain text after a small square pixel, with no
+     box, so it can't be mistaken for a button or a link chip. The pixel takes the accent, so
+     on a case study card it's that study's colour. The end margin widens the gap between
+     tags in a row (it's text, not a box, so 2xs alone runs them together) without opening
+     up the rows. */
   .tag {
     display: inline-flex;
+    gap: var(--space-3xs);
+    margin-inline-end: var(--space-3xs);
     align-items: center;
-    padding-block: var(--space-3xs);
-    padding-inline: var(--space-2xs);
     font-size: var(--step--1);
     line-height: var(--leading-snug);
-    color: var(--color-text);
-    border: var(--border-hairline) solid var(--color-border-strong);
-    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+
+    &::before {
+      flex: none;
+      inline-size: calc(var(--pixel-bullet) * 0.75);
+      block-size: calc(var(--pixel-bullet) * 0.75);
+      content: '';
+      background-color: var(--color-accent);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tag::before {
+      background-color: CanvasText;
+    }
   }
 }

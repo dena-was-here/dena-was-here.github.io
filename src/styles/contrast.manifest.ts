@@ -36,6 +36,11 @@ export const contrastPairs: ContrastPair[] = [
     note: 'primary button hover',
   },
   { foreground: '--color-text', background: '--color-accent-subtle', kind: 'body' },
+  // Link chips (tinted tiles) and their arrow, at rest and on hover; the filled primary button.
+  { foreground: '--color-text', background: '--color-fill-quiet', kind: 'text' },
+  { foreground: '--color-text', background: '--color-fill-quiet-hover', kind: 'text' },
+  { foreground: '--color-accent', background: '--color-fill-quiet', kind: 'ui' },
+  { foreground: '--color-surface', background: '--color-text', kind: 'text' },
   {
     foreground: '--color-border-strong',
     background: '--color-surface',

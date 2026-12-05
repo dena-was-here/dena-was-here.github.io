@@ -55,6 +55,11 @@ describe('case study content', () => {
       expect(parsed.success, parsed.success ? '' : parsed.error.message).toBe(true);
     });
 
+    // Its chips, and the home page's, open the Work page for each (Dena, 2026-12-06).
+    it("lists at least one of the CV's expertise ids", () => {
+      expect((data?.expertise as string[] | undefined)?.length ?? 0).toBeGreaterThan(0);
+    });
+
     it('has a cover image', async () => {
       expect(source.cover, `${source.folder}: add cover.jpg (or .png, .webp)`).not.toBeNull();
       const meta = await sharp(source.cover ?? '').metadata();

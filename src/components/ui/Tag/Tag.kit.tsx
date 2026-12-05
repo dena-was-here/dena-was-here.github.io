@@ -3,7 +3,8 @@ import { Tag } from './Tag';
 
 export const meta = {
   name: 'Tag',
-  description: 'Static labels for tools and disciplines. Group them in a list.',
+  description:
+    'Labels only, for tools and disciplines: a pixel and plain text, no box, so they never look clickable. Group them in a list.',
 };
 
 export default function TagKit() {

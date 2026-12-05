@@ -15,6 +15,13 @@ export default function CaseStudyHeroKit() {
       outcome="Placeholder one-line outcome."
       image={{ src: case01, alt: 'Placeholder hero image' }}
       meta={{ position: 'Placeholder role', timeframe: 'Placeholder timeframe', tools: ['Figma'] }}
+      expertise={{
+        label: 'What I did',
+        items: [
+          { id: 'one', name: 'Placeholder expertise', href: '/work' },
+          { id: 'two', name: 'Another one', href: '/work' },
+        ],
+      }}
     />
   );
 }

@@ -9,6 +9,7 @@ import { PixelCluster } from '../components/ui/PixelCluster';
 import { Text } from '../components/ui/Text';
 import { caseStudies } from '../content/case-studies';
 import { pages } from '../content/pages';
+import { expertiseWithStudies, workHrefFor } from '../content/expertise';
 import { profile } from '../content/profile';
 import { site } from '../content/site';
 import { pageMeta } from '../lib/meta';
@@ -17,15 +18,24 @@ export const meta = () => pageMeta(site.pages.home, { path: '/' });
 
 const copy = pages.home;
 
+/** The current role: the CV's newest job. */
+const current = profile.experience[0];
+
 /**
- * Home: who Dena is (a greeting and intro), what she does (chips, each opening that expertise
- * on the CV) and the work. The full list with dates lives on /work.
+ * Home: who Dena is (a greeting, her current role and what she's open to, and an intro), what she does (chips, each opening
+ * the Work page for that expertise) and the work. The full list with dates lives on /work.
  */
 export default function Home() {
   return (
     <>
       <Container>
         <Section title={copy.heading} headingLevel={1} headingSize="wordmark" spacing="compact">
+          <Text>
+            {current ? <strong>{copy.roleAt(current.title, current.organisation)}</strong> : null}
+            <span aria-hidden="true"> · </span>
+            <span className="visually-hidden">. </span>
+            {copy.openTo}
+          </Text>
           <Text size="lead">{copy.intro}</Text>
           <Text>{copy.more}</Text>
           <Cluster space="s">
@@ -40,9 +50,9 @@ export default function Home() {
 
         <Section title={copy.expertiseLabel} headingSize="xs" spacing="compact">
           <Cluster as="ul" space="2xs">
-            {profile.expertise.map((item) => (
+            {expertiseWithStudies().map((item) => (
               <li key={item.id}>
-                <Link href={`/cv#expertise-${item.id}`} appearance="chip">
+                <Link href={workHrefFor(item.id)} appearance="chip">
                   {item.name}
                 </Link>
               </li>

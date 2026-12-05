@@ -4,6 +4,9 @@
  */
 import Color from 'colorjs.io';
 import { z } from 'zod';
+import { profile } from '../profile';
+
+const expertiseIds = new Set(profile.expertise.map((item) => item.id));
 
 const cssColour = z.string().refine(
   (value) => {
@@ -31,6 +34,15 @@ export const folderCaseStudySchema = z
     tools: z.array(z.string().min(1)).min(1),
     outcome: z.string().min(1),
     tags: z.array(z.string().min(1)).default([]),
+    /** What this study shows, by the CV's expertise ids (ui-visual, design-systems, ...).
+     *  Shown as chips on the study, and the home page's chips open the studies that list them. */
+    expertise: z
+      .array(
+        z.string().refine((id) => expertiseIds.has(id), {
+          message: `expertise must be one of the CV's ids: ${[...expertiseIds].join(', ')}`,
+        }),
+      )
+      .default([]),
     /** Describes cover.* for people who can't see it. */
     coverAlt: z.string().min(1),
     /** Optional: taken from the cover image when left out. Contrast-adjusted either way. */

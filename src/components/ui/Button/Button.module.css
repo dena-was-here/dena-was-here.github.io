@@ -1,5 +1,6 @@
 @layer components {
-  /* Outlined pill buttons in bold caps; the accent fills them on hover and focus. */
+  /* Pill buttons in bold caps: primary filled, secondary outlined (Dena, 2026-12-06), so
+     the main action stands out. The accent fills both on hover and focus. */
   .button {
     display: inline-flex;
     gap: var(--space-2xs);
@@ -25,6 +26,8 @@
   }
 
   .primary {
+    color: var(--color-surface);
+    background-color: var(--color-text);
     border-color: var(--color-text);
   }
 

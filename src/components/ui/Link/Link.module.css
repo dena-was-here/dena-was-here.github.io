@@ -44,10 +44,17 @@
     color: inherit;
     text-decoration-color: transparent;
 
+    /* The page you're on (the site name on the home page) keeps its underline, like the
+       current item in the Main nav (Dena, 2026-12-06). */
     &:hover,
-    &:focus-visible {
+    &:focus-visible,
+    &[aria-current='page'] {
       color: inherit;
       text-decoration-color: var(--color-accent);
+    }
+
+    &[aria-current='page'] {
+      text-decoration-thickness: var(--border-thick);
     }
   }
 
@@ -58,25 +65,32 @@
     text-decoration-line: none;
   }
 
-  /* A small pill, like a Tag, but a link: 44px tall to tap, border to accent on hover. */
+  /* A tinted tile with an arrow: it goes somewhere (Dena, 2026-12-06). Not a pill, so it
+     isn't mistaken for a button, and not a pixel-bulleted Tag, which is only a label.
+     44px tall to tap; the tint warms to the accent on hover and focus. */
   .chip {
     display: inline-flex;
+    gap: var(--space-2xs);
     align-items: center;
     min-block-size: var(--target-min);
-    padding-inline: var(--space-s);
+    padding-inline: var(--space-xs);
     font-size: var(--step--1);
     font-weight: var(--weight-medium);
     line-height: var(--leading-snug);
     color: var(--color-text);
     text-decoration-line: none;
-    border: var(--border-hairline) solid var(--color-border-strong);
-    border-radius: var(--radius-pill);
+    background-color: var(--color-fill-quiet);
+    border: var(--border-hairline) solid transparent;
+    border-radius: var(--radius-s);
+
+    & > svg {
+      color: var(--color-accent);
+    }
 
     &:hover,
     &:focus-visible {
       color: var(--color-text);
-      background-color: var(--color-surface-sunken);
-      border-color: var(--color-accent);
+      background-color: var(--color-fill-quiet-hover);
     }
   }
 
@@ -85,12 +99,27 @@
       transition: transform var(--duration-fast) var(--ease-out-expo);
     }
 
-    .standalone:is(:hover, :focus-visible) > :where(svg[data-icon='arrowRight']) {
+    .chip > svg {
+      transition: transform var(--duration-fast) var(--ease-out-expo);
+    }
+
+    :is(.standalone, .chip):is(:hover, :focus-visible) > :where(svg[data-icon='arrowRight']) {
       transform: translateX(var(--space-3xs));
     }
 
     .standalone:is(:hover, :focus-visible) > :where(svg[data-icon='arrowLeft']) {
       transform: translateX(calc(-1 * var(--space-3xs)));
+    }
+  }
+
+  /* Forced colours drop the tint: the outline keeps the chip's shape. */
+  @media (forced-colors: active) {
+    .chip {
+      border-color: LinkText;
+    }
+
+    .quiet[aria-current='page'] {
+      text-decoration-color: Highlight;
     }
   }
 }

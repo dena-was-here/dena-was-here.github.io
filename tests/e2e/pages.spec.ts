@@ -24,6 +24,7 @@ test('the case study is an article with hero, chapters in order, and a next link
   await expect(article.getByRole('heading', { level: 1 })).toHaveText('Numerik design system');
   const chapters = await article.locator('h2').allTextContents();
   expect(chapters).toEqual([
+    'What I did', // The expertise chips under the outcome.
     'The starting point',
     'What I built',
     'Keeping design and code in step',
@@ -48,12 +49,17 @@ test('the case study accent is applied and contrast-checked', async ({ page }) =
   expect(accent).not.toBe('#ec008c');
 });
 
-test('home: a greeting and intro, expertise chips that open the CV, and the work', async ({
+test('home: a greeting and intro, expertise chips that open the matching work, and the work', async ({
   page,
 }) => {
   await page.goto('/');
   await expect(page.locator('main h1')).toHaveText("Hi, I'm Dena");
-  await expect(page.getByText(/^I'm a product and UI designer in Christchurch/)).toBeVisible();
+  await expect(
+    page.getByText(/^Design Lead at Numerik.*Open to senior product design/),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/^I'm a senior product and UI\/UX designer in Christchurch/),
+  ).toBeVisible();
   const chips = page.getByRole('region', { name: 'What I do' }).getByRole('listitem');
   await expect(chips).toHaveCount(10);
   const featured = page.getByRole('region', { name: 'Selected work' });
@@ -64,8 +70,28 @@ test('home: a greeting and intro, expertise chips that open the CV, and the work
     .getByRole('region', { name: 'What I do' })
     .getByRole('link', { name: 'Design systems' })
     .click();
-  await expect(page).toHaveURL(/\/cv#expertise-design-systems$/);
-  await expect(page.locator('#expertise-design-systems')).toBeInViewport();
+  await expect(page).toHaveURL(/\/work\?expertise=design-systems$/);
+  await expect(page.getByText('Showing the case studies for Design systems.')).toBeVisible();
+  const list = page.getByRole('region', { name: 'Selected projects' });
+  await expect(list.getByRole('link', { name: /Numerik design system/ })).toBeVisible();
+  await expect(list.getByRole('link', { name: /Teeny Rockers/ })).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Show all case studies' }).click();
+  await expect(page).toHaveURL(/\/work$/);
+  await expect(list.getByRole('link', { name: /Teeny Rockers/ })).toBeVisible();
+});
+
+test('a case study lists what it shows as chips, each opening the matching work', async ({
+  page,
+}) => {
+  await page.goto('/work/herding-meeple');
+  const chips = page
+    .getByRole('heading', { name: 'What I did' })
+    .locator('xpath=following-sibling::ul[1]');
+  await expect(chips.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+  await chips.getByRole('link', { name: 'Accessibility' }).click();
+  await expect(page).toHaveURL(/\/work\?expertise=accessibility$/);
+  await expect(page.getByText('Showing the case studies for Accessibility.')).toBeVisible();
 });
 
 test('Work: every case study listed, linking to it', async ({ page }) => {
