@@ -7,6 +7,10 @@
     position: relative;
     display: grid;
     grid-template-columns: 1fr;
+
+    /* A card stretched to a taller neighbour keeps its spare space at the bottom, so the
+       titles in a row line up. */
+    align-content: start;
     gap: var(--space-s);
     border-block-start: var(--border-thick) solid var(--color-accent);
     padding-block-start: var(--space-s);
