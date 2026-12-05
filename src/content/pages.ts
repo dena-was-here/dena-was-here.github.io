@@ -8,7 +8,7 @@ export const pages = {
     // A greeting, then the intro that used to sit under Work (Dena, 2026-12-05).
     heading: "Hi, I'm Dena",
     intro:
-      "I'm a product and UI designer in Christchurch with 15+ years making complex software feel simple. Design systems, SaaS screens, and the occasional skull-print onesie.",
+      "I'm a product and UI designer in Christchurch with 15+ years making complex software feel simple. Design systems, SaaS screens, chatting with users, and the occasional skull-print onesie.",
     more: 'Most of my work lives inside products, so my case studies start with the problem and how it turned out.',
     // Each chip opens that expertise on the CV.
     expertiseLabel: 'What I do',
