@@ -9,12 +9,15 @@ export const pages = {
     heading: "Hi, I'm Dena",
     // Current role (from the CV) and what I'm looking for, so a recruiter can place me at a
     // glance (Dena, 2026-12-06).
+    // Job titles as a row of pixel-bulleted labels under the heading (Dena, 2026-12-07).
+    titles: ['Senior product designer', 'UI/UX designer', 'Design engineer'],
     roleAt: (title: string, organisation: string) => `${title} at ${organisation}`,
-    openTo: 'Open to senior product design, UI, product owner and similar roles in Christchurch',
+    openTo:
+      'Open to senior product design, UI, design engineering, product owner and similar roles in Christchurch',
     intro:
-      "I'm a senior product and UI/UX designer in Christchurch with 15+ years making complex software feel simple. Design systems, SaaS screens, chatting with users, and the occasional skull-print onesie.",
+      '15+ years making complex software feel simple. Design systems, SaaS screens, chatting with users, and the occasional skull-print onesie.',
     more: 'Most of my work lives inside products, so my case studies start with the problem and how it turned out.',
-    // Each chip opens that expertise on the CV.
+    // Each chip opens the Work page for that expertise.
     expertiseLabel: 'What I do',
     workCta: 'See my work',
     cvCta: 'Read my CV',

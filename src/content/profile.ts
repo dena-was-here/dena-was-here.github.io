@@ -53,8 +53,8 @@ export interface Qualification {
 }
 
 export const profile = {
-  /** Merged from the Product Designer and UI Designer CVs (v3, November 2026). */
-  tagline: 'Product & UI designer / UX / Design systems / Front-end',
+  /** Matches the job titles on the home page (Dena, 2026-12-07). */
+  tagline: 'Senior product designer / UI/UX designer / Design engineer / Design systems',
 
   /** "A little bit about me", at the top of the CV page. Paragraphs, merged from the
    *  Product Designer and UI Designer CVs (v3), in Dena's own words. */

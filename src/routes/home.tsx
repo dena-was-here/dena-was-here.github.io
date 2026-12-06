@@ -5,6 +5,7 @@ import { PageCorner } from '../components/layout/PageCorner';
 import { Section } from '../components/layout/Section';
 import { CaseStudyCard } from '../components/ui/CaseStudyCard';
 import { Link } from '../components/ui/Link';
+import { Tag } from '../components/ui/Tag';
 import { PixelCluster } from '../components/ui/PixelCluster';
 import { Text } from '../components/ui/Text';
 import { caseStudies } from '../content/case-studies';
@@ -30,6 +31,13 @@ export default function Home() {
     <>
       <Container>
         <Section title={copy.heading} headingLevel={1} headingSize="wordmark" spacing="compact">
+          <Cluster as="ul" space="2xs">
+            {copy.titles.map((title) => (
+              <li key={title}>
+                <Tag size="large">{title}</Tag>
+              </li>
+            ))}
+          </Cluster>
           <Text>
             {current ? <strong>{copy.roleAt(current.title, current.organisation)}</strong> : null}
             <span aria-hidden="true"> · </span>

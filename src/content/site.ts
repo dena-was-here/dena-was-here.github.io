@@ -14,7 +14,7 @@ export const site = {
   name: 'Dena Emanuel',
   /** Where the site is published (GitHub Pages). Link previews need full addresses. */
   url: 'https://dena-was-here.github.io',
-  tagline: 'Product & UI designer / UX / Design systems / Front-end',
+  tagline: 'Senior product designer / UI/UX designer / Design engineer / Design systems',
   location: 'New Zealand',
 
   /** Main navigation, in order. */
@@ -40,7 +40,7 @@ export const site = {
   /** The hello developers find in the browser console (Dena, 2026-11-24). */
   consoleNote: {
     greeting: 'Hi, fellow inspector.',
-    body: "I'm Dena, a product and UI designer in Christchurch. This site is built in React from its own component kit and design tokens.",
+    body: "I'm Dena, a senior product designer and design engineer in Christchurch. I built this site in React from its own component kit and design tokens.",
     kit: 'Peek behind the pixels:',
     email: 'Say hello:',
   },
@@ -61,15 +61,15 @@ export const site = {
   pages: {
     home: {
       // In step with the CV tagline (Dena, 2026-11-23).
-      title: 'Dena Emanuel: Product & UI designer',
+      title: 'Dena Emanuel: Senior product designer and design engineer',
       description:
-        'Portfolio of Dena Emanuel, a product and UI designer in Christchurch, New Zealand, with 15+ years making complex software feel simple: case studies and CV.',
+        'Portfolio of Dena Emanuel, a senior product designer, UI/UX designer and design engineer in Christchurch, New Zealand, with 15+ years making complex software feel simple: case studies and CV.',
     },
     work: {
       heading: 'Work',
       title: 'Work | Dena Emanuel',
       description:
-        'Case studies by Dena Emanuel, product and UI designer: the problem and the outcome first.',
+        'Case studies by Dena Emanuel, senior product designer and design engineer: the problem and the outcome first.',
     },
     cv: {
       heading: 'CV',

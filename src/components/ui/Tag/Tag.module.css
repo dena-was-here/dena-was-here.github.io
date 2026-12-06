@@ -22,6 +22,21 @@
     }
   }
 
+  /* The home page's job titles: bigger, in the body colour, with a full-size pixel. */
+  .large {
+    gap: var(--space-2xs);
+    margin-inline-end: var(--space-xs);
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text);
+
+    &::before {
+      inline-size: var(--pixel-bullet);
+      block-size: var(--pixel-bullet);
+    }
+  }
+
   @media (forced-colors: active) {
     .tag::before {
       background-color: CanvasText;

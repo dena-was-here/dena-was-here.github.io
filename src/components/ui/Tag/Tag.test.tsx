@@ -5,9 +5,15 @@ import { Tag } from '.';
 
 describe('Tag', () => {
   describe('variants', () => {
-    it('is a bordered label', () => {
+    it('is a label, small by default', () => {
       render(<Tag>React</Tag>);
       expect(screen.getByText('React')).toHaveClass('tag');
+      expect(screen.getByText('React')).not.toHaveClass('large');
+    });
+
+    it('has a large size for a short, prominent set', () => {
+      render(<Tag size="large">Design engineer</Tag>);
+      expect(screen.getByText('Design engineer')).toHaveClass('tag', 'large');
     });
   });
 

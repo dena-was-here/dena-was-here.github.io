@@ -57,9 +57,13 @@ test('home: a greeting and intro, expertise chips that open the matching work, a
   await expect(
     page.getByText(/^Design Lead at Numerik.*Open to senior product design/),
   ).toBeVisible();
-  await expect(
-    page.getByText(/^I'm a senior product and UI\/UX designer in Christchurch/),
-  ).toBeVisible();
+  const titles = page
+    .getByRole('main')
+    .getByRole('list')
+    .filter({ hasText: 'Design engineer' })
+    .getByRole('listitem');
+  await expect(titles).toHaveText(['Senior product designer', 'UI/UX designer', 'Design engineer']);
+  await expect(page.getByText(/^15\+ years making complex software feel simple/)).toBeVisible();
   const chips = page.getByRole('region', { name: 'What I do' }).getByRole('listitem');
   await expect(chips).toHaveCount(10);
   const featured = page.getByRole('region', { name: 'Selected work' });
