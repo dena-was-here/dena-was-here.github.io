@@ -81,17 +81,13 @@ test('home: a greeting and intro, expertise chips that open the matching work, a
   await expect(list.getByRole('link', { name: /Teeny Rockers/ })).toBeVisible();
 });
 
-test('a case study lists what it shows as chips, each opening the matching work', async ({
-  page,
-}) => {
+test('a case study lists what it shows as labels, not links', async ({ page }) => {
   await page.goto('/work/herding-meeple');
-  const chips = page
+  const list = page
     .getByRole('heading', { name: 'What I did' })
     .locator('xpath=following-sibling::ul[1]');
-  await expect(chips.getByRole('link', { name: 'Accessibility' })).toBeVisible();
-  await chips.getByRole('link', { name: 'Accessibility' }).click();
-  await expect(page).toHaveURL(/\/work\?expertise=accessibility$/);
-  await expect(page.getByText('Showing the case studies for Accessibility.')).toBeVisible();
+  await expect(list.getByText('Accessibility')).toBeVisible();
+  await expect(list.getByRole('link')).toHaveCount(0);
 });
 
 test('Work: every case study listed, linking to it', async ({ page }) => {

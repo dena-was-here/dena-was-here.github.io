@@ -18,8 +18,8 @@ export default function CaseStudyHeroKit() {
       expertise={{
         label: 'What I did',
         items: [
-          { id: 'one', name: 'Placeholder expertise', href: '/work' },
-          { id: 'two', name: 'Another one', href: '/work' },
+          { id: 'one', name: 'Placeholder expertise' },
+          { id: 'two', name: 'Another one' },
         ],
       }}
     />

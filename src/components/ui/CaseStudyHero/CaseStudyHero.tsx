@@ -9,7 +9,7 @@
  *   (Dena, 2026-11-23). A route change still moves focus to the h1, so screen reader users
  *   land on the title. The eyebrow and outcome follow the title.
  * - `expertise`, when given, follows the outcome: a heading one level below the title, then
- *   a list of chip links (each opens the Work page for that expertise).
+ *   a list of Tags. Labels, not links (Dena, 2026-12-06): on a study, they say what it shows.
  * - The hero image has real alt text and loads eagerly with high priority (it's the LCP).
  */
 import type { ReactNode } from 'react';
@@ -18,8 +18,8 @@ import type { Picture } from '../../../lib/images';
 import { Eyebrow } from '../Eyebrow';
 import { Heading, type HeadingLevel } from '../Heading';
 import { Image } from '../Image';
-import { Link } from '../Link';
 import { ProjectMeta, type ProjectMetaProps } from '../ProjectMeta';
+import { Tag } from '../Tag';
 import { Text } from '../Text';
 import styles from './CaseStudyHero.module.css';
 
@@ -32,10 +32,10 @@ export interface CaseStudyHeroProps {
   headingLevel?: HeadingLevel;
   /** Shown above the title: the Breadcrumbs. */
   breadcrumbs?: ReactNode;
-  /** What the study shows, as chip links under the outcome (Dena, 2026-12-06). */
+  /** What the study shows, as labels under the outcome (Dena, 2026-12-06). */
   expertise?: {
     label: string;
-    items: readonly { id: string; name: string; href: string }[];
+    items: readonly { id: string; name: string }[];
   };
 }
 
@@ -67,9 +67,7 @@ export function CaseStudyHero({
             <Cluster as="ul" space="2xs">
               {expertise.items.map((item) => (
                 <li key={item.id}>
-                  <Link href={item.href} appearance="chip">
-                    {item.name}
-                  </Link>
+                  <Tag>{item.name}</Tag>
                 </li>
               ))}
             </Cluster>

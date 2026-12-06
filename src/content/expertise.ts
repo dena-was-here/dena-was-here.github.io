@@ -1,6 +1,6 @@
 /**
  * Expertise across the site: the CV's list (profile.ts) joined to the case studies that
- * show each one (their `expertise` frontmatter). The home page's chips, the chips on each
+ * show each one (their `expertise` frontmatter). The home page's chips, the labels on each
  * case study and the Work page's filter all come from here, so the names match everywhere.
  */
 import { caseStudies, type CaseStudy } from './case-studies';
@@ -22,9 +22,9 @@ export function expertiseWithStudies(): ExpertiseItem[] {
   return profile.expertise.filter((item) => studiesFor(item.id).length > 0);
 }
 
-/** A case study's expertise, in CV order, as chips. */
-export function chipsFor(study: CaseStudy) {
+/** A case study's expertise, in CV order, as labels. */
+export function expertiseFor(study: CaseStudy) {
   return profile.expertise
     .filter((item) => study.expertise.includes(item.id))
-    .map((item) => ({ id: item.id, name: item.name, href: workHrefFor(item.id) }));
+    .map((item) => ({ id: item.id, name: item.name }));
 }
