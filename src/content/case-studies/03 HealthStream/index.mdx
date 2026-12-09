@@ -1,0 +1,195 @@
+---
+title: Enterprise Visibility
+summary: 'A responsive redesign of a hospital bed management app, so ward teams can see every room, bed and patient at a glance, from the ward TV to their phone.'
+role: 'Senior UIX Engineer: research, UX and UI design, and front-end code'
+timeframe: '2021 to 2022'
+team: "The only designer in the app's development team, working with our BA, and part of HealthStream's wider design community"
+tools:
+  - Figma
+  - React
+  - HTML
+  - CSS
+outcome: 'The redesign got really positive feedback, but the product was retired after an acquisition, before it went live.'
+tags:
+  - Senior UIX Engineer
+  - Healthcare
+  - Responsive redesign
+expertise:
+  - ux-research
+  - interaction-ia
+  - ui-visual
+  - responsive
+  - complex-domains
+  - front-end
+coverAlt: 'The redesigned unit view on a laptop and a phone: the floor plan of the 2 Main ward with every room drawn as a coloured tile showing its number, status and timers, an icon menu down the left and a row of unit figures underneath on the laptop, and the same map scaled down under a menu button on the phone.'
+# The teal from the redesign's logo. Darkened automatically where it's used for text.
+accent: '#30917e'
+---
+
+import sitemap from './sitemap.png?responsive';
+import journeyMap from './journey-map.png?responsive';
+import tileAnatomy from './tile-anatomy.png?responsive';
+import mobileUnit from './mobile-unit.png?responsive';
+import mobileRoom from './mobile-room.png?responsive';
+import wardTv from './ward-tv.png?responsive';
+import tabletUnit from './tablet-unit.png?responsive';
+import tabletRoom from './tablet-room.png?responsive';
+import legacyApp from './census-before.png?responsive';
+import censusAfter from './census-after.png?responsive';
+
+<CaseStudySection title="The starting point" eyebrow="01">
+
+Enterprise Visibility was a very old desktop app at HealthStream (formerly Change Healthcare). Hospital ward teams used it to see which rooms were in use, what equipment was in them, their status, such as being cleaned, and which patients were in them.
+
+It did a lot, but it showed its age. A deep header with a menu bar and an unlabelled icon toolbar, a long tree of views down the side and a status bar along the bottom stayed on screen whatever you were doing, leaving less room for the information itself. And it only worked on a desktop computer.
+
+<Figure
+  src={legacyApp}
+  bleed="wide"
+  framed
+  alt="The old Change Healthcare Enterprise Visibility desktop app: a deep navy header with the logo, a menu bar of File, View, Config, Debug, Bookmarks and Help, and a row of unlabelled toolbar icons; a tree of views down the left side; a grey status bar along the bottom; and, in the small space left, a census table that is just a row of column headings."
+  caption="The old desktop app. The header, toolbar, tree of views and status bar were always there, whatever you opened."
+/>
+
+I was the only designer embedded in the development team, and the only New Zealand member of HealthStream's wider design community at the time. My job was to redesign it as a modern web app.
+
+The new structure puts the everyday jobs up front: views for the whole hospital, a map for each ward, and one panel for everything about a room and its patient.
+
+<Figure
+  src={sitemap}
+  bleed="wide"
+  framed
+  alt="A sitemap of the redesigned app. From the top, Enterprise Visibility branches to Search, Views, Units and wards, Config, Admin tools, Help and the status bar. Views splits into Quick views, such as the census and the daily planning board, and My views. Units and wards lead to the unit view, with its Map, Rooms and Table switch. The census, daily planning and unit view all open the room and patient panel, whose tabs are Patient Flow, Room, Patient Transport, Hospitality, Patient and Case Management. The census and unit view also open fullscreen mode for ward TV screens."
+  caption="The redesign's structure, redrawn from my original planning map so it can be read at this size."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="Learning how wards really work" eyebrow="02">
+
+I interviewed hospital staff, and spent a day with nurses at Wellington Hospital to see how they work.
+
+What stood out was how hard bed planning is. There are limited beds and a lot of patients, and nurses have to assign them efficiently and accurately while everything around them keeps changing. So the most important information needs to be readable at a glance.
+
+The biggest takeaway from the visit was how many different screens the app had to work on. Staff didn't just use it at a desk: it was on the large screens on the ward walls, where people read it from across the room as they walked past. So the visuals had to work across a whole range of screen sizes, from those wall screens down to a phone.
+
+<Figure
+  src={journeyMap}
+  bleed="wide"
+  framed
+  alt="A journey map of a bed manager's shift in six stages: start of shift, bed meeting, place incoming, chase discharges, turn rooms over and handover. Rows show what they're doing, the screens they use, the pain points in the old app and the redesign's response to each, with a line underneath showing how calm or stressed they feel, lowest while chasing discharges."
+  caption="A bed manager's shift, reconstructed for this case study: where the old app made it harder, and how the redesign responds."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="A ward at a glance" eyebrow="03">
+
+The unit view is the heart of the app. The ward's floor plan is the hero, with every room drawn as a tile showing its number, status and how long it's been that way. Select a room to see everything about it.
+
+**One unit, three lenses.** The same unit can be shown as a map, as rooms or as a table, so people can pick what suits the job and the screen in front of them.
+
+**The numbers underneath.** A summary row under the map shows the same figures as the hospital census, so a charge nurse can see their unit's occupancy, bookings and discharges without leaving the map.
+
+**A calmer frame.** The menu bar, toolbar and tree became a slim icon rail, and a status bar along the bottom keeps unit and hospital occupancy in view on every screen.
+
+**Every tile reads the same way.** Room tiles carry a lot in a small space, so each part has a fixed place: the room and bed, one priority icon, the status, a clinical flag and a timer.
+
+**Colour was a constraint.** The status colours were existing colours I had to work with, and changing them wasn't an option. So I made accessibility come from making sure colour is never the only sign of a room's status: patterns, labels, icons and timers carry the meaning too.
+
+<Figure
+  src={tileAnatomy}
+  framed
+  alt="The room tile broken down: an enlarged tile for room 418.A with numbered parts for the room and bed, the icon slot, the status fill, the flag NegP, the timer 9:29 and the selected outline, each explained alongside. Below, seven small tiles show the statuses available, occupied, reserved, discharging, dirty, being cleaned and hold."
+  caption="The room tile, part by part, with each status in greyscale."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="The whole hospital" eyebrow="04">
+
+Bed managers need the opposite view: every unit at once. In the old app, the census was one wide table of numbers. I gave each unit its own row of figures, grouped by the question they answer: is there room, who's coming in, who's going out, and what needs cleaning. Zeros fade back, so the units with something happening stand out, and occupancy is coloured against a threshold, so the full units are easy to spot.
+
+<Figure
+  src={censusAfter}
+  bleed="wide"
+  framed
+  alt="The redesigned Census by unit: a row of figure tiles for each unit, such as 2 Main, 3 Main and ICU, with occupancy coloured pink when a unit is over its threshold and green when it is under, and tiles with nothing to report faded."
+  caption="The redesigned census: a row of figures per unit, grouped by question, with occupancy coloured against a threshold."
+/>
+
+**Daily planning** is the bed meeting on one screen. In the old app it was a grid of tiny figures and coloured icons. I redesigned it as cards in four columns that run from demand to supply: bed requests still waiting for a room, reservations made, and the patients due to go home today, confirmed or likely.
+
+</CaseStudySection>
+
+<CaseStudySection title="One place for every room" eyebrow="05">
+
+Wherever you select a room, on the map, in the census or on a planning card, the same panel opens. The patient's name, date of birth and record number stay pinned at the top, so you always know who you're acting on, and tabs below cover each job: patient flow, the room, transport, hospitality, the patient and case management.
+
+**Asking for a bed.** A bed request needs the right kind of room, such as one near the nurses' station. The list of room attributes is long, so I added a search and showed each choice as a removable chip, so people can see what they've picked without scrolling back through the list.
+
+<Figure
+  images={[
+    {
+      src: tabletRoom,
+      alt: 'The room and patient panel on a tablet, open at Patient Flow and Bed requests: the patient details and status icons pinned at the top, tabs for each job, a request form on the left, and a searchable list of room attributes with the chosen ones shown as removable chips, then a Create bed request button.',
+    },
+    {
+      src: mobileRoom,
+      alt: 'The same panel on a phone: the patient details and status icons at the top, the tabs and sub-sections scrolling sideways, and the bed request form stacked in one column.',
+    },
+  ]}
+  bleed="wide"
+  keepRow
+  framed
+  caption="Making a bed request on a tablet and a phone."
+/>
+
+**Planning discharges.** Case managers can flag a patient as a potential discharge, then confirm it as pending, with a date and time. Both show up straight away on daily planning and in the census, so the bed managers can plan the beds that will free up.
+
+</CaseStudySection>
+
+<CaseStudySection title="From the ward TV to a phone" eyebrow="06">
+
+The old app only ran on a desktop computer. Because of what I saw on the wards, the redesign is fully responsive: on the large LCD and TV screens on the walls, on tablets and on phones.
+
+On a tablet, the whole floor plan still fits, with the icon rail and the unit's figures beneath. On a phone, the menu folds away, the map scales down, and the figures become a simple list.
+
+<Figure
+  images={[
+    {
+      src: tabletUnit,
+      alt: 'The unit view on a tablet: the icon rail, the 2 Main floor plan with coloured room tiles, timers and flags, and the row of unit figures underneath.',
+    },
+    {
+      src: mobileUnit,
+      alt: 'The unit view on a phone: a menu button and the unit number at the top, a Map, Rooms and Table switch, the floor plan scaled down, and the unit figures as a list.',
+    },
+  ]}
+  bleed="wide"
+  keepRow
+  framed
+  caption="The unit view on a tablet and a phone."
+/>
+
+On a ward TV, fullscreen mode drops the menus so the floor plan fills the screen, with unit and hospital occupancy and a large clock along the bottom.
+
+<Figure
+  src={wardTv}
+  bleed="wide"
+  framed
+  alt="The fullscreen unit view for ward TV screens: the 2 Main floor plan filling the screen with coloured room tiles, and unit and hospital occupancy with a large clock along the bottom."
+  caption="Fullscreen mode, for the TV screens on the wards."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="What happened" eyebrow="07">
+
+I designed the redesign in Figma and worked on the front end too, building components in HTML, CSS and React. The proposed changes got really positive feedback.
+
+The next steps were already planned. I wanted to firm up accessibility further by refining the colour tones and icons, and to test the designs on the large ward screens. I also wanted to rebuild the floor maps as vectors. The existing maps were static scans of the hospitals' floor plans with colours laid over the top, so they couldn't scale cleanly from a phone up to a wall screen.
+
+Then the company was sold to an American healthcare group, and the product was retired before the redesign went live. It never shipped, but I really enjoyed it, and it taught me a lot about the realities nurses deal with when they're planning.
+
+</CaseStudySection>

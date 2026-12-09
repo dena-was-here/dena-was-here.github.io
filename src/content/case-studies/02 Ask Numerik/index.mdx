@@ -1,0 +1,237 @@
+---
+title: Ask Numerik
+summary: 'An AI agent inside Numerik: sales reps and managers ask about their customers and sales in plain words, and get answers they can act on.'
+role: 'Lead designer: research, flows, the chat and its settings, and how answers look'
+timeframe: '2026 to now'
+team: 'Me, a key stakeholder on the requirements, and our contract development team'
+tools:
+  - Figma
+  - FigJam
+  - Figma Make
+  - Claude
+outcome: Ask Numerik grew from a simple chatbot into an agent you can ask almost anything about your sales. More than 100 people use it every day.
+tags:
+  - Lead designer
+  - AI agents
+  - Conversational UI
+expertise:
+  - ux-research
+  - interaction-ia
+  - ui-visual
+  - responsive
+  - complex-domains
+  - leadership
+coverAlt: 'Pieces of Ask Numerik laid out at an angle: a greeting with suggested questions above the "Ask Numerik" box, a Q2 sales dashboard it built, a top products table, a draft task ready to review, a contact made from a photo of a business card, chat history, and a chart shared to the team''s posts. Post-its from planning are stuck on top: a list of proactive behaviours (a morning briefing on three customers needing attention, an alert on why a customer hasn''t ordered, a heads-up before a meeting), "Agents suggest, never execute without confirmation on critical actions", "Show the data behind suggestions" and "Use chat for complexity, use agent cards for quick insights".'
+accent: '#1f8fcf'
+---
+
+import mobileFull from './mobile-full.png?responsive';
+import mobileHalf from './mobile-half.png?responsive';
+import mobileTucked from './mobile-tucked.png?responsive';
+
+import salesAnswer from './sales-answer.png?responsive';
+import landing from './landing.png?responsive';
+import inputSpec from './input-spec.png?responsive';
+import settingsTemplates from './settings-templates.png?responsive';
+import researchBoard from './research-board.png?responsive';
+import competitors from './competitors.png?responsive';
+import patterns from './patterns.png?responsive';
+
+<CaseStudySection title="The starting point" eyebrow="01">
+
+Our users are sales reps and their managers. The answers they need are in Numerik, but getting them meant a static keyword search and working through tables by hand. Simple questions, like which customers are slipping or how this month compares with last, took far too many clicks.
+
+We always knew we wanted it to be agentic, but we started with an MVP to get the ball rolling. The first version, working title Little Chatty, was deliberately simple: a chatbot that answered from a set of canned data.
+
+</CaseStudySection>
+
+<CaseStudySection title="From chatbot to agent" eyebrow="02">
+
+We moved from canned answers to an agent very quickly. What's live today is the agentic version. You can ask it almost anything about your customers and your sales, and it works out how to answer: it looks across your data, reasons about it, and comes back with a fairly intelligent reply. You can open its reasoning to see how it got there.
+
+We wanted it to feel like natural language, like chatting with a partner or a manager: someone who can give you advice and help you find the numbers you need.
+
+It doesn't just answer. It can also do things for you: update forecasts, and add notes, tasks and opportunities. But it never acts on its own. Ask it to make a note, and it drafts the note and waits for you to confirm it.
+
+That shift changed the design problem. A chatbot has to be easy to talk to. An agent also has to be easy to trust: clear about what it looked at, honest about what it can't do, and quick to get you from an answer to the next step.
+
+<Figure
+  src={salesAnswer}
+  bleed="wide"
+  alt="Numerik with the Ask Numerik drawer open on the right. Asked to compare sales this month with last month, it answers with a heading, the difference in red, cards for each month, a note on the projected full month and a table of top customers."
+  caption="Asked to compare this month with last, it answers with figures, cards and a table, not a wall of text. Reasoning, at the top, shows how it got there."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="Exploring what good looks like" eyebrow="03">
+
+Before and alongside the build, I explored how an agent like this would work best in Numerik. That started with competitor analysis: 11 products, from sales tools built around AI to consumer apps like WHOOP and the Oura ring, which are very good at turning a lot of data into one clear signal.
+
+<Figure
+  src={researchBoard}
+  bleed="wide"
+  alt="A FigJam board titled Agentic planning: research and inspiration screenshots, a competitor and feature analysis of 11 products, and planning notes."
+  caption="The FigJam board for the exploration: research, the competitor analysis and planning notes."
+/>
+
+<Figure
+  src={competitors}
+  framed
+  alt="Four competitor cards from the analysis: WHOOP, Acto, SPOTIO DASH and Salesloft Rhythm, each with screenshots, key patterns to steal and what to watch out for."
+  caption="Four of the 11 products, each with the patterns worth stealing and what to watch out for."
+/>
+
+I mapped what each one does well and what to watch out for, all in FigJam, then pulled it together into six interaction patterns, each with the products that nail it and what it would mean for us:
+
+<ProcessSteps>
+  <ProcessStep title="The three-second glance">
+    The most important thing should be understood in under three seconds, before anyone reads a
+    word.
+  </ProcessStep>
+  <ProcessStep title="Progressive disclosure">
+    Glance, then tap for detail, then tap to act. Never everything at once.
+  </ProcessStep>
+  <ProcessStep title="Voice to visual">
+    Speak while you're on the move, then see the result on screen when you look back.
+  </ProcessStep>
+  <ProcessStep title="Timing">
+    Different moments in a rep's day suit different kinds of help.
+  </ProcessStep>
+  <ProcessStep title="Showing confidence">
+    Make it obvious what's confirmed fact and what the AI has inferred.
+  </ProcessStep>
+  <ProcessStep title="The action card">
+    The least information needed to act, and the action right there.
+  </ProcessStep>
+</ProcessSteps>
+
+I also wrote down the traps to avoid: data with no clear action, too many suggestions, acting on someone's behalf without asking, and generic advice that isn't about their customers.
+
+<Figure
+  src={patterns}
+  bleed="wide"
+  framed
+  alt="The synthesis board: six coloured interaction patterns, each with the products that nail it and our design decision, and a column of design traps to avoid."
+  caption="Six interaction patterns, each with the products that nail it and what it means for us, plus the traps to avoid."
+/>
+
+This exploration informed our spec, and all six patterns are now rolled into the overall experience. The traps did too: acting without asking is exactly why the agent drafts first and waits for the rep to confirm.
+
+</CaseStudySection>
+
+<CaseStudySection title="Designing the chat" eyebrow="04">
+
+I designed the chat's interface, the settings pages, the workflows, where it lives in the app, how people reach it on desktop and mobile, and how its answers are presented. Four decisions shaped it most.
+
+**It knows where you are.** This was my idea: the chat is contextual. Open it on a customer's page and it already knows which customer you mean. Questions come up in the middle of other work, so making people explain where they are first would undo the point of asking.
+
+**A calmer start.** The first landing screen had too many suggested prompts, all competing for attention. I cut it back to a greeting, three suggestions and a link to more, so it's clear what to do first, and typing or speaking a question is always right there.
+
+<Figure
+  src={landing}
+  bleed="wide"
+  alt="The Ask Numerik drawer open beside a dashboard, showing a greeting, the question What would you like to tackle first?, three suggested prompts and a more link, with the input box at the bottom."
+  caption="The landing now: a greeting and three suggestions."
+/>
+
+**Answers you can use.** I pushed for answers to be designed responses, not walls of text: figures, cards, tables and charts, with buttons and links that take you to the right place in the app. A wall of text leaves the rep to dig out the number. A designed answer puts it first, the three-second glance from the research.
+
+**Showing what a deeper answer costs.** Deeper thinking uses more credits, so rather than hide that, a model switcher lets people choose: Fast for quick, cheaper answers, Detailed for deeper thinking at a higher cost, and Balanced as the default in between.
+
+The rest supports those decisions:
+
+- The chat opens as a drawer from a button at the top right, on every device, so it's always one tap away without taking you off the page you're on.
+- Voice to text, for people on the move, with clear states for typing, listening and processing. The send button is disabled while it's working.
+- When you ask about something outside its remit, it says so rather than guessing.
+- In the agent's settings, people can save templates for how it writes or structures its responses, and manage its skills and document library.
+
+<Figure
+  src={inputSpec}
+  framed
+  alt="An annotated design of the input area in three states, idle, listening with an animated waveform, and processing with a spinner, with notes for interaction, development and animation."
+  caption="The input area in its three states, annotated for the developers."
+/>
+
+I annotated the designs for the developers: interactions, states, animation and edge cases, like why the share option isn't there on a template someone else shared with you.
+
+<Figure
+  src={settingsTemplates}
+  bleed="wide"
+  framed
+  alt="Agent settings open in the drawer on the Templates section: three saved templates, with annotations for the filter tabs, hover and dragging states, wrapping and the share rule."
+  caption="Agent settings: templates, annotated with states and rules for the developers."
+/>
+
+</CaseStudySection>
+
+<CaseStudySection title="Building and testing" eyebrow="05">
+
+I worked closely with a key stakeholder to get the briefs and refine the requirements, then did the wireframes in Figma. For prototypes I used Figma Make and Claude as well as Figma, so we could try ideas as something that actually responds, not just static screens. Our contract development team built it.
+
+I also planned the development roadmap: what to build, in what order, and in which phases. Each phase sets up the next:
+
+<ProcessSteps>
+  <ProcessStep title="Phase 1: smarter with what's there">
+    No new data needed. Surface what's already in Numerik, smarter.
+  </ProcessStep>
+  <ProcessStep title="Phase 2: small data additions">
+    Small additions to the data model: call cycles and structured follow-ups.
+  </ProcessStep>
+  <ProcessStep title="Phase 3: AI inference">
+    Predictions and suggestions, once there are 6 to 12 months of clean data from the first two
+    phases.
+  </ProcessStep>
+</ProcessSteps>
+
+The order is deliberate. An agent that guesses from thin or messy data loses people's trust fast, so the inference comes last, once there's enough good data behind it.
+
+Phase 1 is done, and we're now perfecting Phase 2.
+
+We took a fast, agentic approach to the build, which meant quick feedback: we tested in staging and in the live app, and changed things as we learned. An agent now analyses how people use the chat and gives us continuous feedback on what's working and what isn't, so we keep improving it.
+
+</CaseStudySection>
+
+<CaseStudySection title="What changed" eyebrow="06">
+
+<Stats>
+  <Stat
+    value="100+"
+    label="people using it every day, and growing as we roll out to more and more users"
+  />
+</Stats>
+
+We're getting great feedback and engagement from the people using it, and that's fuelling the work on Phase 2. Most of that work is now on the agent side, in what it can do and how well it answers, rather than in the interface.
+
+</CaseStudySection>
+
+<CaseStudySection title="What I'd do differently" eyebrow="07">
+
+The drawer is the part I keep coming back to, because you often want to see your data and the chat at the same time.
+
+On mobile, I've already changed it. The drawer used to take over the whole screen; now you can shrink it to half height and see the page alongside the chat.
+
+<Figure
+  bleed="wide"
+  keepRow
+  framed
+  images={[
+    {
+      src: mobileFull,
+      alt: 'Ask Numerik open full screen on a phone: a greeting, three suggested prompts and the input box.',
+    },
+    {
+      src: mobileHalf,
+      alt: 'The same chat shrunk to half height, with a revenue scorecard and its chart still visible above it.',
+    },
+    {
+      src: mobileTucked,
+      alt: 'The scorecards page with the chat tucked away to a bar at the bottom of the screen, labelled Ask Numerik.',
+    },
+  ]}
+  caption="On a phone: full screen, shrunk to half height so you can see the page too, or tucked away to a bar until you need it."
+/>
+
+On desktop, my original designs had the drawer pushing the page aside. In the build, the developers made it cover the page instead: structural issues in the older parts of the app made pushing hard, and we wanted to get it out quickly. That was a fair trade for launch, but getting back to the push is next on my list.
+
+</CaseStudySection>

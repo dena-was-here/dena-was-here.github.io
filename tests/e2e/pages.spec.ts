@@ -33,9 +33,9 @@ test('the case study is an article with hero, chapters in order, and a next link
   ]);
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
   // Previous and next follow the folder order, wrapping round: before 01 Numerik comes the
-  // last study (04 Teeny Rockers), after it 03 Herding Meeple.
+  // last study (05 Teeny Rockers), after it 02 Ask Numerik.
   const more = page.getByRole('navigation', { name: 'More case studies' });
-  await expect(more.getByRole('link')).toHaveText(['Teeny Rockers', /Herding Meeple/]);
+  await expect(more.getByRole('link')).toHaveText(['Teeny Rockers', /Ask Numerik/]);
 });
 
 test('the case study accent is applied and contrast-checked', async ({ page }) => {
