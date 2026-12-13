@@ -68,7 +68,12 @@ test('home: a greeting and intro, expertise chips that open the matching work, a
   await expect(chips).toHaveCount(10);
   const featured = page.getByRole('region', { name: 'Selected work' });
   const studies = routes.filter((route) => route.path.startsWith('/work/'));
-  await expect(featured.getByRole('article')).toHaveCount(studies.length);
+  // At most four on the home page; the rest are a link away.
+  await expect(featured.getByRole('article')).toHaveCount(Math.min(studies.length, 4));
+  await expect(featured.getByRole('link', { name: 'See all case studies' })).toHaveAttribute(
+    'href',
+    '/work',
+  );
 
   await page
     .getByRole('region', { name: 'What I do' })

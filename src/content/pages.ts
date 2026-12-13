@@ -22,6 +22,8 @@ export const pages = {
     workCta: 'See my work',
     cvCta: 'Read my CV',
     featured: 'Selected work',
+    // Under the featured cards, which show the first four studies (Dena, 2026-12-14).
+    allWork: 'See all case studies',
   },
   work: {
     intro:

@@ -22,6 +22,10 @@ const copy = pages.home;
 /** The current role: the CV's newest job. */
 const current = profile.experience[0];
 
+/** The home page shows at most four studies, in folder order; the rest are on /work. */
+const FEATURED_MAX = 4;
+const featured = caseStudies.slice(0, FEATURED_MAX);
+
 /**
  * Home: who Dena is (a greeting, her current role and what she's open to, and an intro), what she does (chips, each opening
  * the Work page for that expertise) and the work. The full list with dates lives on /work.
@@ -70,7 +74,7 @@ export default function Home() {
 
         <Section title={copy.featured} headingSize="xs" spacing="none">
           <Grid>
-            {caseStudies.map((study) => (
+            {featured.map((study) => (
               <CaseStudyCard
                 key={study.slug}
                 title={study.title}
@@ -84,6 +88,9 @@ export default function Home() {
               />
             ))}
           </Grid>
+          <Link href="/work" appearance="standalone" withArrow>
+            {copy.allWork}
+          </Link>
         </Section>
       </Container>
       {/* Last, so its keyboard button comes after the content; it still draws in the corner. */}
