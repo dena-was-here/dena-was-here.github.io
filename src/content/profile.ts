@@ -59,7 +59,7 @@ export const profile = {
   /** "A little bit about me", at the top of the CV page. Paragraphs, merged from the
    *  Product Designer and UI Designer CVs (v3), in Dena's own words. */
   story: [
-    "I'm a designer based in Christchurch with 15+ years designing complex B2B software and making it feel simple - most recently financial planning SaaS, and before that healthcare, geospatial and transport, and eCommerce platforms for major Australasian retailers.",
+    "I'm a designer based in Christchurch with 15+ years designing complex B2B software and making it feel simple - most recently sales software, and before that healthcare, geospatial and transport, and eCommerce platforms for major Australasian retailers.",
     'I work across the whole process: talking to users, mapping flows, prototyping and testing ideas, then crafting polished UI in Figma and seeing it through implementation. I care about the details: hierarchy, typography, spacing, interaction states and accessibility.',
     "I build and maintain design systems and write HTML and CSS myself, so I'm comfortable working side by side with engineers and making smaller UI changes in code rather than throwing designs over the wall. A background in front-end development and product ownership means I understand the trade-offs on both the build side and the business side.",
   ],
@@ -145,7 +145,7 @@ export const profile = {
       id: 'complex-domains',
       name: 'Complex domains',
       description:
-        'Financial planning, healthcare, geospatial and transport, and retail eCommerce. I like getting my head around how specialists actually work, then making complex software simpler without dumbing it down.',
+        'Sales software, healthcare, geospatial and transport, and retail eCommerce. I like getting my head around how specialists actually work, then making complex software simpler without dumbing it down.',
     },
     {
       id: 'ecommerce',
@@ -213,7 +213,7 @@ export const profile = {
       organisation: 'Numerik',
       start: '2022',
       summary: [
-        "I'm the designer embedded in our development team, working side by side with engineers and product on a financial planning SaaS application. I lead UX/UI design from discovery to delivery: interviewing users, consolidating feedback with customer support to find common needs, mapping flows and prototypes, and turning it into polished UI.",
+        "I'm the designer embedded in our development team, working side by side with engineers and product on a SaaS application that helps sales reps hit their targets and find new revenue. I lead UX/UI design from discovery to delivery: interviewing users, consolidating feedback with customer support to find common needs, mapping flows and prototypes, and turning it into polished UI.",
         "I own our design system, keeping tokens and the component library in sync between Figma and our Vue.js front end. I'm hands-on in the code too, building and refining components in Vue.js, HTML and CSS/SASS, and I work closely with customer support and marketing. We're an AI-forward team, and Claude and Cursor are part of my everyday workflow.",
         'I also introduced a "UI fixit" ticket every sprint: a bucket for the small UI issues the devs never get around to, which I fix myself in the code. It keeps the product looking polished and keeps me close to the codebase.',
         "My proudest result: re-architecting our design system in Figma around our Vue and Vuetify front end. It's now used across 80+ design files, works really well with AI tools through Figma's MCP server, and lets me put prototypes together faster.",
