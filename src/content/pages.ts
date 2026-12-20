@@ -13,9 +13,9 @@ export const pages = {
     titles: ['Senior product designer', 'UI/UX designer', 'Design engineer'],
     roleAt: (title: string, organisation: string) => `${title} at ${organisation}`,
     openTo:
-      'Open to senior product design, UI, design engineering, product owner and similar roles in Christchurch',
+      'Open to senior design, product and design leadership roles, in Christchurch or remote across New Zealand',
     intro:
-      '15+ years making complex software feel simple. Design systems, SaaS screens, chatting with users, and the occasional skull-print onesie.',
+      '15+ years making complex things feel simple. Design systems, SaaS screens, chatting with users, and the occasional skull-print onesie.',
     more: 'Most of my work lives inside products, so my case studies start with the problem and how it turned out.',
     // Each chip opens the Work page for that expertise.
     expertiseLabel: 'What I do',
