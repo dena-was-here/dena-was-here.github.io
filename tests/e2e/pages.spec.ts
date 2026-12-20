@@ -328,11 +328,7 @@ test('the CV expertise can be focused on a role, and each focus has its own link
   await expect
     .poll(async () => (await headings()).slice(0, 3))
     .toEqual(['UI & visual design', 'Design systems', 'Complex domains']);
-  const more = page.getByRole('button', { name: /^Show \d+ more$/ });
-  await more.click();
-  await expect(page.getByRole('list', { name: 'More expertise' })).toContainText(
-    'Interaction & information architecture',
-  );
+  await expect(page.getByRole('button', { name: /^Show \d+ more$/ })).toHaveCount(0);
 
   await group.getByText('Leadership').click();
   await expect(page).toHaveURL(/\/cv\?focus=leadership$/);
@@ -342,8 +338,7 @@ test('the CV expertise can be focused on a role, and each focus has its own link
 
   await group.getByText('All', { exact: true }).click();
   await expect(page).toHaveURL(/\/cv$/);
-  await expect(more).toHaveCount(0);
-  await expect.poll(async () => (await headings()).length).toBe(10);
+  await expect.poll(async () => (await headings()).length).toBe(12);
 });
 
 test('corner pixels stay on top of the header after moving between pages', async ({ page }) => {

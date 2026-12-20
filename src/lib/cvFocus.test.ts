@@ -12,28 +12,21 @@ describe('cvFocus', () => {
   });
 
   it('shows everything in the general wording when not focused', () => {
-    const { items, more } = expertiseFor('all');
+    const items = expertiseFor('all');
     expect(items.map((item) => item.id)).toEqual(profile.expertise.map((item) => item.id));
-    expect(more).toEqual([]);
   });
 
   it.each(['product', 'ui', 'leadership'] as const)(
-    'a %s focus uses its CV order, with the rest behind more',
+    'a %s focus shows only its own expertise, in its CV order',
     (focus) => {
-      const { items, more } = expertiseFor(focus);
-      expect(items.map((item) => item.id)).toEqual(profile.cvFocus[focus].order);
-      expect([...items, ...more].map((item) => item.id).sort()).toEqual(
-        profile.expertise.map((item) => item.id).sort(),
-      );
+      expect(expertiseFor(focus).map((item) => item.id)).toEqual(profile.cvFocus[focus].order);
     },
   );
 
   it("uses a role's own wording where it has one", () => {
-    const ui = expertiseFor('ui').items;
+    const ui = expertiseFor('ui');
     expect(ui.find((item) => item.id === 'front-end')?.name).toBe('HTML & CSS');
-    expect(expertiseFor('all').items.find((item) => item.id === 'front-end')?.name).toBe(
-      'Front-end',
-    );
+    expect(expertiseFor('all').find((item) => item.id === 'front-end')?.name).toBe('Front-end');
   });
 
   it('every focus order names real items', () => {

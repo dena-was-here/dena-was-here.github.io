@@ -55,10 +55,7 @@ export const pages = {
     focus: {
       label: 'Show expertise for',
       all: 'All',
-      showMore: (count: number) => `Show ${String(count)} more`,
-      showFewer: 'Show fewer',
-      moreList: 'More expertise',
-      announce: (expertise: string) => `Showing ${expertise} expertise first.`,
+      announce: (expertise: string) => `Showing ${expertise} expertise.`,
       announceAll: 'Showing all expertise.',
     },
   },

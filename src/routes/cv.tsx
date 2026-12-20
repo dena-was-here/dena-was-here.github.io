@@ -93,15 +93,7 @@ export default function Cv() {
               ? copy.focus.announceAll
               : copy.focus.announce(profile.cvFocus[view].expertise)}
           </p>
-          <ExpertiseList
-            items={expertise.items}
-            more={expertise.more}
-            headingLevel={3}
-            showMoreLabel={copy.focus.showMore}
-            showFewerLabel={copy.focus.showFewer}
-            moreListLabel={copy.focus.moreList}
-            anchorPrefix="expertise-"
-          />
+          <ExpertiseList items={expertise} headingLevel={3} anchorPrefix="expertise-" />
         </Section>
 
         <Section title={copy.sections.tools}>

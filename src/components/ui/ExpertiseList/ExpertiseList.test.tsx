@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeViolations } from '../../../../tests/utils/axe';
 import { ExpertiseList } from '.';
@@ -8,18 +7,12 @@ const items = [
   { id: 'a', name: 'Visual design', description: 'Type and layout.' },
   { id: 'b', name: 'Research', description: 'Talking to users.' },
 ];
-const more = [{ id: 'c', name: 'Leadership', description: 'Keeping teams on track.' }];
 
-const labels = {
-  headingLevel: 3 as const,
-  showMoreLabel: (count: number) => `Show ${String(count)} more`,
-  showFewerLabel: 'Show fewer',
-  moreListLabel: 'More expertise',
-};
+const labels = { headingLevel: 3 as const };
 
 describe('ExpertiseList', () => {
   describe('variants', () => {
-    it('shows every item, in order, with no button when there are no extras', () => {
+    it('shows every item, in order, with nothing to press', () => {
       render(<ExpertiseList items={items} {...labels} />);
       expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
         'Visual design',
@@ -46,44 +39,26 @@ describe('ExpertiseList', () => {
   });
 
   describe('keyboard', () => {
-    it('"Show more" reveals the extras as their own named list, and collapses again', async () => {
-      const user = userEvent.setup();
-      render(<ExpertiseList items={items} more={more} {...labels} />);
-      const button = screen.getByRole('button', { name: 'Show 1 more' });
-      expect(button).toHaveAttribute('aria-expanded', 'false');
-      expect(screen.queryByText('Leadership')).not.toBeInTheDocument();
-
-      await user.tab();
-      await user.keyboard('{Enter}');
-      expect(screen.getByRole('button', { name: 'Show fewer' })).toHaveAttribute(
-        'aria-expanded',
-        'true',
-      );
-      expect(screen.getByRole('list', { name: 'More expertise' })).toBeInTheDocument();
-      expect(screen.getByText('Leadership')).toBeInTheDocument();
+    it('has nothing to focus', () => {
+      render(<ExpertiseList items={items} {...labels} />);
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      expect(screen.queryByRole('link')).not.toBeInTheDocument();
     });
+  });
 
-    it('collapses when the extras change', async () => {
-      const user = userEvent.setup();
-      const { rerender } = render(<ExpertiseList items={items} more={more} {...labels} />);
-      await user.click(screen.getByRole('button'));
-      rerender(
-        <ExpertiseList
-          items={items}
-          more={[{ id: 'b2', name: 'Extra', description: 'More.' }, ...more]}
-          {...labels}
-        />,
-      );
-      expect(screen.getByRole('button', { name: 'Show 2 more' })).toHaveAttribute(
-        'aria-expanded',
-        'false',
-      );
+  describe('anchors', () => {
+    it('gives each item an id for links when asked', () => {
+      render(<ExpertiseList items={items} anchorPrefix="expertise-" {...labels} />);
+      expect(screen.getAllByRole('listitem').map((li) => li.id)).toEqual([
+        'expertise-a',
+        'expertise-b',
+      ]);
     });
   });
 
   describe('accessibility', () => {
     it('has no axe violations', async () => {
-      const { container } = render(<ExpertiseList items={items} more={more} {...labels} />);
+      const { container } = render(<ExpertiseList items={items} {...labels} />);
       await expectNoAxeViolations(container);
     });
   });

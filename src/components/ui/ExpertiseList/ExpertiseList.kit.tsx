@@ -6,7 +6,7 @@ import { ExpertiseList, type ExpertiseListItem } from './ExpertiseList';
 export const meta = {
   name: 'ExpertiseList',
   description:
-    'Areas of expertise in a grid. Reordering slides items into place; changed wording cross-fades; extras sit behind "Show more".',
+    'Areas of expertise in a grid. Reordering slides items into place; changed wording cross-fades.',
 };
 
 const all: ExpertiseListItem[] = [
@@ -31,18 +31,10 @@ type Option = (typeof options)[number]['value'];
 export default function ExpertiseListKit() {
   const [view, setView] = useState<Option>('all');
   const items = view === 'all' ? all : focused;
-  const more = view === 'all' ? [] : all.filter((item) => !focused.some((f) => f.id === item.id));
   return (
     <Stack space="m">
       <SegmentedControl label="Example view" options={options} value={view} onChange={setView} />
-      <ExpertiseList
-        items={items}
-        more={more}
-        headingLevel={3}
-        showMoreLabel={(count) => `Show ${String(count)} more`}
-        showFewerLabel="Show fewer"
-        moreListLabel="More examples"
-      />
+      <ExpertiseList items={items} headingLevel={3} />
     </Stack>
   );
 }

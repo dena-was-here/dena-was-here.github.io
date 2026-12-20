@@ -1,6 +1,7 @@
 /**
  * The CV's role focus (?focus=product or ?focus=ui on /cv): which expertise comes first,
- * and in which wording. Pure, so it's easy to test.
+ * and in which wording. A focus shows only its own expertise; "All" shows everything.
+ * Pure, so it's easy to test.
  */
 import { profile, type CvFocus, type ExpertiseItem } from '../content/profile';
 
@@ -28,21 +29,16 @@ function resolve(item: ExpertiseItem, view: CvView): ResolvedExpertise {
   };
 }
 
-/** The expertise to show first, and the rest (behind "Show more"), for a view. */
-export function expertiseFor(view: CvView): {
-  items: ResolvedExpertise[];
-  more: ResolvedExpertise[];
-} {
+/** The expertise to show for a view: everything for "All", or just that focus's own, in order. */
+export function expertiseFor(view: CvView): ResolvedExpertise[] {
   const all: readonly ExpertiseItem[] = profile.expertise;
-  if (view === 'all') return { items: all.map((item) => resolve(item, view)), more: [] };
+  if (view === 'all') return all.map((item) => resolve(item, view));
   const order: readonly string[] = profile.cvFocus[view].order;
   const byId = new Map(all.map((item) => [item.id, item]));
-  const items = order.flatMap((id) => {
+  return order.flatMap((id) => {
     const item = byId.get(id);
     return item ? [resolve(item, view)] : [];
   });
-  const more = all.filter((item) => !order.includes(item.id)).map((item) => resolve(item, view));
-  return { items, more };
 }
 
 /** Focus options for the control, "All" first. */
