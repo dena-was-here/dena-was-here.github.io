@@ -128,7 +128,7 @@ export const profile = {
       id: 'front-end',
       name: 'Front-end',
       description:
-        "I think in HTML and CSS - mobile first, clean semantic markup, making the most of the cascade. I'm comfortable making UI changes in code myself, and I work with Vue.js daily (React through side projects). Knowing how things get built makes for better conversations with engineers, and better designs.",
+        "I think in HTML and CSS - mobile first, clean semantic markup, making the most of the cascade. I'm comfortable making UI changes in code myself, and I work with Vue.js daily (React through side projects). Knowing how things get built makes for better conversations with engineers, and better designs. I design for every screen size, from phones to big wall screens, and test across devices as I go.",
       focus: {
         product: {
           description:
@@ -140,12 +140,6 @@ export const profile = {
             "I think in HTML and CSS - mobile first, clean semantic markup, making the most of the cascade. I'm comfortable making UI changes in code myself, and I work with Vue.js daily (React through side projects).",
         },
       },
-    },
-    {
-      id: 'responsive',
-      name: 'Responsive web',
-      description:
-        "I have many years' experience building, maintaining and designing responsive & adaptive websites - from eCommerce platforms through to SaaS products. I think in flexible grids and breakpoints rather than fixed layouts, and I test across devices as I go.",
     },
     {
       id: 'accessibility',
