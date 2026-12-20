@@ -113,6 +113,18 @@ export const profile = {
         "I design and maintain our component library in Figma and own our design token system, translating it into our front-end theme so design and code stay in sync. When Vuetify doesn't cut it, I build custom components.",
     },
     {
+      id: 'product-ownership',
+      name: 'Product ownership',
+      description:
+        "I'm Numerik's product owner as well as its designer. I manage the backlog, write user stories, and work directly with stakeholders to get briefs and refine requirements, balancing what users need with what the business needs.",
+    },
+    {
+      id: 'ai',
+      name: 'AI products & tools',
+      description:
+        "I designed Numerik's in-app AI assistant, from the chat itself to its settings and how answers show up on desktop and mobile. AI is part of my everyday workflow too: Claude, Cursor, and Figma's MCP server with Claude Code, which works really well when the components and variables are done properly.",
+    },
+    {
       id: 'front-end',
       name: 'Front-end',
       description:
@@ -146,6 +158,12 @@ export const profile = {
       name: 'Complex domains',
       description:
         'Sales software, healthcare, geospatial and transport, and retail eCommerce. I like getting my head around how specialists actually work, then making complex software simpler without dumbing it down.',
+    },
+    {
+      id: 'brand',
+      name: 'Brand',
+      description:
+        'I ran my own brand, Teeny Rockers, from the store design to the product photography. At Numerik I help our marketing team with brand direction and execution.',
     },
     {
       id: 'ecommerce',
