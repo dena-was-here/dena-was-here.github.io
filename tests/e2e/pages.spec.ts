@@ -55,7 +55,7 @@ test('home: a greeting and intro, expertise chips that open the matching work, a
   await page.goto('/');
   await expect(page.locator('main h1')).toHaveText("Hi, I'm Dena");
   await expect(
-    page.getByText(/^Design Lead at Numerik.*Open to senior product design/),
+    page.getByText(/^Design Lead at Numerik.*Open to senior design, product and design leadership/),
   ).toBeVisible();
   const titles = page
     .getByRole('main')
@@ -63,9 +63,9 @@ test('home: a greeting and intro, expertise chips that open the matching work, a
     .filter({ hasText: 'Design engineer' })
     .getByRole('listitem');
   await expect(titles).toHaveText(['Senior product designer', 'UI/UX designer', 'Design engineer']);
-  await expect(page.getByText(/^15\+ years making complex software feel simple/)).toBeVisible();
+  await expect(page.getByText(/^15\+ years making complex things feel simple/)).toBeVisible();
   const chips = page.getByRole('region', { name: 'What I do' }).getByRole('listitem');
-  await expect(chips).toHaveCount(10);
+  await expect(chips).toHaveCount(12);
   const featured = page.getByRole('region', { name: 'Selected work' });
   const studies = routes.filter((route) => route.path.startsWith('/work/'));
   // At most four on the home page; the rest are a link away.
