@@ -316,7 +316,7 @@ test('the CV expertise can be focused on a role, and each focus has its own link
     .poll(headings)
     .toEqual([
       'UI & visual design',
-      'Interaction & IA',
+      'Interaction & information architecture',
       'Accessibility',
       'Design systems',
       'HTML & CSS',
@@ -331,8 +331,14 @@ test('the CV expertise can be focused on a role, and each focus has its own link
   const more = page.getByRole('button', { name: /^Show \d+ more$/ });
   await more.click();
   await expect(page.getByRole('list', { name: 'More expertise' })).toContainText(
-    'Interaction & IA',
+    'Interaction & information architecture',
   );
+
+  await group.getByText('Leadership').click();
+  await expect(page).toHaveURL(/\/cv\?focus=leadership$/);
+  await expect
+    .poll(async () => (await headings()).slice(0, 2))
+    .toEqual(['Management & leadership', 'Product ownership']);
 
   await group.getByText('All', { exact: true }).click();
   await expect(page).toHaveURL(/\/cv$/);

@@ -6,6 +6,7 @@ describe('cvFocus', () => {
   it('reads ?focus=, falling back to the whole CV', () => {
     expect(parseCvView('product')).toBe('product');
     expect(parseCvView('ui')).toBe('ui');
+    expect(parseCvView('leadership')).toBe('leadership');
     expect(parseCvView(null)).toBe('all');
     expect(parseCvView('nonsense')).toBe('all');
   });
@@ -16,7 +17,7 @@ describe('cvFocus', () => {
     expect(more).toEqual([]);
   });
 
-  it.each(['product', 'ui'] as const)(
+  it.each(['product', 'ui', 'leadership'] as const)(
     'a %s focus uses its CV order, with the rest behind more',
     (focus) => {
       const { items, more } = expertiseFor(focus);
@@ -43,6 +44,11 @@ describe('cvFocus', () => {
   });
 
   it('offers "All" first, then each focus', () => {
-    expect(cvViewOptions('All').map((option) => option.value)).toEqual(['all', 'product', 'ui']);
+    expect(cvViewOptions('All').map((option) => option.value)).toEqual([
+      'all',
+      'product',
+      'ui',
+      'leadership',
+    ]);
   });
 });

@@ -15,7 +15,7 @@ export interface Described {
 }
 
 /** The kinds of role the CV can be focused on (?focus= on the CV page). */
-export type CvFocus = 'product' | 'ui';
+export type CvFocus = 'product' | 'ui' | 'leadership';
 
 /** One area of expertise. `name` and `description` are the general wording, used when
  *  the CV isn't focused; `focus` holds the wording from that role's own CV, where it differs. */
@@ -102,7 +102,7 @@ export const profile = {
     },
     {
       id: 'interaction-ia',
-      name: 'Interaction & IA',
+      name: 'Interaction & information architecture',
       description:
         "There's more to a component than the happy path: empty, loading, error, disabled and focus states all need designing. I map flows and information architecture first, so screens stay simple even when the product isn't.",
     },
@@ -111,6 +111,12 @@ export const profile = {
       name: 'Design systems',
       description:
         "I design and maintain our component library in Figma and own our design token system, translating it into our front-end theme so design and code stay in sync. When Vuetify doesn't cut it, I build custom components.",
+      focus: {
+        leadership: {
+          description:
+            'I turned one chaotic Figma page into the shared standards a whole team builds from: components, tokens and templates used by developers, contract teams and designers across 80+ design files.',
+        },
+      },
     },
     {
       id: 'product-ownership',
@@ -170,10 +176,16 @@ export const profile = {
       name: 'Management & leadership',
       description:
         'I am an experienced Team Lead and agile Software Team Manager. I help organise teams and keep the work on track. Mentoring and supporting junior team members has been a consistent part of my roles.',
+      focus: {
+        leadership: {
+          description:
+            "I'm on Numerik's senior leadership team, reporting to the CEO, and I'm its product owner as well as its designer. I work closely with customer support and marketing. Before that I officially led teams as a Tech Lead and agile Software Development Manager, and mentoring junior team members has been part of most of my roles.",
+        },
+      },
     },
   ] satisfies ExpertiseItem[],
 
-  /** Focused views of the CV, one per kind of role (?focus=product, ?focus=ui). */
+  /** Focused views of the CV, one per kind of role (?focus=product, ?focus=ui, ?focus=leadership). */
   cvFocus: {
     product: {
       label: 'Product design',
@@ -197,6 +209,19 @@ export const profile = {
         'design-systems',
         'front-end',
         'ux-research',
+      ],
+    },
+    leadership: {
+      label: 'Leadership',
+      expertise: 'leadership',
+      order: [
+        'leadership',
+        'product-ownership',
+        'ux-research',
+        'design-systems',
+        'brand',
+        'ai',
+        'complex-domains',
       ],
     },
   } satisfies Record<CvFocus, CvFocusView>,
