@@ -16,7 +16,7 @@ export const pages = {
       'Open to senior design, product and design leadership roles, in Christchurch or remote across New Zealand',
     intro:
       '15+ years making complex things feel simple. Design systems, SaaS screens, chatting with users, and the occasional skull-print onesie.',
-    more: 'Most of what I design lives behind a login, so expect fewer glossy mockups and more of the thinking: the problem, what I did about it, and how it turned out.',
+    more: 'Most of my work lives behind a login, so my case studies are more about the thinking than the eye candy.',
     // Each chip opens the Work page for that expertise.
     expertiseLabel: 'What I do',
     workCta: 'See my work',
